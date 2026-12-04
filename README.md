@@ -12,8 +12,11 @@ The CIFAR-10 data pipeline, pretrained model integration, and CPU compatibility
 tests are complete. The independent DenseNet121 loading/evaluation module and
 pixel-space Patch Mask & Overlay module are available. See
 [`docs/PATCH_OVERLAY.md`](docs/PATCH_OVERLAY.md) for reusable square/circular
-masks and fixed/per-image random placement. Attack losses, patch optimization,
-rotation, scaling, and attack/transferability evaluation are not implemented.
+masks and fixed/per-image random placement. The independent
+[`EOT module`](docs/EOT.md) adds optional per-image random rotation/scaling and
+replayable transformations, preserving the original no-geometry baseline.
+Attack losses, patch optimization, and attack/transferability evaluation are not
+implemented.
 
 ## Dataset and Preprocessing
 
@@ -140,6 +143,9 @@ python -m models.densenet121.test_model --device cpu --batch-size 128 --threads 
 
 # Patch mask/overlay unit tests and a real CIFAR-10 training batch; no downloads.
 python test_patch.py --batch-size 128 --seed 661 --output-dir outputs/patch_overlay_retest
+
+# EOT geometry/gradient checks and real CIFAR-10 batch; all 8 switch combinations.
+python test_eot.py --batch-size 128 --seed 661 --output-dir outputs/eot_retest
 ```
 
 Both preprocessing configurations and the three-model CPU suite passed.
@@ -158,13 +164,16 @@ ECE661-Final-Project/
 ├── test_dataset.py
 ├── patch.py                 # Differentiable pixel-space mask and overlay helpers
 ├── test_patch.py            # Unit and real-CIFAR-10 integration checks
+├── eot.py                   # Optional random placement/rotation/scaling, no losses
+├── test_eot.py              # Geometry, baseline, gradient, and integration checks
 ├── compatibility/           # Three-model checks, evidence, vendored source + LICENSE
 ├── models/
 │   └── densenet121/         # Independent loading, evaluation, tests, and results
 ├── docs/
 │   ├── PRETRAINED_MODELS.md
 │   ├── PUBLICATION_NOTES.md
-│   └── PATCH_OVERLAY.md
+│   ├── PATCH_OVERLAY.md
+│   └── EOT.md
 ├── outputs/                # Preprocessing evidence and sample grids
 ├── data/                   # Local CIFAR-10 files; excluded from Git
 ├── requirements.txt

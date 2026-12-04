@@ -1,0 +1,2902 @@
+{
+  "timestamp_utc": "2026-12-04T22:25:56.217528+00:00",
+  "status": "PASSED",
+  "run_type": "unit_and_real_cifar10_batch",
+  "environment": {
+    "python": "3.11.17",
+    "torch": "2.15.0+cpu",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.35",
+    "threads": 4,
+    "cuda_available": false
+  },
+  "seed": 661,
+  "default_config": {
+    "random_placement": true,
+    "random_rotation": true,
+    "random_scaling": true,
+    "rotation_degrees": [
+      -30.0,
+      30.0
+    ],
+    "scale_range": [
+      0.8,
+      1.2
+    ],
+    "position": null
+  },
+  "interpolation": {
+    "mode": "bilinear",
+    "padding_mode": "zeros",
+    "align_corners": false,
+    "mask_edges": "soft alpha; premultiplied RGB and alpha warped together"
+  },
+  "source_sha256": {
+    "eot.py": "67d301801715ea7609abf55124aca10e052d226c374ef6ceffd01f231f600970",
+    "test_eot.py": "fdf600165baae00dd6ddba068ee786004f0efaab8f2854d853289ba42989b599",
+    "patch.py": "8c96c17bf9c725582bad43263722ed0131f44ec63fa9b79173c5b1223f46b4e5",
+    "dataset.py": "d08c3b0b85142e1d5c07e475eff7d56d72ee37c6bfe7cbb99b56f6242a2b61b7"
+  },
+  "unit_tests": {
+    "run": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "skip_reasons": [
+      "CUDA unavailable; CPU geometry and gradient tests still run"
+    ]
+  },
+  "integration": {
+    "status": "PASSED",
+    "loader": "patch_optimization",
+    "download": false,
+    "training_split_count": 50000,
+    "batch_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "pixel_range": [
+      0.0,
+      1.0
+    ],
+    "batch_sha256": "2f4bba4f79222e46f6f90e3fcddd019160141d253c99c63929321fdd761ff198",
+    "labels_first_8": [
+      3,
+      7,
+      2,
+      7,
+      4,
+      8,
+      4,
+      4
+    ],
+    "input_unchanged": true,
+    "combination_count": 64,
+    "cases": [
+      {
+        "size": 3,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 3,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            29,
+            29
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            29,
+            29
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 7,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 622.55615234375,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            25,
+            25
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            25,
+            25
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 9,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 579.7149658203125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            23,
+            23
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            23,
+            23
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 9,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 644.0811767578125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            23,
+            23
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            23,
+            23
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 3,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 119,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            24,
+            29
+          ],
+          [
+            14,
+            29
+          ],
+          [
+            22,
+            9
+          ],
+          [
+            24,
+            18
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 7,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 118,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 622.55615234375,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            4,
+            6
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            21,
+            18
+          ],
+          [
+            23,
+            25
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 9,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 116,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 579.7149658203125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            2,
+            8
+          ],
+          [
+            18,
+            15
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            11,
+            15
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 9,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 115,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 644.0811767578125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            23,
+            2
+          ],
+          [
+            18,
+            15
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            21,
+            23
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 3,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            29,
+            29
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            29,
+            29
+          ],
+          [
+            29,
+            29
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 7,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 622.55615234375,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            25,
+            25
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            25,
+            25
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 9,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 579.7149658203125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            23,
+            23
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            23,
+            23
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 9,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 644.0811767578125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            23,
+            23
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            23,
+            23
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 3,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 119,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            24,
+            29
+          ],
+          [
+            14,
+            29
+          ],
+          [
+            22,
+            9
+          ],
+          [
+            24,
+            18
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 7,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 118,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 622.55615234375,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            4,
+            6
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            21,
+            18
+          ],
+          [
+            23,
+            25
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 9,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 116,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 579.7149658203125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            2,
+            8
+          ],
+          [
+            18,
+            15
+          ],
+          [
+            15,
+            14
+          ],
+          [
+            11,
+            15
+          ]
+        ]
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 9,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 115,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 644.0811767578125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            23,
+            2
+          ],
+          [
+            18,
+            15
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            21,
+            23
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 5,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            27,
+            27
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            27,
+            27
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 11,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 622.5563354492188,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            21,
+            21
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            21,
+            21
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 11,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 579.715087890625,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            21,
+            21
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            21,
+            21
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 13,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 644.0811767578125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 5,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 113,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            12,
+            21
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            24,
+            7
+          ],
+          [
+            2,
+            20
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 11,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 112,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 622.5563354492188,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            4,
+            4
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 11,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 112,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 579.715087890625,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            4,
+            4
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 13,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 105,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 644.0811767578125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            7,
+            18
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            13,
+            7
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 5,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            27,
+            27
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            27,
+            27
+          ],
+          [
+            27,
+            27
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 11,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 622.5563354492188,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            21,
+            21
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            21,
+            21
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 11,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 579.715087890625,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            21,
+            21
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            21,
+            21
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 13,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 644.0811767578125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 5,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 113,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            12,
+            21
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            24,
+            7
+          ],
+          [
+            2,
+            20
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 11,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 112,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 622.5563354492188,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            4,
+            4
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 11,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 112,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 579.715087890625,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            4,
+            4
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 13,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 105,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 644.0811767578125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            7,
+            18
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            13,
+            7
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 7,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            25,
+            25
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            25,
+            25
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 13,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 622.55615234375,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 13,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 579.7151489257812,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 17,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 644.0812377929688,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 7,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 111,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            20,
+            19
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            12,
+            20
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 13,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 115,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 622.55615234375,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            14,
+            16
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            15,
+            15
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 13,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 115,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 579.7151489257812,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            14,
+            16
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            15,
+            15
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 17,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 96,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 644.0812377929688,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            7,
+            10
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            13,
+            15
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 7,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            25,
+            25
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            25,
+            25
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 13,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 622.55615234375,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 13,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 579.7151489257812,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            19,
+            19
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 17,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 644.0812377929688,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            15,
+            15
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 7,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 111,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            20,
+            19
+          ],
+          [
+            20,
+            15
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            12,
+            20
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 13,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 115,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 622.55615234375,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            14,
+            16
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            15,
+            15
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 13,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 115,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 579.7151489257812,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            14,
+            16
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            15,
+            15
+          ]
+        ]
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 17,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 96,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 644.0812377929688,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            7,
+            10
+          ],
+          [
+            10,
+            7
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            13,
+            15
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 16,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 24,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 569.2689819335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 26,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 532.38720703125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 30,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 562.753662109375,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 16,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 110,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            11,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            5,
+            12
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 24,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 66,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 569.2689819335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            5,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 26,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 48,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 532.38720703125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 30,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 9,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 562.753662109375,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 16,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            16,
+            16
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 24,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 569.2689819335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 26,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 532.38720703125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "switches": {
+          "placement": false,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 30,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 1,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 562.753662109375,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 16,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 110,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 525.6674194335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            11,
+            0
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            5,
+            12
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": false,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 24,
+        "angle_range_observed": [
+          0.0,
+          0.0
+        ],
+        "scale_range_observed": [
+          0.8060058851255736,
+          1.1946517056543233
+        ],
+        "unique_positions": 66,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 569.2689819335938,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            5,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": false
+        },
+        "status": "PASSED",
+        "tile_size": 26,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          1.0,
+          1.0
+        ],
+        "unique_positions": 48,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 532.38720703125,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "switches": {
+          "placement": true,
+          "rotation": true,
+          "scaling": true
+        },
+        "status": "PASSED",
+        "tile_size": 30,
+        "angle_range_observed": [
+          -29.09911723116397,
+          29.19775584814851
+        ],
+        "scale_range_observed": [
+          0.8004306000589361,
+          1.1999023576665837
+        ],
+        "unique_positions": 9,
+        "pixel_range": [
+          0.0,
+          1.0
+        ],
+        "gradient_abs_max": 562.753662109375,
+        "gradient_finite_nonzero": true,
+        "positions_first_4": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    ],
+    "visualizations": [
+      "eot_original.png",
+      "eot_baseline.png",
+      "eot_square.png",
+      "eot_circular.png",
+      "eot_comparison.png"
+    ]
+  }
+}
