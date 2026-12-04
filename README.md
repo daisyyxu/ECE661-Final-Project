@@ -9,9 +9,11 @@ DenseNet121 for transferability evaluation.
 ## Project Status
 
 The CIFAR-10 data pipeline, pretrained model integration, and CPU compatibility
-tests are complete. The independent DenseNet121 loading and evaluation module
-is also tested. Adversarial patch optimization and attack evaluation are planned;
-they are not implemented in this branch.
+tests are complete. The independent DenseNet121 loading/evaluation module and
+pixel-space Patch Mask & Overlay module are available. See
+[`docs/PATCH_OVERLAY.md`](docs/PATCH_OVERLAY.md) for reusable square/circular
+masks and fixed/per-image random placement. Attack losses, patch optimization,
+rotation, scaling, and attack/transferability evaluation are not implemented.
 
 ## Dataset and Preprocessing
 
@@ -135,6 +137,9 @@ python compatibility/test_pretrained.py --project . \
 python -m models.densenet121.test_model --device cpu --batch-size 128 --threads 4 \
   --output models/densenet121/results/evaluation_retest.json \
   --log models/densenet121/results/test_retest.log
+
+# Patch mask/overlay unit tests and a real CIFAR-10 training batch; no downloads.
+python test_patch.py --batch-size 128 --seed 661 --output-dir outputs/patch_overlay_retest
 ```
 
 Both preprocessing configurations and the three-model CPU suite passed.
@@ -151,12 +156,15 @@ Historical result interpretation is documented in
 ECE661-Final-Project/
 ├── dataset.py
 ├── test_dataset.py
+├── patch.py                 # Differentiable pixel-space mask and overlay helpers
+├── test_patch.py            # Unit and real-CIFAR-10 integration checks
 ├── compatibility/           # Three-model checks, evidence, vendored source + LICENSE
 ├── models/
 │   └── densenet121/         # Independent loading, evaluation, tests, and results
 ├── docs/
 │   ├── PRETRAINED_MODELS.md
-│   └── PUBLICATION_NOTES.md
+│   ├── PUBLICATION_NOTES.md
+│   └── PATCH_OVERLAY.md
 ├── outputs/                # Preprocessing evidence and sample grids
 ├── data/                   # Local CIFAR-10 files; excluded from Git
 ├── requirements.txt
