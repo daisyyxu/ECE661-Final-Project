@@ -1,0 +1,191 @@
+{
+  "settings": {
+    "sizes": [
+      3,
+      5,
+      7,
+      16
+    ],
+    "steps": 3000,
+    "lr": 0.05,
+    "batch_size": 128,
+    "seed": 661,
+    "log_every": 100,
+    "baseline_pool": 100,
+    "eval_limit": null,
+    "device": "auto",
+    "weights": "/content/ECE661-Final-Project/compatibility/vendor/PyTorch_CIFAR10/cifar10_models/state_dicts/resnet18.pt",
+    "data": "data",
+    "out": "outputs/untargeted"
+  },
+  "results": {
+    "3": {
+      "random": {
+        "optimized": {
+          "asr": 0.13312560319900513,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.8216999769210815,
+          "n_originally_correct": 9307
+        },
+        "noise": {
+          "asr": 0.04383797198534012,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.8998000025749207,
+          "n_originally_correct": 9307
+        },
+        "real": {
+          "asr": 0.02997743710875511,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.911300003528595,
+          "n_originally_correct": 9307
+        }
+      },
+      "fixed": {
+        "optimized": {
+          "asr": 0.007628666702657938,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.9275000095367432,
+          "n_originally_correct": 9307
+        },
+        "noise": {
+          "asr": 0.004297840408980846,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.9296000003814697,
+          "n_originally_correct": 9307
+        },
+        "real": {
+          "asr": 0.00451273238286376,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.9284999966621399,
+          "n_originally_correct": 9307
+        }
+      }
+    },
+    "5": {
+      "random": {
+        "optimized": {
+          "asr": 0.24669604003429413,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.7185999751091003,
+          "n_originally_correct": 9307
+        },
+        "noise": {
+          "asr": 0.09036209434270859,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.8616999983787537,
+          "n_originally_correct": 9307
+        },
+        "real": {
+          "asr": 0.04544966295361519,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.9017000198364258,
+          "n_originally_correct": 9307
+        }
+      },
+      "fixed": {
+        "optimized": {
+          "asr": 0.018480712547898293,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.9221000075340271,
+          "n_originally_correct": 9307
+        },
+        "noise": {
+          "asr": 0.010852047242224216,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.9265999794006348,
+          "n_originally_correct": 9307
+        },
+        "real": {
+          "asr": 0.008165896870195866,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.9284999966621399,
+          "n_originally_correct": 9307
+        }
+      }
+    },
+    "7": {
+      "random": {
+        "optimized": {
+          "asr": 0.5081121921539307,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.4697999954223633,
+          "n_originally_correct": 9307
+        },
+        "noise": {
+          "asr": 0.12818308174610138,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.8263000249862671,
+          "n_originally_correct": 9307
+        },
+        "real": {
+          "asr": 0.0768238976597786,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.8723000288009644,
+          "n_originally_correct": 9307
+        }
+      },
+      "fixed": {
+        "optimized": {
+          "asr": 0.030944449827075005,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.9136999845504761,
+          "n_originally_correct": 9307
+        },
+        "noise": {
+          "asr": 0.01697647012770176,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.9236999750137329,
+          "n_originally_correct": 9307
+        },
+        "real": {
+          "asr": 0.015149886719882488,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.9251000285148621,
+          "n_originally_correct": 9307
+        }
+      }
+    },
+    "16": {
+      "random": {
+        "optimized": {
+          "asr": 0.8945954442024231,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.10379999876022339,
+          "n_originally_correct": 9307
+        },
+        "noise": {
+          "asr": 0.484688937664032,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.4927999973297119,
+          "n_originally_correct": 9307
+        },
+        "real": {
+          "asr": 0.44106587767601013,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.5340999960899353,
+          "n_originally_correct": 9307
+        }
+      },
+      "fixed": {
+        "optimized": {
+          "asr": 0.8786934614181519,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.11869999766349792,
+          "n_originally_correct": 9307
+        },
+        "noise": {
+          "asr": 0.2652841806411743,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.7005000114440918,
+          "n_originally_correct": 9307
+        },
+        "real": {
+          "asr": 0.20629633963108063,
+          "clean_acc": 0.9307000041007996,
+          "patched_acc": 0.7540000081062317,
+          "n_originally_correct": 9307
+        }
+      }
+    }
+  }
+}
