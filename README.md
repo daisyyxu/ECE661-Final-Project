@@ -15,8 +15,10 @@ pixel-space Patch Mask & Overlay module are available. See
 masks and fixed/per-image random placement. The independent
 [`EOT module`](docs/EOT.md) adds optional per-image random rotation/scaling and
 replayable transformations, preserving the original no-geometry baseline.
-Attack losses, patch optimization, and attack/transferability evaluation are not
-implemented.
+Untargeted patch optimization and evaluation on ResNet18 are complete (see
+[Untargeted Attack Results](#untargeted-attack-results-resnet18)). Targeted
+attacks, transferability, and placement/shape ablations are not yet in this
+repository.
 
 ## Dataset and Preprocessing
 
@@ -102,6 +104,40 @@ module and its additional evaluation are documented in
 Weights are not included in Git; see
 [`docs/PRETRAINED_MODELS.md`](docs/PRETRAINED_MODELS.md) for setup and reproduction.
 
+## Untargeted Attack Results (ResNet18)
+
+[`untargeted.py`](untargeted.py) optimizes one square patch per size by
+maximizing true-label cross-entropy under EOT (random placement, rotation within
+±30°, scale 0.8–1.2): Adam, lr 0.05, batch 128, 3000 steps, seed 661.
+Evaluation applies each patch at nominal size without rotation to the test set.
+ASR is the share of originally correct images (9307) that become misclassified.
+Noise and real-image baselines each use 100 patches of the same size.
+
+| Size | Placement | Optimized ASR | Noise ASR | Real-image ASR |
+| --- | --- | --- | --- | --- |
+| 3×3 | random | 13.31% | 4.38% | 3.00% |
+| 5×5 | random | 24.67% | 9.04% | 4.54% |
+| 7×7 | random | 50.81% | 12.82% | 7.68% |
+| 16×16 | random | 89.46% | 48.47% | 44.11% |
+| 3×3 | fixed (bottom-right) | 0.76% | 0.43% | 0.45% |
+| 5×5 | fixed (bottom-right) | 1.85% | 1.09% | 0.82% |
+| 7×7 | fixed (bottom-right) | 3.09% | 1.70% | 1.51% |
+| 16×16 | fixed (bottom-right) | 87.87% | 26.53% | 20.63% |
+
+![Untargeted ASR vs patch size](outputs/untargeted/asr_vs_size.png)
+
+![Optimized patches](outputs/untargeted/patches.png)
+
+Results come from a single seed on a Colab GPU. At 16×16 the default EOT tile
+allows only 9 training positions, and occlusion alone causes many errors, so
+compare against the baselines. Patches, settings, and usage notes are in
+[`outputs/untargeted/`](outputs/untargeted/) and
+[`docs/UNTARGETED.md`](docs/UNTARGETED.md). To reproduce after restoring weights:
+
+```bash
+python untargeted.py --steps 3000 --out outputs/untargeted_retest
+```
+
 ## Environment Setup
 
 Tests were verified on Linux x86_64 with Python 3.11.17, PyTorch 2.15.0+cpu,
@@ -116,7 +152,8 @@ python -m pip install -r requirements.txt
 ```
 
 Legacy PyTorch Lightning is not needed for these inference interfaces.
-CUDA and TPU compatibility have not been verified.
+The untargeted experiment also ran on a Colab CUDA GPU; TPU compatibility has
+not been verified.
 
 ## Testing
 
@@ -166,6 +203,8 @@ ECE661-Final-Project/
 ├── test_patch.py            # Unit and real-CIFAR-10 integration checks
 ├── eot.py                   # Optional random placement/rotation/scaling, no losses
 ├── test_eot.py              # Geometry, baseline, gradient, and integration checks
+├── untargeted.py            # ResNet18 untargeted patch training and evaluation
+├── member1_untargeted_colab.ipynb
 ├── compatibility/           # Three-model checks, evidence, vendored source + LICENSE
 ├── models/
 │   └── densenet121/         # Independent loading, evaluation, tests, and results
@@ -173,7 +212,8 @@ ECE661-Final-Project/
 │   ├── PRETRAINED_MODELS.md
 │   ├── PUBLICATION_NOTES.md
 │   ├── PATCH_OVERLAY.md
-│   └── EOT.md
+│   ├── EOT.md
+│   └── UNTARGETED.md
 ├── outputs/                # Preprocessing evidence and sample grids
 ├── data/                   # Local CIFAR-10 files; excluded from Git
 ├── requirements.txt
@@ -186,7 +226,7 @@ Planned comparisons include targeted/untargeted attacks; patch sizes 3×3, 5×5,
 7×7, and 16×16; fixed/random placement; square/circular shapes; random-noise
 and real-image baselines; and transfer across ResNet18, VGG16-BN, and DenseNet121.
 Evaluation will report attack success rate, clean accuracy, and patched accuracy.
-No attack results are reported yet.
+So far only the untargeted ResNet18 results above are reported.
 
 ## References
 
