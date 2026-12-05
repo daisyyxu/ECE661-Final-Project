@@ -1,0 +1,4513 @@
+{
+  "status": "PASSED",
+  "started_utc": "2026-12-05T03:50:11.158293+00:00",
+  "environment": {
+    "python": "3.11.17",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.35",
+    "device": "cpu",
+    "threads": 4,
+    "cuda_available": false,
+    "device_name": "CPU"
+  },
+  "settings": {
+    "batch_size": 128,
+    "test_count": 10000,
+    "train_count": 50000,
+    "shuffle": false,
+    "seed": 661,
+    "patch_sizes": [
+      3,
+      5,
+      7,
+      16
+    ],
+    "placements": [
+      "random",
+      "fixed"
+    ],
+    "patch_types": [
+      "optimized",
+      "noise",
+      "real"
+    ],
+    "shape": "square",
+    "rotation": false,
+    "scaling": false,
+    "fixed_position": "bottom-right (32-S,32-S)",
+    "random_position": "CPU torch.randint(33-S,(B,2)); fresh seed-661 stream per evaluation",
+    "mean": [
+      0.4914,
+      0.4822,
+      0.4465
+    ],
+    "std": [
+      0.2471,
+      0.2435,
+      0.2616
+    ],
+    "baseline_pool": 100,
+    "baseline_seed": "661 + patch side length",
+    "verify_source": true
+  },
+  "provenance": {
+    "base_preprocessing_commit": "28d071ab4e7e1129b47d46d0e1bd07c33527490c",
+    "transfer_code_sha256": "8d54eb3a15d53f1f0da1d9ea9e3efba1e86ce252483bfc774d07159e878ffeb4",
+    "input_files_before": {
+      "dataset.py": "d08c3b0b85142e1d5c07e475eff7d56d72ee37c6bfe7cbb99b56f6242a2b61b7",
+      "patch.py": "8c96c17bf9c725582bad43263722ed0131f44ec63fa9b79173c5b1223f46b4e5",
+      "eot.py": "67d301801715ea7609abf55124aca10e052d226c374ef6ceffd01f231f600970",
+      "untargeted.py": "f2ce6cbb7be17ecf3bda4e30f3f5ed87da37aa69ad50c5ff4a090324d8dab7a0",
+      "docs/UNTARGETED.md": "e4a6a2e8fe5ed39c5c896eab1df276e7869bb9ad3b5090a4492de7ee3fbec3cd",
+      "docs/PRETRAINED_MODELS.md": "c034e1d39d2d03f30dfdbaf5fb1814150d1ead89ee81c4afef99405559dc2ede",
+      "compatibility/vendor/PyTorch_CIFAR10/cifar10_models/vgg.py": "3634f6df9e039aac29378858d3a925ef0ec9308b6de9eddf054c419af49c53df",
+      "compatibility/vendor/PyTorch_CIFAR10/cifar10_models/densenet.py": "41e1b27eb3cf14ce27df2c31743a5a16290fc9ca00f4cc3a0bf2d89753802599",
+      "compatibility/vendor/PyTorch_CIFAR10/cifar10_models/resnet.py": "0eb3706c924c670bfd61879053f1b32eb2039fccb239e38d44533af3550fdc03",
+      "outputs/untargeted/results.json": "dcfbd407bcc0062bece445abb19fa577dd4c3f311518d9f1e8ca8af1ae3945ce",
+      "outputs/untargeted/asr_summary.csv": "39d87baf6cbe24c68c93925ce0f0118dd392fd9a53056743d3655ae1e2af7bd0",
+      "outputs/untargeted/patch_3.pt": "acf9fa9271ae8d75d1d8f4439587e6096f060348c8b00bcd68d1e3e28e6a4818",
+      "outputs/untargeted/patch_5.pt": "b9552f53ad955664e47cf5e36ec90b6ef8e1e040baa9ebd5fe36204a9563816f",
+      "outputs/untargeted/patch_7.pt": "3cb5865aa9d10fbabf97460be7f48e26b72b4f79d069fdd4876d70a45696e7d8",
+      "outputs/untargeted/patch_16.pt": "e743f65225368f248de9d9c07843c093c4996e6f33349cdba2be18b08c0d0892"
+    },
+    "test_image_array_sha256": "f9b1e2130bab680db56eb06d886f7f1ad0f1183907ceff4659d1735c890f5b04",
+    "train_image_array_sha256": "47af8b02cfcfb6cdf3dbbd1969ad7f1b70f4413f6f80f437b020ee4e5bc8304a",
+    "test_labels_sha256": "f424f9994285c51f54da9227e4db23ed9d77beb533dbac6bd4e3059e8892b254",
+    "source_results_sha256": "dcfbd407bcc0062bece445abb19fa577dd4c3f311518d9f1e8ca8af1ae3945ce",
+    "input_files_after": {
+      "dataset.py": "d08c3b0b85142e1d5c07e475eff7d56d72ee37c6bfe7cbb99b56f6242a2b61b7",
+      "patch.py": "8c96c17bf9c725582bad43263722ed0131f44ec63fa9b79173c5b1223f46b4e5",
+      "eot.py": "67d301801715ea7609abf55124aca10e052d226c374ef6ceffd01f231f600970",
+      "untargeted.py": "f2ce6cbb7be17ecf3bda4e30f3f5ed87da37aa69ad50c5ff4a090324d8dab7a0",
+      "docs/UNTARGETED.md": "e4a6a2e8fe5ed39c5c896eab1df276e7869bb9ad3b5090a4492de7ee3fbec3cd",
+      "docs/PRETRAINED_MODELS.md": "c034e1d39d2d03f30dfdbaf5fb1814150d1ead89ee81c4afef99405559dc2ede",
+      "compatibility/vendor/PyTorch_CIFAR10/cifar10_models/vgg.py": "3634f6df9e039aac29378858d3a925ef0ec9308b6de9eddf054c419af49c53df",
+      "compatibility/vendor/PyTorch_CIFAR10/cifar10_models/densenet.py": "41e1b27eb3cf14ce27df2c31743a5a16290fc9ca00f4cc3a0bf2d89753802599",
+      "compatibility/vendor/PyTorch_CIFAR10/cifar10_models/resnet.py": "0eb3706c924c670bfd61879053f1b32eb2039fccb239e38d44533af3550fdc03",
+      "outputs/untargeted/results.json": "dcfbd407bcc0062bece445abb19fa577dd4c3f311518d9f1e8ca8af1ae3945ce",
+      "outputs/untargeted/asr_summary.csv": "39d87baf6cbe24c68c93925ce0f0118dd392fd9a53056743d3655ae1e2af7bd0",
+      "outputs/untargeted/patch_3.pt": "acf9fa9271ae8d75d1d8f4439587e6096f060348c8b00bcd68d1e3e28e6a4818",
+      "outputs/untargeted/patch_5.pt": "b9552f53ad955664e47cf5e36ec90b6ef8e1e040baa9ebd5fe36204a9563816f",
+      "outputs/untargeted/patch_7.pt": "3cb5865aa9d10fbabf97460be7f48e26b72b4f79d069fdd4876d70a45696e7d8",
+      "outputs/untargeted/patch_16.pt": "e743f65225368f248de9d9c07843c093c4996e6f33349cdba2be18b08c0d0892"
+    }
+  },
+  "patches": {
+    "3": {
+      "optimized_file": "outputs/untargeted/patch_3.pt",
+      "optimized_file_sha256": "acf9fa9271ae8d75d1d8f4439587e6096f060348c8b00bcd68d1e3e28e6a4818",
+      "baseline_seed": 664,
+      "baseline_pool": 100,
+      "real_crops": [
+        {
+          "train_index": 33737,
+          "top": 16,
+          "left": 9
+        },
+        {
+          "train_index": 48958,
+          "top": 7,
+          "left": 7
+        },
+        {
+          "train_index": 30596,
+          "top": 28,
+          "left": 27
+        },
+        {
+          "train_index": 38844,
+          "top": 9,
+          "left": 10
+        },
+        {
+          "train_index": 14512,
+          "top": 14,
+          "left": 4
+        },
+        {
+          "train_index": 29987,
+          "top": 26,
+          "left": 22
+        },
+        {
+          "train_index": 9193,
+          "top": 13,
+          "left": 17
+        },
+        {
+          "train_index": 33404,
+          "top": 0,
+          "left": 9
+        },
+        {
+          "train_index": 21555,
+          "top": 17,
+          "left": 25
+        },
+        {
+          "train_index": 42395,
+          "top": 10,
+          "left": 13
+        },
+        {
+          "train_index": 42677,
+          "top": 27,
+          "left": 25
+        },
+        {
+          "train_index": 40312,
+          "top": 26,
+          "left": 19
+        },
+        {
+          "train_index": 48310,
+          "top": 19,
+          "left": 4
+        },
+        {
+          "train_index": 45911,
+          "top": 1,
+          "left": 21
+        },
+        {
+          "train_index": 14704,
+          "top": 5,
+          "left": 27
+        },
+        {
+          "train_index": 36756,
+          "top": 3,
+          "left": 0
+        },
+        {
+          "train_index": 19690,
+          "top": 13,
+          "left": 10
+        },
+        {
+          "train_index": 14408,
+          "top": 21,
+          "left": 17
+        },
+        {
+          "train_index": 12036,
+          "top": 11,
+          "left": 26
+        },
+        {
+          "train_index": 46197,
+          "top": 16,
+          "left": 3
+        },
+        {
+          "train_index": 41682,
+          "top": 4,
+          "left": 22
+        },
+        {
+          "train_index": 36042,
+          "top": 0,
+          "left": 24
+        },
+        {
+          "train_index": 6125,
+          "top": 3,
+          "left": 29
+        },
+        {
+          "train_index": 37837,
+          "top": 12,
+          "left": 16
+        },
+        {
+          "train_index": 21096,
+          "top": 27,
+          "left": 16
+        },
+        {
+          "train_index": 26273,
+          "top": 2,
+          "left": 10
+        },
+        {
+          "train_index": 19155,
+          "top": 9,
+          "left": 21
+        },
+        {
+          "train_index": 6626,
+          "top": 7,
+          "left": 21
+        },
+        {
+          "train_index": 24002,
+          "top": 13,
+          "left": 24
+        },
+        {
+          "train_index": 38744,
+          "top": 16,
+          "left": 11
+        },
+        {
+          "train_index": 41867,
+          "top": 9,
+          "left": 28
+        },
+        {
+          "train_index": 4907,
+          "top": 15,
+          "left": 23
+        },
+        {
+          "train_index": 46499,
+          "top": 7,
+          "left": 6
+        },
+        {
+          "train_index": 20048,
+          "top": 23,
+          "left": 15
+        },
+        {
+          "train_index": 44861,
+          "top": 13,
+          "left": 18
+        },
+        {
+          "train_index": 8201,
+          "top": 26,
+          "left": 14
+        },
+        {
+          "train_index": 46040,
+          "top": 16,
+          "left": 0
+        },
+        {
+          "train_index": 39690,
+          "top": 18,
+          "left": 10
+        },
+        {
+          "train_index": 33560,
+          "top": 26,
+          "left": 2
+        },
+        {
+          "train_index": 44782,
+          "top": 1,
+          "left": 19
+        },
+        {
+          "train_index": 6573,
+          "top": 4,
+          "left": 9
+        },
+        {
+          "train_index": 42262,
+          "top": 18,
+          "left": 15
+        },
+        {
+          "train_index": 7910,
+          "top": 9,
+          "left": 25
+        },
+        {
+          "train_index": 31173,
+          "top": 29,
+          "left": 21
+        },
+        {
+          "train_index": 14964,
+          "top": 20,
+          "left": 22
+        },
+        {
+          "train_index": 9409,
+          "top": 2,
+          "left": 9
+        },
+        {
+          "train_index": 32255,
+          "top": 8,
+          "left": 16
+        },
+        {
+          "train_index": 7508,
+          "top": 17,
+          "left": 10
+        },
+        {
+          "train_index": 44989,
+          "top": 5,
+          "left": 19
+        },
+        {
+          "train_index": 17515,
+          "top": 0,
+          "left": 8
+        },
+        {
+          "train_index": 45931,
+          "top": 1,
+          "left": 17
+        },
+        {
+          "train_index": 5843,
+          "top": 22,
+          "left": 18
+        },
+        {
+          "train_index": 11264,
+          "top": 19,
+          "left": 12
+        },
+        {
+          "train_index": 13277,
+          "top": 27,
+          "left": 3
+        },
+        {
+          "train_index": 43080,
+          "top": 0,
+          "left": 1
+        },
+        {
+          "train_index": 23478,
+          "top": 11,
+          "left": 18
+        },
+        {
+          "train_index": 221,
+          "top": 7,
+          "left": 1
+        },
+        {
+          "train_index": 4771,
+          "top": 0,
+          "left": 25
+        },
+        {
+          "train_index": 7527,
+          "top": 11,
+          "left": 16
+        },
+        {
+          "train_index": 4283,
+          "top": 7,
+          "left": 21
+        },
+        {
+          "train_index": 21901,
+          "top": 11,
+          "left": 14
+        },
+        {
+          "train_index": 12520,
+          "top": 20,
+          "left": 10
+        },
+        {
+          "train_index": 29576,
+          "top": 20,
+          "left": 7
+        },
+        {
+          "train_index": 42539,
+          "top": 18,
+          "left": 8
+        },
+        {
+          "train_index": 34152,
+          "top": 8,
+          "left": 2
+        },
+        {
+          "train_index": 14514,
+          "top": 11,
+          "left": 5
+        },
+        {
+          "train_index": 14428,
+          "top": 26,
+          "left": 19
+        },
+        {
+          "train_index": 36346,
+          "top": 1,
+          "left": 6
+        },
+        {
+          "train_index": 5414,
+          "top": 20,
+          "left": 11
+        },
+        {
+          "train_index": 19613,
+          "top": 6,
+          "left": 15
+        },
+        {
+          "train_index": 35174,
+          "top": 3,
+          "left": 13
+        },
+        {
+          "train_index": 7925,
+          "top": 25,
+          "left": 22
+        },
+        {
+          "train_index": 25749,
+          "top": 3,
+          "left": 6
+        },
+        {
+          "train_index": 43584,
+          "top": 21,
+          "left": 16
+        },
+        {
+          "train_index": 21442,
+          "top": 19,
+          "left": 6
+        },
+        {
+          "train_index": 26213,
+          "top": 11,
+          "left": 26
+        },
+        {
+          "train_index": 38930,
+          "top": 8,
+          "left": 23
+        },
+        {
+          "train_index": 42965,
+          "top": 17,
+          "left": 16
+        },
+        {
+          "train_index": 38529,
+          "top": 18,
+          "left": 11
+        },
+        {
+          "train_index": 42668,
+          "top": 2,
+          "left": 28
+        },
+        {
+          "train_index": 42729,
+          "top": 15,
+          "left": 1
+        },
+        {
+          "train_index": 22614,
+          "top": 27,
+          "left": 23
+        },
+        {
+          "train_index": 11926,
+          "top": 7,
+          "left": 7
+        },
+        {
+          "train_index": 49665,
+          "top": 12,
+          "left": 19
+        },
+        {
+          "train_index": 41709,
+          "top": 22,
+          "left": 9
+        },
+        {
+          "train_index": 21155,
+          "top": 16,
+          "left": 0
+        },
+        {
+          "train_index": 16018,
+          "top": 2,
+          "left": 29
+        },
+        {
+          "train_index": 26761,
+          "top": 8,
+          "left": 17
+        },
+        {
+          "train_index": 18782,
+          "top": 27,
+          "left": 11
+        },
+        {
+          "train_index": 39571,
+          "top": 14,
+          "left": 28
+        },
+        {
+          "train_index": 5487,
+          "top": 22,
+          "left": 14
+        },
+        {
+          "train_index": 35147,
+          "top": 15,
+          "left": 2
+        },
+        {
+          "train_index": 36616,
+          "top": 24,
+          "left": 7
+        },
+        {
+          "train_index": 25173,
+          "top": 2,
+          "left": 12
+        },
+        {
+          "train_index": 4358,
+          "top": 29,
+          "left": 14
+        },
+        {
+          "train_index": 45642,
+          "top": 0,
+          "left": 14
+        },
+        {
+          "train_index": 43418,
+          "top": 8,
+          "left": 10
+        },
+        {
+          "train_index": 25038,
+          "top": 28,
+          "left": 29
+        },
+        {
+          "train_index": 3924,
+          "top": 8,
+          "left": 5
+        },
+        {
+          "train_index": 23794,
+          "top": 16,
+          "left": 8
+        }
+      ],
+      "patches": {
+        "optimized": {
+          "shape": [
+            3,
+            3,
+            3
+          ],
+          "dtype": "torch.float32",
+          "min": 0.0,
+          "max": 1.0,
+          "tensor_sha256": "0a2ecc6d333d48d251b0795a066f857870a7113549a2e801ff974d920eefeb98"
+        },
+        "noise": {
+          "shape": [
+            100,
+            3,
+            3,
+            3
+          ],
+          "dtype": "torch.float32",
+          "min": 7.414817810058594e-05,
+          "max": 0.9995352625846863,
+          "tensor_sha256": "6c345a35fdb602a2c3512eb768ed1e0b7d7fa0fafd724bec6ba0c98f84fc3f08"
+        },
+        "real": {
+          "shape": [
+            100,
+            3,
+            3,
+            3
+          ],
+          "dtype": "torch.float32",
+          "min": 0.0,
+          "max": 1.0,
+          "tensor_sha256": "d909c9b8c12c67a8f85290e0315601b5085fb95dc7fcb9f9674c8d8793b401d3"
+        }
+      }
+    },
+    "5": {
+      "optimized_file": "outputs/untargeted/patch_5.pt",
+      "optimized_file_sha256": "b9552f53ad955664e47cf5e36ec90b6ef8e1e040baa9ebd5fe36204a9563816f",
+      "baseline_seed": 666,
+      "baseline_pool": 100,
+      "real_crops": [
+        {
+          "train_index": 4540,
+          "top": 7,
+          "left": 25
+        },
+        {
+          "train_index": 39714,
+          "top": 9,
+          "left": 5
+        },
+        {
+          "train_index": 4029,
+          "top": 17,
+          "left": 0
+        },
+        {
+          "train_index": 17358,
+          "top": 4,
+          "left": 4
+        },
+        {
+          "train_index": 6974,
+          "top": 6,
+          "left": 21
+        },
+        {
+          "train_index": 1302,
+          "top": 18,
+          "left": 13
+        },
+        {
+          "train_index": 26537,
+          "top": 16,
+          "left": 8
+        },
+        {
+          "train_index": 45150,
+          "top": 9,
+          "left": 27
+        },
+        {
+          "train_index": 30804,
+          "top": 19,
+          "left": 14
+        },
+        {
+          "train_index": 23117,
+          "top": 24,
+          "left": 24
+        },
+        {
+          "train_index": 9835,
+          "top": 14,
+          "left": 13
+        },
+        {
+          "train_index": 44574,
+          "top": 5,
+          "left": 11
+        },
+        {
+          "train_index": 45651,
+          "top": 26,
+          "left": 2
+        },
+        {
+          "train_index": 6988,
+          "top": 8,
+          "left": 18
+        },
+        {
+          "train_index": 49375,
+          "top": 20,
+          "left": 23
+        },
+        {
+          "train_index": 9500,
+          "top": 18,
+          "left": 12
+        },
+        {
+          "train_index": 39902,
+          "top": 5,
+          "left": 3
+        },
+        {
+          "train_index": 39889,
+          "top": 17,
+          "left": 5
+        },
+        {
+          "train_index": 28191,
+          "top": 8,
+          "left": 14
+        },
+        {
+          "train_index": 49296,
+          "top": 22,
+          "left": 6
+        },
+        {
+          "train_index": 6622,
+          "top": 22,
+          "left": 12
+        },
+        {
+          "train_index": 15688,
+          "top": 12,
+          "left": 13
+        },
+        {
+          "train_index": 17799,
+          "top": 12,
+          "left": 23
+        },
+        {
+          "train_index": 36597,
+          "top": 1,
+          "left": 5
+        },
+        {
+          "train_index": 14850,
+          "top": 22,
+          "left": 8
+        },
+        {
+          "train_index": 47468,
+          "top": 24,
+          "left": 11
+        },
+        {
+          "train_index": 5295,
+          "top": 0,
+          "left": 7
+        },
+        {
+          "train_index": 4141,
+          "top": 14,
+          "left": 9
+        },
+        {
+          "train_index": 5125,
+          "top": 0,
+          "left": 20
+        },
+        {
+          "train_index": 19221,
+          "top": 8,
+          "left": 19
+        },
+        {
+          "train_index": 13924,
+          "top": 8,
+          "left": 14
+        },
+        {
+          "train_index": 25387,
+          "top": 3,
+          "left": 8
+        },
+        {
+          "train_index": 42296,
+          "top": 17,
+          "left": 2
+        },
+        {
+          "train_index": 28964,
+          "top": 12,
+          "left": 13
+        },
+        {
+          "train_index": 19908,
+          "top": 4,
+          "left": 8
+        },
+        {
+          "train_index": 25504,
+          "top": 13,
+          "left": 22
+        },
+        {
+          "train_index": 42384,
+          "top": 22,
+          "left": 19
+        },
+        {
+          "train_index": 10916,
+          "top": 5,
+          "left": 13
+        },
+        {
+          "train_index": 26942,
+          "top": 13,
+          "left": 6
+        },
+        {
+          "train_index": 47582,
+          "top": 18,
+          "left": 27
+        },
+        {
+          "train_index": 49162,
+          "top": 18,
+          "left": 15
+        },
+        {
+          "train_index": 23055,
+          "top": 20,
+          "left": 26
+        },
+        {
+          "train_index": 20560,
+          "top": 24,
+          "left": 21
+        },
+        {
+          "train_index": 45853,
+          "top": 10,
+          "left": 17
+        },
+        {
+          "train_index": 38948,
+          "top": 24,
+          "left": 25
+        },
+        {
+          "train_index": 15962,
+          "top": 24,
+          "left": 4
+        },
+        {
+          "train_index": 19573,
+          "top": 0,
+          "left": 14
+        },
+        {
+          "train_index": 7050,
+          "top": 2,
+          "left": 20
+        },
+        {
+          "train_index": 46615,
+          "top": 9,
+          "left": 10
+        },
+        {
+          "train_index": 12349,
+          "top": 9,
+          "left": 26
+        },
+        {
+          "train_index": 18289,
+          "top": 25,
+          "left": 3
+        },
+        {
+          "train_index": 47568,
+          "top": 13,
+          "left": 23
+        },
+        {
+          "train_index": 19502,
+          "top": 24,
+          "left": 4
+        },
+        {
+          "train_index": 24016,
+          "top": 12,
+          "left": 10
+        },
+        {
+          "train_index": 12843,
+          "top": 9,
+          "left": 16
+        },
+        {
+          "train_index": 3662,
+          "top": 1,
+          "left": 19
+        },
+        {
+          "train_index": 6102,
+          "top": 27,
+          "left": 6
+        },
+        {
+          "train_index": 47414,
+          "top": 23,
+          "left": 9
+        },
+        {
+          "train_index": 30718,
+          "top": 11,
+          "left": 6
+        },
+        {
+          "train_index": 14384,
+          "top": 10,
+          "left": 2
+        },
+        {
+          "train_index": 43500,
+          "top": 7,
+          "left": 14
+        },
+        {
+          "train_index": 16467,
+          "top": 7,
+          "left": 5
+        },
+        {
+          "train_index": 36946,
+          "top": 13,
+          "left": 9
+        },
+        {
+          "train_index": 35545,
+          "top": 12,
+          "left": 8
+        },
+        {
+          "train_index": 35739,
+          "top": 17,
+          "left": 6
+        },
+        {
+          "train_index": 17746,
+          "top": 26,
+          "left": 6
+        },
+        {
+          "train_index": 30678,
+          "top": 6,
+          "left": 25
+        },
+        {
+          "train_index": 11563,
+          "top": 21,
+          "left": 15
+        },
+        {
+          "train_index": 14431,
+          "top": 26,
+          "left": 10
+        },
+        {
+          "train_index": 15600,
+          "top": 5,
+          "left": 11
+        },
+        {
+          "train_index": 13366,
+          "top": 16,
+          "left": 13
+        },
+        {
+          "train_index": 39083,
+          "top": 8,
+          "left": 12
+        },
+        {
+          "train_index": 4368,
+          "top": 15,
+          "left": 2
+        },
+        {
+          "train_index": 45417,
+          "top": 8,
+          "left": 25
+        },
+        {
+          "train_index": 37843,
+          "top": 3,
+          "left": 23
+        },
+        {
+          "train_index": 2694,
+          "top": 14,
+          "left": 14
+        },
+        {
+          "train_index": 28489,
+          "top": 23,
+          "left": 4
+        },
+        {
+          "train_index": 22275,
+          "top": 21,
+          "left": 21
+        },
+        {
+          "train_index": 5533,
+          "top": 9,
+          "left": 20
+        },
+        {
+          "train_index": 32461,
+          "top": 17,
+          "left": 0
+        },
+        {
+          "train_index": 21842,
+          "top": 12,
+          "left": 4
+        },
+        {
+          "train_index": 404,
+          "top": 0,
+          "left": 13
+        },
+        {
+          "train_index": 6431,
+          "top": 8,
+          "left": 25
+        },
+        {
+          "train_index": 21032,
+          "top": 7,
+          "left": 15
+        },
+        {
+          "train_index": 24383,
+          "top": 6,
+          "left": 11
+        },
+        {
+          "train_index": 14295,
+          "top": 1,
+          "left": 15
+        },
+        {
+          "train_index": 30635,
+          "top": 1,
+          "left": 15
+        },
+        {
+          "train_index": 18331,
+          "top": 26,
+          "left": 25
+        },
+        {
+          "train_index": 21735,
+          "top": 1,
+          "left": 12
+        },
+        {
+          "train_index": 22790,
+          "top": 21,
+          "left": 0
+        },
+        {
+          "train_index": 47631,
+          "top": 8,
+          "left": 22
+        },
+        {
+          "train_index": 6084,
+          "top": 1,
+          "left": 16
+        },
+        {
+          "train_index": 24495,
+          "top": 16,
+          "left": 19
+        },
+        {
+          "train_index": 28483,
+          "top": 11,
+          "left": 3
+        },
+        {
+          "train_index": 44248,
+          "top": 11,
+          "left": 15
+        },
+        {
+          "train_index": 46927,
+          "top": 15,
+          "left": 6
+        },
+        {
+          "train_index": 3071,
+          "top": 17,
+          "left": 11
+        },
+        {
+          "train_index": 44021,
+          "top": 18,
+          "left": 20
+        },
+        {
+          "train_index": 48349,
+          "top": 2,
+          "left": 4
+        },
+        {
+          "train_index": 42099,
+          "top": 10,
+          "left": 9
+        }
+      ],
+      "patches": {
+        "optimized": {
+          "shape": [
+            3,
+            5,
+            5
+          ],
+          "dtype": "torch.float32",
+          "min": 0.0,
+          "max": 1.0,
+          "tensor_sha256": "9d8af77e2c8ed61f8d7721d04fd07e6e1dcc11d34dc2b2f1223b50ff58289047"
+        },
+        "noise": {
+          "shape": [
+            100,
+            3,
+            5,
+            5
+          ],
+          "dtype": "torch.float32",
+          "min": 2.4080276489257812e-05,
+          "max": 0.9999009966850281,
+          "tensor_sha256": "2cd75a828a4803fdfbd900441164e05293ebf9600ef5d86c89072f2d0d32966a"
+        },
+        "real": {
+          "shape": [
+            100,
+            3,
+            5,
+            5
+          ],
+          "dtype": "torch.float32",
+          "min": 0.0,
+          "max": 1.0,
+          "tensor_sha256": "343c1b6b98ae962508c8ece1282f450539a32063429a3e7069f75ec7e12dd54a"
+        }
+      }
+    },
+    "7": {
+      "optimized_file": "outputs/untargeted/patch_7.pt",
+      "optimized_file_sha256": "3cb5865aa9d10fbabf97460be7f48e26b72b4f79d069fdd4876d70a45696e7d8",
+      "baseline_seed": 668,
+      "baseline_pool": 100,
+      "real_crops": [
+        {
+          "train_index": 46227,
+          "top": 6,
+          "left": 7
+        },
+        {
+          "train_index": 8683,
+          "top": 25,
+          "left": 23
+        },
+        {
+          "train_index": 16475,
+          "top": 17,
+          "left": 0
+        },
+        {
+          "train_index": 28931,
+          "top": 23,
+          "left": 20
+        },
+        {
+          "train_index": 25218,
+          "top": 2,
+          "left": 19
+        },
+        {
+          "train_index": 37015,
+          "top": 13,
+          "left": 9
+        },
+        {
+          "train_index": 9333,
+          "top": 20,
+          "left": 14
+        },
+        {
+          "train_index": 21888,
+          "top": 24,
+          "left": 10
+        },
+        {
+          "train_index": 6679,
+          "top": 12,
+          "left": 16
+        },
+        {
+          "train_index": 48056,
+          "top": 8,
+          "left": 19
+        },
+        {
+          "train_index": 5123,
+          "top": 11,
+          "left": 13
+        },
+        {
+          "train_index": 24159,
+          "top": 21,
+          "left": 25
+        },
+        {
+          "train_index": 24984,
+          "top": 3,
+          "left": 19
+        },
+        {
+          "train_index": 24076,
+          "top": 20,
+          "left": 13
+        },
+        {
+          "train_index": 36286,
+          "top": 13,
+          "left": 12
+        },
+        {
+          "train_index": 39341,
+          "top": 16,
+          "left": 15
+        },
+        {
+          "train_index": 47442,
+          "top": 7,
+          "left": 17
+        },
+        {
+          "train_index": 4898,
+          "top": 18,
+          "left": 5
+        },
+        {
+          "train_index": 9471,
+          "top": 20,
+          "left": 15
+        },
+        {
+          "train_index": 10122,
+          "top": 23,
+          "left": 0
+        },
+        {
+          "train_index": 25700,
+          "top": 5,
+          "left": 17
+        },
+        {
+          "train_index": 9824,
+          "top": 25,
+          "left": 10
+        },
+        {
+          "train_index": 20954,
+          "top": 13,
+          "left": 14
+        },
+        {
+          "train_index": 11064,
+          "top": 10,
+          "left": 16
+        },
+        {
+          "train_index": 46240,
+          "top": 19,
+          "left": 13
+        },
+        {
+          "train_index": 48462,
+          "top": 25,
+          "left": 5
+        },
+        {
+          "train_index": 49119,
+          "top": 20,
+          "left": 19
+        },
+        {
+          "train_index": 16157,
+          "top": 12,
+          "left": 18
+        },
+        {
+          "train_index": 26307,
+          "top": 17,
+          "left": 7
+        },
+        {
+          "train_index": 9475,
+          "top": 6,
+          "left": 14
+        },
+        {
+          "train_index": 15646,
+          "top": 21,
+          "left": 2
+        },
+        {
+          "train_index": 38019,
+          "top": 24,
+          "left": 11
+        },
+        {
+          "train_index": 2151,
+          "top": 1,
+          "left": 15
+        },
+        {
+          "train_index": 388,
+          "top": 13,
+          "left": 0
+        },
+        {
+          "train_index": 27292,
+          "top": 25,
+          "left": 19
+        },
+        {
+          "train_index": 34523,
+          "top": 25,
+          "left": 13
+        },
+        {
+          "train_index": 9839,
+          "top": 13,
+          "left": 24
+        },
+        {
+          "train_index": 3233,
+          "top": 14,
+          "left": 24
+        },
+        {
+          "train_index": 24648,
+          "top": 6,
+          "left": 5
+        },
+        {
+          "train_index": 26995,
+          "top": 23,
+          "left": 6
+        },
+        {
+          "train_index": 32043,
+          "top": 12,
+          "left": 10
+        },
+        {
+          "train_index": 28834,
+          "top": 11,
+          "left": 5
+        },
+        {
+          "train_index": 19905,
+          "top": 8,
+          "left": 2
+        },
+        {
+          "train_index": 37739,
+          "top": 6,
+          "left": 21
+        },
+        {
+          "train_index": 46310,
+          "top": 4,
+          "left": 20
+        },
+        {
+          "train_index": 26624,
+          "top": 19,
+          "left": 21
+        },
+        {
+          "train_index": 1330,
+          "top": 20,
+          "left": 9
+        },
+        {
+          "train_index": 31203,
+          "top": 11,
+          "left": 18
+        },
+        {
+          "train_index": 32711,
+          "top": 3,
+          "left": 24
+        },
+        {
+          "train_index": 44917,
+          "top": 16,
+          "left": 5
+        },
+        {
+          "train_index": 4678,
+          "top": 22,
+          "left": 21
+        },
+        {
+          "train_index": 43375,
+          "top": 13,
+          "left": 17
+        },
+        {
+          "train_index": 12352,
+          "top": 3,
+          "left": 15
+        },
+        {
+          "train_index": 15484,
+          "top": 12,
+          "left": 13
+        },
+        {
+          "train_index": 24647,
+          "top": 25,
+          "left": 7
+        },
+        {
+          "train_index": 38167,
+          "top": 19,
+          "left": 10
+        },
+        {
+          "train_index": 36960,
+          "top": 16,
+          "left": 17
+        },
+        {
+          "train_index": 23483,
+          "top": 18,
+          "left": 6
+        },
+        {
+          "train_index": 33369,
+          "top": 16,
+          "left": 4
+        },
+        {
+          "train_index": 7687,
+          "top": 22,
+          "left": 24
+        },
+        {
+          "train_index": 30607,
+          "top": 5,
+          "left": 15
+        },
+        {
+          "train_index": 29917,
+          "top": 6,
+          "left": 3
+        },
+        {
+          "train_index": 10592,
+          "top": 20,
+          "left": 10
+        },
+        {
+          "train_index": 16869,
+          "top": 3,
+          "left": 11
+        },
+        {
+          "train_index": 23161,
+          "top": 12,
+          "left": 8
+        },
+        {
+          "train_index": 10394,
+          "top": 0,
+          "left": 20
+        },
+        {
+          "train_index": 30004,
+          "top": 1,
+          "left": 2
+        },
+        {
+          "train_index": 31190,
+          "top": 8,
+          "left": 16
+        },
+        {
+          "train_index": 8925,
+          "top": 10,
+          "left": 0
+        },
+        {
+          "train_index": 45728,
+          "top": 1,
+          "left": 20
+        },
+        {
+          "train_index": 46628,
+          "top": 17,
+          "left": 17
+        },
+        {
+          "train_index": 42779,
+          "top": 14,
+          "left": 7
+        },
+        {
+          "train_index": 18856,
+          "top": 23,
+          "left": 19
+        },
+        {
+          "train_index": 18258,
+          "top": 23,
+          "left": 4
+        },
+        {
+          "train_index": 12733,
+          "top": 18,
+          "left": 13
+        },
+        {
+          "train_index": 44186,
+          "top": 14,
+          "left": 14
+        },
+        {
+          "train_index": 40582,
+          "top": 4,
+          "left": 15
+        },
+        {
+          "train_index": 3285,
+          "top": 6,
+          "left": 16
+        },
+        {
+          "train_index": 8010,
+          "top": 19,
+          "left": 12
+        },
+        {
+          "train_index": 28029,
+          "top": 11,
+          "left": 23
+        },
+        {
+          "train_index": 26548,
+          "top": 0,
+          "left": 11
+        },
+        {
+          "train_index": 36018,
+          "top": 2,
+          "left": 4
+        },
+        {
+          "train_index": 20581,
+          "top": 20,
+          "left": 17
+        },
+        {
+          "train_index": 8527,
+          "top": 3,
+          "left": 10
+        },
+        {
+          "train_index": 35298,
+          "top": 4,
+          "left": 11
+        },
+        {
+          "train_index": 17393,
+          "top": 3,
+          "left": 10
+        },
+        {
+          "train_index": 24595,
+          "top": 11,
+          "left": 20
+        },
+        {
+          "train_index": 10010,
+          "top": 14,
+          "left": 4
+        },
+        {
+          "train_index": 49918,
+          "top": 8,
+          "left": 2
+        },
+        {
+          "train_index": 48304,
+          "top": 15,
+          "left": 1
+        },
+        {
+          "train_index": 44208,
+          "top": 14,
+          "left": 22
+        },
+        {
+          "train_index": 14500,
+          "top": 0,
+          "left": 12
+        },
+        {
+          "train_index": 41542,
+          "top": 21,
+          "left": 2
+        },
+        {
+          "train_index": 42557,
+          "top": 12,
+          "left": 8
+        },
+        {
+          "train_index": 40525,
+          "top": 0,
+          "left": 16
+        },
+        {
+          "train_index": 45200,
+          "top": 19,
+          "left": 9
+        },
+        {
+          "train_index": 43822,
+          "top": 24,
+          "left": 7
+        },
+        {
+          "train_index": 11830,
+          "top": 3,
+          "left": 10
+        },
+        {
+          "train_index": 13834,
+          "top": 18,
+          "left": 20
+        },
+        {
+          "train_index": 9620,
+          "top": 8,
+          "left": 12
+        }
+      ],
+      "patches": {
+        "optimized": {
+          "shape": [
+            3,
+            7,
+            7
+          ],
+          "dtype": "torch.float32",
+          "min": 0.0,
+          "max": 1.0,
+          "tensor_sha256": "7093ab04f36de9b58e4bd53a44f2cb20ecc4846ada3a2cbf0ee5e6649f249584"
+        },
+        "noise": {
+          "shape": [
+            100,
+            3,
+            7,
+            7
+          ],
+          "dtype": "torch.float32",
+          "min": 1.1324882507324219e-05,
+          "max": 0.9999306201934814,
+          "tensor_sha256": "3502acaf89bb63da693280e561ae96fe20d521e023e6017f9cdd1b4823814ce2"
+        },
+        "real": {
+          "shape": [
+            100,
+            3,
+            7,
+            7
+          ],
+          "dtype": "torch.float32",
+          "min": 0.0,
+          "max": 1.0,
+          "tensor_sha256": "fd34a00a9b016b883ff68bbad5223c238bad9174b0c127e4a68eddecfc7f42a5"
+        }
+      }
+    },
+    "16": {
+      "optimized_file": "outputs/untargeted/patch_16.pt",
+      "optimized_file_sha256": "e743f65225368f248de9d9c07843c093c4996e6f33349cdba2be18b08c0d0892",
+      "baseline_seed": 677,
+      "baseline_pool": 100,
+      "real_crops": [
+        {
+          "train_index": 40512,
+          "top": 9,
+          "left": 1
+        },
+        {
+          "train_index": 41770,
+          "top": 0,
+          "left": 7
+        },
+        {
+          "train_index": 28376,
+          "top": 0,
+          "left": 12
+        },
+        {
+          "train_index": 47703,
+          "top": 15,
+          "left": 16
+        },
+        {
+          "train_index": 45514,
+          "top": 14,
+          "left": 0
+        },
+        {
+          "train_index": 40157,
+          "top": 9,
+          "left": 12
+        },
+        {
+          "train_index": 35957,
+          "top": 1,
+          "left": 8
+        },
+        {
+          "train_index": 18574,
+          "top": 8,
+          "left": 12
+        },
+        {
+          "train_index": 28193,
+          "top": 5,
+          "left": 16
+        },
+        {
+          "train_index": 36050,
+          "top": 5,
+          "left": 14
+        },
+        {
+          "train_index": 41607,
+          "top": 6,
+          "left": 14
+        },
+        {
+          "train_index": 24703,
+          "top": 9,
+          "left": 8
+        },
+        {
+          "train_index": 8427,
+          "top": 6,
+          "left": 8
+        },
+        {
+          "train_index": 36477,
+          "top": 1,
+          "left": 1
+        },
+        {
+          "train_index": 44022,
+          "top": 2,
+          "left": 9
+        },
+        {
+          "train_index": 19421,
+          "top": 7,
+          "left": 3
+        },
+        {
+          "train_index": 43534,
+          "top": 13,
+          "left": 13
+        },
+        {
+          "train_index": 18897,
+          "top": 16,
+          "left": 14
+        },
+        {
+          "train_index": 44879,
+          "top": 14,
+          "left": 8
+        },
+        {
+          "train_index": 6764,
+          "top": 1,
+          "left": 14
+        },
+        {
+          "train_index": 16887,
+          "top": 12,
+          "left": 6
+        },
+        {
+          "train_index": 32932,
+          "top": 3,
+          "left": 3
+        },
+        {
+          "train_index": 13507,
+          "top": 1,
+          "left": 11
+        },
+        {
+          "train_index": 41274,
+          "top": 15,
+          "left": 16
+        },
+        {
+          "train_index": 18901,
+          "top": 16,
+          "left": 12
+        },
+        {
+          "train_index": 25099,
+          "top": 6,
+          "left": 4
+        },
+        {
+          "train_index": 44670,
+          "top": 10,
+          "left": 3
+        },
+        {
+          "train_index": 11401,
+          "top": 6,
+          "left": 11
+        },
+        {
+          "train_index": 22399,
+          "top": 13,
+          "left": 6
+        },
+        {
+          "train_index": 39255,
+          "top": 14,
+          "left": 13
+        },
+        {
+          "train_index": 35884,
+          "top": 16,
+          "left": 4
+        },
+        {
+          "train_index": 43505,
+          "top": 5,
+          "left": 2
+        },
+        {
+          "train_index": 3858,
+          "top": 0,
+          "left": 6
+        },
+        {
+          "train_index": 7310,
+          "top": 16,
+          "left": 16
+        },
+        {
+          "train_index": 28638,
+          "top": 6,
+          "left": 8
+        },
+        {
+          "train_index": 11117,
+          "top": 13,
+          "left": 9
+        },
+        {
+          "train_index": 27350,
+          "top": 12,
+          "left": 1
+        },
+        {
+          "train_index": 19407,
+          "top": 0,
+          "left": 11
+        },
+        {
+          "train_index": 12548,
+          "top": 8,
+          "left": 7
+        },
+        {
+          "train_index": 31196,
+          "top": 3,
+          "left": 2
+        },
+        {
+          "train_index": 19550,
+          "top": 4,
+          "left": 11
+        },
+        {
+          "train_index": 243,
+          "top": 10,
+          "left": 5
+        },
+        {
+          "train_index": 7678,
+          "top": 12,
+          "left": 0
+        },
+        {
+          "train_index": 27568,
+          "top": 16,
+          "left": 5
+        },
+        {
+          "train_index": 24250,
+          "top": 2,
+          "left": 6
+        },
+        {
+          "train_index": 29866,
+          "top": 4,
+          "left": 0
+        },
+        {
+          "train_index": 12978,
+          "top": 12,
+          "left": 11
+        },
+        {
+          "train_index": 6667,
+          "top": 14,
+          "left": 9
+        },
+        {
+          "train_index": 20524,
+          "top": 9,
+          "left": 1
+        },
+        {
+          "train_index": 41647,
+          "top": 14,
+          "left": 9
+        },
+        {
+          "train_index": 8653,
+          "top": 4,
+          "left": 4
+        },
+        {
+          "train_index": 3466,
+          "top": 9,
+          "left": 7
+        },
+        {
+          "train_index": 18945,
+          "top": 6,
+          "left": 12
+        },
+        {
+          "train_index": 16143,
+          "top": 7,
+          "left": 8
+        },
+        {
+          "train_index": 49115,
+          "top": 15,
+          "left": 14
+        },
+        {
+          "train_index": 44037,
+          "top": 12,
+          "left": 3
+        },
+        {
+          "train_index": 42629,
+          "top": 16,
+          "left": 9
+        },
+        {
+          "train_index": 6972,
+          "top": 8,
+          "left": 3
+        },
+        {
+          "train_index": 38477,
+          "top": 1,
+          "left": 15
+        },
+        {
+          "train_index": 30762,
+          "top": 8,
+          "left": 15
+        },
+        {
+          "train_index": 44209,
+          "top": 15,
+          "left": 15
+        },
+        {
+          "train_index": 37322,
+          "top": 8,
+          "left": 11
+        },
+        {
+          "train_index": 1077,
+          "top": 11,
+          "left": 9
+        },
+        {
+          "train_index": 6416,
+          "top": 16,
+          "left": 13
+        },
+        {
+          "train_index": 39603,
+          "top": 0,
+          "left": 5
+        },
+        {
+          "train_index": 1838,
+          "top": 3,
+          "left": 15
+        },
+        {
+          "train_index": 40031,
+          "top": 3,
+          "left": 4
+        },
+        {
+          "train_index": 36975,
+          "top": 13,
+          "left": 6
+        },
+        {
+          "train_index": 43941,
+          "top": 13,
+          "left": 4
+        },
+        {
+          "train_index": 20388,
+          "top": 1,
+          "left": 9
+        },
+        {
+          "train_index": 2915,
+          "top": 5,
+          "left": 15
+        },
+        {
+          "train_index": 33846,
+          "top": 1,
+          "left": 12
+        },
+        {
+          "train_index": 14935,
+          "top": 0,
+          "left": 12
+        },
+        {
+          "train_index": 2886,
+          "top": 8,
+          "left": 6
+        },
+        {
+          "train_index": 37602,
+          "top": 7,
+          "left": 11
+        },
+        {
+          "train_index": 26085,
+          "top": 15,
+          "left": 9
+        },
+        {
+          "train_index": 23725,
+          "top": 12,
+          "left": 8
+        },
+        {
+          "train_index": 9511,
+          "top": 13,
+          "left": 10
+        },
+        {
+          "train_index": 28753,
+          "top": 12,
+          "left": 7
+        },
+        {
+          "train_index": 26041,
+          "top": 7,
+          "left": 15
+        },
+        {
+          "train_index": 8469,
+          "top": 14,
+          "left": 9
+        },
+        {
+          "train_index": 48464,
+          "top": 10,
+          "left": 3
+        },
+        {
+          "train_index": 35751,
+          "top": 1,
+          "left": 1
+        },
+        {
+          "train_index": 15293,
+          "top": 3,
+          "left": 7
+        },
+        {
+          "train_index": 44460,
+          "top": 15,
+          "left": 1
+        },
+        {
+          "train_index": 38269,
+          "top": 9,
+          "left": 10
+        },
+        {
+          "train_index": 21457,
+          "top": 2,
+          "left": 15
+        },
+        {
+          "train_index": 25149,
+          "top": 2,
+          "left": 5
+        },
+        {
+          "train_index": 41833,
+          "top": 11,
+          "left": 11
+        },
+        {
+          "train_index": 8931,
+          "top": 14,
+          "left": 12
+        },
+        {
+          "train_index": 43028,
+          "top": 13,
+          "left": 9
+        },
+        {
+          "train_index": 12793,
+          "top": 9,
+          "left": 6
+        },
+        {
+          "train_index": 43017,
+          "top": 14,
+          "left": 10
+        },
+        {
+          "train_index": 13989,
+          "top": 3,
+          "left": 4
+        },
+        {
+          "train_index": 33449,
+          "top": 5,
+          "left": 2
+        },
+        {
+          "train_index": 47537,
+          "top": 11,
+          "left": 13
+        },
+        {
+          "train_index": 14950,
+          "top": 15,
+          "left": 5
+        },
+        {
+          "train_index": 45652,
+          "top": 8,
+          "left": 3
+        },
+        {
+          "train_index": 14984,
+          "top": 15,
+          "left": 15
+        },
+        {
+          "train_index": 16621,
+          "top": 10,
+          "left": 9
+        }
+      ],
+      "patches": {
+        "optimized": {
+          "shape": [
+            3,
+            16,
+            16
+          ],
+          "dtype": "torch.float32",
+          "min": 0.0,
+          "max": 1.0,
+          "tensor_sha256": "dff5117ab4f15f4d674c1ded3f1bf088081ee8e7d13dfd0bf86957c1fa6bd93d"
+        },
+        "noise": {
+          "shape": [
+            100,
+            3,
+            16,
+            16
+          ],
+          "dtype": "torch.float32",
+          "min": 9.953975677490234e-06,
+          "max": 0.9999871253967285,
+          "tensor_sha256": "a872e13476bb923165b2a61effa9ee6cdb1e90190afa5e7c21a1f393c1b9ba94"
+        },
+        "real": {
+          "shape": [
+            100,
+            3,
+            16,
+            16
+          ],
+          "dtype": "torch.float32",
+          "min": 0.0,
+          "max": 1.0,
+          "tensor_sha256": "a2d549b21aecb4f4217ee104c7eae3f1dde241ca5a4afc29aeb8b26242d50bc6"
+        }
+      }
+    }
+  },
+  "models": {
+    "vgg16_bn": {
+      "weights": {
+        "file": "compatibility/vendor/PyTorch_CIFAR10/cifar10_models/state_dicts/vgg16_bn.pt",
+        "sha256": "9c10607463b05f9bf3b879eeb06f24e5ef80db2c25d7c3a0e642d6e4aa98cf5c",
+        "strict": true,
+        "missing_keys": [],
+        "unexpected_keys": []
+      },
+      "state_sha256_before": "3e9513ec1a52947739e78f47e7a66120d7344ebed0ed7e281673a2b5474df0f2",
+      "clean_correct": 9400,
+      "clean_accuracy_percent": 94.0,
+      "clean_seconds": 30.471358126960695,
+      "clean_prediction_sha256": "f69ef2e4d88990bf2bfa46e041f354d7610752c85bea26cfaf6bef4f2909b0c5",
+      "eval_mode": true,
+      "all_parameters_frozen": true,
+      "state_sha256_after": "3e9513ec1a52947739e78f47e7a66120d7344ebed0ed7e281673a2b5474df0f2",
+      "parameters_and_buffers_unchanged": true
+    },
+    "densenet121": {
+      "weights": {
+        "file": "compatibility/vendor/PyTorch_CIFAR10/cifar10_models/state_dicts/densenet121.pt",
+        "sha256": "8d5c7e8d0383f660de7201d1b29c9964c0f4393394e6066460bee04a68f01173",
+        "strict": true,
+        "missing_keys": [],
+        "unexpected_keys": []
+      },
+      "state_sha256_before": "d965a42e3c5653faba9d284f37c4506c98bf926532b1cdb0bc5672ffb0ba7c4c",
+      "clean_correct": 9406,
+      "clean_accuracy_percent": 94.06,
+      "clean_seconds": 36.80965939676389,
+      "clean_prediction_sha256": "ed42f7c1a18acd98e4fec51dd2a2bff8f8d914ec6886562ee7aa75ade7122c2d",
+      "eval_mode": true,
+      "all_parameters_frozen": true,
+      "state_sha256_after": "d965a42e3c5653faba9d284f37c4506c98bf926532b1cdb0bc5672ffb0ba7c4c",
+      "parameters_and_buffers_unchanged": true
+    },
+    "resnet18": {
+      "weights": {
+        "file": "compatibility/vendor/PyTorch_CIFAR10/cifar10_models/state_dicts/resnet18.pt",
+        "sha256": "72d30ca70e7d54e24a26628113604c40bc872eb8dc7a44f50ec58c3a1400f1b0",
+        "strict": true,
+        "missing_keys": [],
+        "unexpected_keys": []
+      },
+      "state_sha256_before": "e8c99369227b725d49fff5be689b048bf719bf6f847142428c2238e350cf167b",
+      "clean_correct": 9307,
+      "clean_accuracy_percent": 93.07,
+      "clean_seconds": 14.582599014043808,
+      "clean_prediction_sha256": "54e6d1610ea17b54f1be2217551b7fb67d6996eaa919d4dae02ef9d4823ed02f",
+      "eval_mode": true,
+      "all_parameters_frozen": true,
+      "state_sha256_after": "e8c99369227b725d49fff5be689b048bf719bf6f847142428c2238e350cf167b",
+      "parameters_and_buffers_unchanged": true
+    }
+  },
+  "measurements": [
+    {
+      "Model": "ResNet18",
+      "Patch Size": 3,
+      "Placement": "random",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 82.17,
+      "ASR Numerator": 1239,
+      "ASR Denominator": 9307,
+      "ASR (%)": 13.312560438379714,
+      "seconds": 15.367114376276731,
+      "member1_score": {
+        "asr": 0.13312560319900513,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.8216999769210815,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "8642cdb3746d687df7cd7ab22db8e58dc0edf20d69a94116b7b1721174c01c63"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 3,
+      "Placement": "random",
+      "Patch Type": "noise",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 89.98,
+      "ASR Numerator": 408,
+      "ASR Denominator": 9307,
+      "ASR (%)": 4.383797141936177,
+      "seconds": 14.825579065829515,
+      "member1_score": {
+        "asr": 0.04383797198534012,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.8998000025749207,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "9a245b8cb0f1b555ed8e692afe8b6687f1c20507bceb65a8f1b1673981b06856"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 3,
+      "Placement": "random",
+      "Patch Type": "real",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 91.13,
+      "ASR Numerator": 279,
+      "ASR Denominator": 9307,
+      "ASR (%)": 2.9977436338240033,
+      "seconds": 14.89709350420162,
+      "member1_score": {
+        "asr": 0.02997743710875511,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.911300003528595,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "e1236b38c8d669c31ff331e059aeab51d0d62e9f2afc607cc33c5cbbaf2a8dbb"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 3,
+      "Placement": "fixed",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 92.75,
+      "ASR Numerator": 71,
+      "ASR Denominator": 9307,
+      "ASR (%)": 0.7628666595035994,
+      "seconds": 15.03058863338083,
+      "member1_score": {
+        "asr": 0.007628666702657938,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.9275000095367432,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "d574d4cd63b9e2681ecbb691c517dce628da4a6c301c2acfeddee2f4ee8ad1cd"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 3,
+      "Placement": "fixed",
+      "Patch Type": "noise",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 92.96,
+      "ASR Numerator": 40,
+      "ASR Denominator": 9307,
+      "ASR (%)": 0.42978403352315464,
+      "seconds": 14.858654641080648,
+      "member1_score": {
+        "asr": 0.004297840408980846,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.9296000003814697,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "072710f6563e71adfd89fa9b5c00ab46c27d1167e29a900a1dfe5ce45a50c1f2"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 3,
+      "Placement": "fixed",
+      "Patch Type": "real",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 92.85,
+      "ASR Numerator": 42,
+      "ASR Denominator": 9307,
+      "ASR (%)": 0.45127323519931234,
+      "seconds": 15.019551395904273,
+      "member1_score": {
+        "asr": 0.00451273238286376,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.9284999966621399,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "8dcd7c66425bcb0fde8084cc9ec115804d7059deb22e6dc96e160fbadb57cbd7"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 5,
+      "Placement": "random",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 71.86,
+      "ASR Numerator": 2296,
+      "ASR Denominator": 9307,
+      "ASR (%)": 24.669603524229075,
+      "seconds": 15.0070975497365,
+      "member1_score": {
+        "asr": 0.24669604003429413,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.7185999751091003,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "ac7136c7fa1ee24d0ffd20ec33035d8d096b814c0750705f3823e320b4ddc657"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 5,
+      "Placement": "random",
+      "Patch Type": "noise",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 86.17,
+      "ASR Numerator": 841,
+      "ASR Denominator": 9307,
+      "ASR (%)": 9.036209304824325,
+      "seconds": 14.855162349063903,
+      "member1_score": {
+        "asr": 0.09036209434270859,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.8616999983787537,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "2161c1ae8cc8dcf762446087ba6863d15a949a70cf1862e61447db1d75ef10fa"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 5,
+      "Placement": "random",
+      "Patch Type": "real",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 90.17,
+      "ASR Numerator": 423,
+      "ASR Denominator": 9307,
+      "ASR (%)": 4.54496615450736,
+      "seconds": 14.946633679326624,
+      "member1_score": {
+        "asr": 0.04544966295361519,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.9017000198364258,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "77220385fe84118862995e076ac19cf4f2044f88daf9e2faa770e26c86f83498"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 5,
+      "Placement": "fixed",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 92.21,
+      "ASR Numerator": 172,
+      "ASR Denominator": 9307,
+      "ASR (%)": 1.8480713441495649,
+      "seconds": 14.864674976095557,
+      "member1_score": {
+        "asr": 0.018480712547898293,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.9221000075340271,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "549b921f045ad836063623d4909cce717b0e2113bbc2b9f6a8741cb26ce90f55"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 5,
+      "Placement": "fixed",
+      "Patch Type": "noise",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 92.66,
+      "ASR Numerator": 101,
+      "ASR Denominator": 9307,
+      "ASR (%)": 1.0852046846459653,
+      "seconds": 15.045443696901202,
+      "member1_score": {
+        "asr": 0.010852047242224216,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.9265999794006348,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "81676b00bca06b23ac0d4024c97d99a171d28961aa9a511db003e8fcecd40b8d"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 5,
+      "Placement": "fixed",
+      "Patch Type": "real",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 92.85,
+      "ASR Numerator": 76,
+      "ASR Denominator": 9307,
+      "ASR (%)": 0.8165896636939938,
+      "seconds": 15.050843642093241,
+      "member1_score": {
+        "asr": 0.008165896870195866,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.9284999966621399,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "a814102aa17ef904791f5f8f9ff8d0e6000a20d18d2c560c17cbe384ca36b93c"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 7,
+      "Placement": "random",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 46.98,
+      "ASR Numerator": 4729,
+      "ASR Denominator": 9307,
+      "ASR (%)": 50.811217363274956,
+      "seconds": 14.871044481638819,
+      "member1_score": {
+        "asr": 0.5081121921539307,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.4697999954223633,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "107eb5f0658f1bcd7bacb2d478a12da62de38da59f093b34112e0df16e92d338"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 7,
+      "Placement": "random",
+      "Patch Type": "noise",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 82.63,
+      "ASR Numerator": 1193,
+      "ASR Denominator": 9307,
+      "ASR (%)": 12.818308799828086,
+      "seconds": 14.945555538870394,
+      "member1_score": {
+        "asr": 0.12818308174610138,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.8263000249862671,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "0b8bcaabab7c2c3fbeb2873838308a688de21024aa961d11e9e88a8a5e0c2e4d"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 7,
+      "Placement": "random",
+      "Patch Type": "real",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 87.23,
+      "ASR Numerator": 715,
+      "ASR Denominator": 9307,
+      "ASR (%)": 7.682389599226389,
+      "seconds": 15.235249811317772,
+      "member1_score": {
+        "asr": 0.0768238976597786,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.8723000288009644,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "4ce4a2e6245bf51277009e376208830431b4856f344687238c5eca5b103e4bb2"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 7,
+      "Placement": "fixed",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 91.37,
+      "ASR Numerator": 288,
+      "ASR Denominator": 9307,
+      "ASR (%)": 3.094445041366713,
+      "seconds": 14.956189408898354,
+      "member1_score": {
+        "asr": 0.030944449827075005,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.9136999845504761,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "962af5a0a120f77f3637adac492c1bc60694a8b373e486c5ff0ce5d3983c0dc3"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 7,
+      "Placement": "fixed",
+      "Patch Type": "noise",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 92.37,
+      "ASR Numerator": 158,
+      "ASR Denominator": 9307,
+      "ASR (%)": 1.6976469324164607,
+      "seconds": 15.278193371836096,
+      "member1_score": {
+        "asr": 0.01697647012770176,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.9236999750137329,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "347db66c54e2bbd89797766bf399733302637a1e80d5644e343e2a6c701ce5c4"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 7,
+      "Placement": "fixed",
+      "Patch Type": "real",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 92.51,
+      "ASR Numerator": 141,
+      "ASR Denominator": 9307,
+      "ASR (%)": 1.51498871816912,
+      "seconds": 15.317582217976451,
+      "member1_score": {
+        "asr": 0.015149886719882488,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.9251000285148621,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "cfeb0696ac710e1b335180949aeb2b0ab84b3a46be031903c3f0358d805cf944"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 16,
+      "Placement": "random",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 10.38,
+      "ASR Numerator": 8326,
+      "ASR Denominator": 9307,
+      "ASR (%)": 89.45954657784463,
+      "seconds": 15.038936018012464,
+      "member1_score": {
+        "asr": 0.8945954442024231,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.10379999876022339,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "8d922b4d725099ff16e6488513363157115d7a27b0607ba6dee74facaffc360c"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 16,
+      "Placement": "random",
+      "Patch Type": "noise",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 49.28,
+      "ASR Numerator": 4511,
+      "ASR Denominator": 9307,
+      "ASR (%)": 48.468894380573765,
+      "seconds": 15.046871702186763,
+      "member1_score": {
+        "asr": 0.484688937664032,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.4927999973297119,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "f487504206b81db3862fe671596aad5d79bc11cb2120e85fbbc1fe21bc15a9ee"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 16,
+      "Placement": "random",
+      "Patch Type": "real",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 53.41,
+      "ASR Numerator": 4105,
+      "ASR Denominator": 9307,
+      "ASR (%)": 44.10658644031374,
+      "seconds": 15.070107613224536,
+      "member1_score": {
+        "asr": 0.44106587767601013,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.5340999960899353,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "57c4e28f67759f61ca4a899dd42b90e7f77301e698eaacc090e28b27ac4a0aba"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 16,
+      "Placement": "fixed",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 11.87,
+      "ASR Numerator": 8178,
+      "ASR Denominator": 9307,
+      "ASR (%)": 87.86934565380896,
+      "seconds": 15.108449270948768,
+      "member1_score": {
+        "asr": 0.8786934614181519,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.11869999766349792,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "d7af0422c1573816d81efa7bc9b80eabf06b4304e0d30018ecffdc7b3714f4d8"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 16,
+      "Placement": "fixed",
+      "Patch Type": "noise",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 70.05,
+      "ASR Numerator": 2469,
+      "ASR Denominator": 9307,
+      "ASR (%)": 26.52841946921672,
+      "seconds": 14.945373770780861,
+      "member1_score": {
+        "asr": 0.2652841806411743,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.7005000114440918,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "be8da227dd55bdfd92a714bccf72618579c7ff6901c097306de1c14944f24189"
+    },
+    {
+      "Model": "ResNet18",
+      "Patch Size": 16,
+      "Placement": "fixed",
+      "Patch Type": "real",
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 75.4,
+      "ASR Numerator": 1920,
+      "ASR Denominator": 9307,
+      "ASR (%)": 20.629633609111423,
+      "seconds": 15.053476424887776,
+      "member1_score": {
+        "asr": 0.20629633963108063,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.7540000081062317,
+        "n_originally_correct": 9307
+      },
+      "prediction_sha256": "a995773609fc61bb7ae10f141d00f59a13e84debd56bf57e17630d0521ff4502"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 3,
+      "Placement": "random",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 83.88,
+      "ASR Numerator": 1124,
+      "ASR Denominator": 9400,
+      "ASR (%)": 11.957446808510639,
+      "seconds": 31.682228228077292,
+      "member1_score": {
+        "asr": 0.11957446485757828,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.8388000130653381,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "5df7ca2a0886b7e405d0fcddf54c0f446d9b4de4a40e80c36a2d663f3bdd9de2"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 3,
+      "Placement": "random",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 91.21,
+      "ASR Numerator": 361,
+      "ASR Denominator": 9400,
+      "ASR (%)": 3.8404255319148937,
+      "seconds": 31.436521673109382,
+      "member1_score": {
+        "asr": 0.038404256105422974,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.9121000170707703,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "06f75fec4c7b61f6efee3e1bfcc60f8dba1691e0f09182976209d15cf062b91e"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 3,
+      "Placement": "random",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 92.32,
+      "ASR Numerator": 251,
+      "ASR Denominator": 9400,
+      "ASR (%)": 2.6702127659574466,
+      "seconds": 31.416045975871384,
+      "member1_score": {
+        "asr": 0.02670212835073471,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.9232000112533569,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "379d031b877030c55a042b0d7aecc02b98357256b8890372a1b34597ebed17a5"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 3,
+      "Placement": "fixed",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 93.66,
+      "ASR Numerator": 72,
+      "ASR Denominator": 9400,
+      "ASR (%)": 0.7659574468085106,
+      "seconds": 31.351778334006667,
+      "member1_score": {
+        "asr": 0.007659574504941702,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.9366000294685364,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "474b9929ac64775ee3f1a2b3f584799946701347cbff4a13a48f41fac014d7ec"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 3,
+      "Placement": "fixed",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 93.82,
+      "ASR Numerator": 43,
+      "ASR Denominator": 9400,
+      "ASR (%)": 0.4574468085106383,
+      "seconds": 31.713838500902057,
+      "member1_score": {
+        "asr": 0.004574467893689871,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.9381999969482422,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "1dfba38670f509eb69501adabf49dcfb945372165af119a6c040436fc91d4ffe"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 3,
+      "Placement": "fixed",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 93.84,
+      "ASR Numerator": 35,
+      "ASR Denominator": 9400,
+      "ASR (%)": 0.3723404255319149,
+      "seconds": 31.33291112491861,
+      "member1_score": {
+        "asr": 0.0037234043702483177,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.9383999705314636,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "71177f72ef3532737006b874f20b32db4580b81c7d27038ce769791311fd80a0"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 5,
+      "Placement": "random",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 72.04,
+      "ASR Numerator": 2331,
+      "ASR Denominator": 9400,
+      "ASR (%)": 24.79787234042553,
+      "seconds": 31.453921420965344,
+      "member1_score": {
+        "asr": 0.24797871708869934,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.7203999757766724,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "ee73bc2ec50cd79dd0b6b54b7d9e96c3f97cca303c1221b26690e07d44e7bead"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 5,
+      "Placement": "random",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 88.03,
+      "ASR Numerator": 725,
+      "ASR Denominator": 9400,
+      "ASR (%)": 7.712765957446808,
+      "seconds": 31.597513628192246,
+      "member1_score": {
+        "asr": 0.07712765783071518,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.880299985408783,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "1158f93693f826a6336867495cd414286c34a1598015a3391a44b7510b70149c"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 5,
+      "Placement": "random",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 91.49,
+      "ASR Numerator": 353,
+      "ASR Denominator": 9400,
+      "ASR (%)": 3.75531914893617,
+      "seconds": 31.663732497021556,
+      "member1_score": {
+        "asr": 0.03755319118499756,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.914900004863739,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "38c097487a2ee69eeb59fb9ba0d8856af2863a5f3eecfe3c3076be570ae6937d"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 5,
+      "Placement": "fixed",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 92.95,
+      "ASR Numerator": 180,
+      "ASR Denominator": 9400,
+      "ASR (%)": 1.9148936170212767,
+      "seconds": 31.303937242832035,
+      "member1_score": {
+        "asr": 0.0191489364951849,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.9294999837875366,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "dae7079b109781765ea2b654c4a4c59789b229b7a6e2912ee761253caca51992"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 5,
+      "Placement": "fixed",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 93.38,
+      "ASR Numerator": 106,
+      "ASR Denominator": 9400,
+      "ASR (%)": 1.127659574468085,
+      "seconds": 31.642304175067693,
+      "member1_score": {
+        "asr": 0.011276595294475555,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.9337999820709229,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "135549a74d83d4714524ae9baed9fb6c50f6b442490895f25c254f01b67ceed0"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 5,
+      "Placement": "fixed",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 93.72,
+      "ASR Numerator": 70,
+      "ASR Denominator": 9400,
+      "ASR (%)": 0.7446808510638298,
+      "seconds": 31.855760484933853,
+      "member1_score": {
+        "asr": 0.0074468087404966354,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.9372000098228455,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "7f7e921bb5156f4806ab36d640c72fda477c34035acfc5e79142a76dcc20d78f"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 7,
+      "Placement": "random",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 69.99,
+      "ASR Numerator": 2515,
+      "ASR Denominator": 9400,
+      "ASR (%)": 26.75531914893617,
+      "seconds": 31.62299325922504,
+      "member1_score": {
+        "asr": 0.2675531804561615,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.6998999714851379,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "e60c09164ce6d1da47ce67687bfbb56c9a43a279d46e648d84d328560e6fd1c7"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 7,
+      "Placement": "random",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 85.51,
+      "ASR Numerator": 972,
+      "ASR Denominator": 9400,
+      "ASR (%)": 10.340425531914894,
+      "seconds": 31.66136030294001,
+      "member1_score": {
+        "asr": 0.10340425372123718,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.8550999760627747,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "b42a9dacc9a9e90611bc5446b935103e2dda891a482fbf110e2aef1e497512e9"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 7,
+      "Placement": "random",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 89.01,
+      "ASR Numerator": 604,
+      "ASR Denominator": 9400,
+      "ASR (%)": 6.425531914893617,
+      "seconds": 31.632923709694296,
+      "member1_score": {
+        "asr": 0.06425531953573227,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.8901000022888184,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "e96dfc6eb5ff55a6330218f068d03f63017bf946eae0c865d90ee9e8cad96924"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 7,
+      "Placement": "fixed",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 92.62,
+      "ASR Numerator": 236,
+      "ASR Denominator": 9400,
+      "ASR (%)": 2.5106382978723403,
+      "seconds": 31.643513054586947,
+      "member1_score": {
+        "asr": 0.025106383487582207,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.9261999726295471,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "791e2e270b3a5c60ffc02a347b9aa74d13554a69f481b3afbca18acceb6993ff"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 7,
+      "Placement": "fixed",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 93.09,
+      "ASR Numerator": 177,
+      "ASR Denominator": 9400,
+      "ASR (%)": 1.8829787234042554,
+      "seconds": 31.619091510772705,
+      "member1_score": {
+        "asr": 0.018829787150025368,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.930899977684021,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "ea5eb3f0a01df2e95f63b50320212b2ce4c813ca74d2d8c1cdb6e8084879e603"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 7,
+      "Placement": "fixed",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 93.3,
+      "ASR Numerator": 140,
+      "ASR Denominator": 9400,
+      "ASR (%)": 1.4893617021276595,
+      "seconds": 31.5089442236349,
+      "member1_score": {
+        "asr": 0.014893617480993271,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.9330000281333923,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "0428d5aa6d01998fe925199eaf7e35462839b250cc8e33a0970266dae063804f"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 16,
+      "Placement": "random",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 23.61,
+      "ASR Numerator": 7101,
+      "ASR Denominator": 9400,
+      "ASR (%)": 75.54255319148936,
+      "seconds": 31.580568390898407,
+      "member1_score": {
+        "asr": 0.7554255127906799,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.2361000031232834,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "e1d6fa13ea7a16abe0ed8c4d5c6784ff10f123bbf8686428f8dee79038b19b7f"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 16,
+      "Placement": "random",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 52.52,
+      "ASR Numerator": 4247,
+      "ASR Denominator": 9400,
+      "ASR (%)": 45.180851063829785,
+      "seconds": 31.451169013045728,
+      "member1_score": {
+        "asr": 0.45180851221084595,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.5252000093460083,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "e2aa03921115fb430549037ec5ce914bb6cb44207d48fc7435ff9721a0627fba"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 16,
+      "Placement": "random",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 57.08,
+      "ASR Numerator": 3798,
+      "ASR Denominator": 9400,
+      "ASR (%)": 40.40425531914894,
+      "seconds": 31.588673340156674,
+      "member1_score": {
+        "asr": 0.4040425419807434,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.5708000063896179,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "e758ec9d811559608904b795353f329dfea05b2345a408e78bcaac6fa9e4c284"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 16,
+      "Placement": "fixed",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 41.29,
+      "ASR Numerator": 5341,
+      "ASR Denominator": 9400,
+      "ASR (%)": 56.819148936170215,
+      "seconds": 31.54961401503533,
+      "member1_score": {
+        "asr": 0.5681914687156677,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.41290000081062317,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "20dc0f413985ef1743f585a33af2bfeb7f9f3e322ec22f3cf7c43a6169f87511"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 16,
+      "Placement": "fixed",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 71.17,
+      "ASR Numerator": 2416,
+      "ASR Denominator": 9400,
+      "ASR (%)": 25.70212765957447,
+      "seconds": 31.784984001889825,
+      "member1_score": {
+        "asr": 0.2570212781429291,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.7117000222206116,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "623f35bfe55c94c2a1f299c1b00d8057080e2ab28120069d61ec90ed60483e05"
+    },
+    {
+      "Model": "VGG16-BN",
+      "Patch Size": 16,
+      "Placement": "fixed",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.0,
+      "Patched Accuracy": 76.65,
+      "ASR Numerator": 1870,
+      "ASR Denominator": 9400,
+      "ASR (%)": 19.893617021276597,
+      "seconds": 31.65154031291604,
+      "member1_score": {
+        "asr": 0.19893616437911987,
+        "clean_acc": 0.9399999976158142,
+        "patched_acc": 0.7664999961853027,
+        "n_originally_correct": 9400
+      },
+      "prediction_sha256": "b4c9e1aadb42cdc35fcfbbbc51eb7f560f30d32b89de12015eaf33007d2a7289"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 3,
+      "Placement": "random",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 87.63,
+      "ASR Numerator": 771,
+      "ASR Denominator": 9406,
+      "ASR (%)": 8.196895598554114,
+      "seconds": 38.11023311316967,
+      "member1_score": {
+        "asr": 0.08196895569562912,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.8762999773025513,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "de46fe358a5330566f794d462566266c5d43e64f8a63a046e35579d4b0ff3842"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 3,
+      "Placement": "random",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 91.76,
+      "ASR Numerator": 309,
+      "ASR Denominator": 9406,
+      "ASR (%)": 3.2851371465022328,
+      "seconds": 38.17508041206747,
+      "member1_score": {
+        "asr": 0.03285137191414833,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.9175999760627747,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "7c6c89d75c22ef28a25fffd329f338a6c0870e310d7d9902e2172e78fed4b451"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 3,
+      "Placement": "random",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 92.66,
+      "ASR Numerator": 209,
+      "ASR Denominator": 9406,
+      "ASR (%)": 2.221985966404423,
+      "seconds": 38.262180254328996,
+      "member1_score": {
+        "asr": 0.022219859063625336,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.9265999794006348,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "578a46ce2512cfef63bba0aaffb4a8f77a4a6d2e9d17c6aae16f0c4d9ed3aa54"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 3,
+      "Placement": "fixed",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 93.97,
+      "ASR Numerator": 44,
+      "ASR Denominator": 9406,
+      "ASR (%)": 0.4677865192430364,
+      "seconds": 39.17520685587078,
+      "member1_score": {
+        "asr": 0.0046778651885688305,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.9397000074386597,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "d070133a0299ca003b9482e70e5291ddfcef49d77842236d71e9a84c1e0b4d7c"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 3,
+      "Placement": "fixed",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 93.95,
+      "ASR Numerator": 29,
+      "ASR Denominator": 9406,
+      "ASR (%)": 0.3083138422283649,
+      "seconds": 38.1096846293658,
+      "member1_score": {
+        "asr": 0.003083138493821025,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.9394999742507935,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "aed2d779dcd81e5ec181578e41318876f43a7efb5f286fbb5350952d3de29026"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 3,
+      "Placement": "fixed",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 93.96,
+      "ASR Numerator": 26,
+      "ASR Denominator": 9406,
+      "ASR (%)": 0.2764193068254306,
+      "seconds": 37.94630133593455,
+      "member1_score": {
+        "asr": 0.002764193108305335,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.9395999908447266,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "8ff0adc1ba436ec773b4a4abea8c31b398003707eb3cf4a31b81da9d8fbe94c3"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 5,
+      "Placement": "random",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 80.28,
+      "ASR Numerator": 1511,
+      "ASR Denominator": 9406,
+      "ASR (%)": 16.064214331277906,
+      "seconds": 38.350292635150254,
+      "member1_score": {
+        "asr": 0.16064214706420898,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.8027999997138977,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "92e538edc6f76e796e80b2c0997db03e3c49601114171799c24c86a3b4f0ae2f"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 5,
+      "Placement": "random",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 88.38,
+      "ASR Numerator": 671,
+      "ASR Denominator": 9406,
+      "ASR (%)": 7.133744418456304,
+      "seconds": 38.06672051316127,
+      "member1_score": {
+        "asr": 0.07133744657039642,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.8838000297546387,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "7d60fe7f65c4a1433596c064fffc5523427a50ea5c196af445f014448e3560e4"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 5,
+      "Placement": "random",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 91.61,
+      "ASR Numerator": 341,
+      "ASR Denominator": 9406,
+      "ASR (%)": 3.625345524133532,
+      "seconds": 37.998018416110426,
+      "member1_score": {
+        "asr": 0.03625345602631569,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.916100025177002,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "e85460affaaa81a890fa3851de047884f87b0ebe6b65a3169a4f91a1a1761738"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 5,
+      "Placement": "fixed",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 93.59,
+      "ASR Numerator": 112,
+      "ASR Denominator": 9406,
+      "ASR (%)": 1.1907293217095472,
+      "seconds": 38.64265390019864,
+      "member1_score": {
+        "asr": 0.01190729346126318,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.9358999729156494,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "8e38c705b264e23c3f1c1bea4b8256e926f8334cbca46381f81c38621326b9e8"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 5,
+      "Placement": "fixed",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 93.69,
+      "ASR Numerator": 82,
+      "ASR Denominator": 9406,
+      "ASR (%)": 0.8717839676802042,
+      "seconds": 37.64720503613353,
+      "member1_score": {
+        "asr": 0.008717839606106281,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.9369000196456909,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "a616a0985f9baca821c3655a5e8da6228f6562a3d0067042032a1319089f5e75"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 5,
+      "Placement": "fixed",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 93.81,
+      "ASR Numerator": 62,
+      "ASR Denominator": 9406,
+      "ASR (%)": 0.6591537316606422,
+      "seconds": 36.43072438472882,
+      "member1_score": {
+        "asr": 0.00659153750166297,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.9380999803543091,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "232f954efbffbe074b78aa80c8bd7f30e64a49bfcaeb4ed4a689d562283b6260"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 7,
+      "Placement": "random",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 76.85,
+      "ASR Numerator": 1872,
+      "ASR Denominator": 9406,
+      "ASR (%)": 19.902190091431002,
+      "seconds": 36.82795289484784,
+      "member1_score": {
+        "asr": 0.19902190566062927,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.7684999704360962,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "164bfa6fae056f0d456acdb5ca3d335fa174aed5f10baabf6f6c803dced2b3b1"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 7,
+      "Placement": "random",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 85.76,
+      "ASR Numerator": 971,
+      "ASR Denominator": 9406,
+      "ASR (%)": 10.323197958749734,
+      "seconds": 36.90389110939577,
+      "member1_score": {
+        "asr": 0.10323198139667511,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.8575999736785889,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "c7abf870277725f2a07dc9349402f91fb445ce57a3a9e02c34f0a52df08e10de"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 7,
+      "Placement": "random",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 89.32,
+      "ASR Numerator": 591,
+      "ASR Denominator": 9406,
+      "ASR (%)": 6.283223474378056,
+      "seconds": 36.67930124793202,
+      "member1_score": {
+        "asr": 0.06283223628997803,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.8931999802589417,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "512ba03897b6fa5e1adc6342e64466cb52a5555b1409aff4dcb85783dfa36f4e"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 7,
+      "Placement": "fixed",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 92.93,
+      "ASR Numerator": 200,
+      "ASR Denominator": 9406,
+      "ASR (%)": 2.12630236019562,
+      "seconds": 36.3224339839071,
+      "member1_score": {
+        "asr": 0.02126302383840084,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.9293000102043152,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "196f8ce210934bcbc16b07b936537cf158faf42fb5b5ce1852e33d82c995e6ee"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 7,
+      "Placement": "fixed",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 93.12,
+      "ASR Numerator": 175,
+      "ASR Denominator": 9406,
+      "ASR (%)": 1.8605145651711674,
+      "seconds": 36.406091270036995,
+      "member1_score": {
+        "asr": 0.018605146557092667,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.9312000274658203,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "69c12bade7af33278c51e3eb3873d35f9c4082b803c4a7c96d01e856728463c9"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 7,
+      "Placement": "fixed",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 93.48,
+      "ASR Numerator": 120,
+      "ASR Denominator": 9406,
+      "ASR (%)": 1.275781416117372,
+      "seconds": 37.132847527973354,
+      "member1_score": {
+        "asr": 0.01275781448930502,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.9348000288009644,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "fbb41b319e4e99f6ff120f953d8e53860e27827c69a0c3c433db686b2cb7d5e0"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 16,
+      "Placement": "random",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 24.02,
+      "ASR Numerator": 7058,
+      "ASR Denominator": 9406,
+      "ASR (%)": 75.03721029130342,
+      "seconds": 37.089429141022265,
+      "member1_score": {
+        "asr": 0.7503721117973328,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.2401999980211258,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "179e84ca37796915fd2f1a8ff13156f0e6e1ccf30d214213842e5d54fa0d28f3"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 16,
+      "Placement": "random",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 51.01,
+      "ASR Numerator": 4443,
+      "ASR Denominator": 9406,
+      "ASR (%)": 47.23580693174569,
+      "seconds": 37.06575689231977,
+      "member1_score": {
+        "asr": 0.4723580777645111,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.5101000070571899,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "b4a45b7f5b2aad7e74dbadefeb04fc9740d006d3d479fe7d9612d4cd6952b3b4"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 16,
+      "Placement": "random",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 54.33,
+      "ASR Numerator": 4095,
+      "ASR Denominator": 9406,
+      "ASR (%)": 43.536040825005315,
+      "seconds": 37.96825123112649,
+      "member1_score": {
+        "asr": 0.4353604018688202,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.5432999730110168,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "36fa293f34972d949e4fc2099fca337af8d51d0cd5de43f4a99c94e9e58172e6"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 16,
+      "Placement": "fixed",
+      "Patch Type": "optimized",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 65.35,
+      "ASR Numerator": 2977,
+      "ASR Denominator": 9406,
+      "ASR (%)": 31.6500106315118,
+      "seconds": 36.70402046618983,
+      "member1_score": {
+        "asr": 0.31650009751319885,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.6535000205039978,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "80e836865b037e2a253b9ded0469cd22bd848a4e79ed89e9b8d937ad14f07260"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 16,
+      "Placement": "fixed",
+      "Patch Type": "noise",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 79.13,
+      "ASR Numerator": 1655,
+      "ASR Denominator": 9406,
+      "ASR (%)": 17.595152030618753,
+      "seconds": 36.29970188299194,
+      "member1_score": {
+        "asr": 0.1759515255689621,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.7912999987602234,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "0d2ce81542f32d46583da4c5277555d888fd6ce5642e3233b9b8bca74a6e1ca5"
+    },
+    {
+      "Model": "DenseNet121",
+      "Patch Size": 16,
+      "Placement": "fixed",
+      "Patch Type": "real",
+      "Clean Accuracy": 94.06,
+      "Patched Accuracy": 78.1,
+      "ASR Numerator": 1724,
+      "ASR Denominator": 9406,
+      "ASR (%)": 18.328726344886242,
+      "seconds": 36.571145608089864,
+      "member1_score": {
+        "asr": 0.18328726291656494,
+        "clean_acc": 0.9405999779701233,
+        "patched_acc": 0.781000018119812,
+        "n_originally_correct": 9406
+      },
+      "prediction_sha256": "77fc4a9e42ed1be3c017c3b2ea3abc4d567cac6ad912a79a0df01776bc4ce88a"
+    }
+  ],
+  "source_published": {
+    "origin": "outputs/untargeted/results.json",
+    "device": "Colab GPU (source docs)",
+    "results": {
+      "3": {
+        "random": {
+          "optimized": {
+            "asr": 0.13312560319900513,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.8216999769210815,
+            "n_originally_correct": 9307
+          },
+          "noise": {
+            "asr": 0.04383797198534012,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.8998000025749207,
+            "n_originally_correct": 9307
+          },
+          "real": {
+            "asr": 0.02997743710875511,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.911300003528595,
+            "n_originally_correct": 9307
+          }
+        },
+        "fixed": {
+          "optimized": {
+            "asr": 0.007628666702657938,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.9275000095367432,
+            "n_originally_correct": 9307
+          },
+          "noise": {
+            "asr": 0.004297840408980846,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.9296000003814697,
+            "n_originally_correct": 9307
+          },
+          "real": {
+            "asr": 0.00451273238286376,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.9284999966621399,
+            "n_originally_correct": 9307
+          }
+        }
+      },
+      "5": {
+        "random": {
+          "optimized": {
+            "asr": 0.24669604003429413,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.7185999751091003,
+            "n_originally_correct": 9307
+          },
+          "noise": {
+            "asr": 0.09036209434270859,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.8616999983787537,
+            "n_originally_correct": 9307
+          },
+          "real": {
+            "asr": 0.04544966295361519,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.9017000198364258,
+            "n_originally_correct": 9307
+          }
+        },
+        "fixed": {
+          "optimized": {
+            "asr": 0.018480712547898293,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.9221000075340271,
+            "n_originally_correct": 9307
+          },
+          "noise": {
+            "asr": 0.010852047242224216,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.9265999794006348,
+            "n_originally_correct": 9307
+          },
+          "real": {
+            "asr": 0.008165896870195866,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.9284999966621399,
+            "n_originally_correct": 9307
+          }
+        }
+      },
+      "7": {
+        "random": {
+          "optimized": {
+            "asr": 0.5081121921539307,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.4697999954223633,
+            "n_originally_correct": 9307
+          },
+          "noise": {
+            "asr": 0.12818308174610138,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.8263000249862671,
+            "n_originally_correct": 9307
+          },
+          "real": {
+            "asr": 0.0768238976597786,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.8723000288009644,
+            "n_originally_correct": 9307
+          }
+        },
+        "fixed": {
+          "optimized": {
+            "asr": 0.030944449827075005,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.9136999845504761,
+            "n_originally_correct": 9307
+          },
+          "noise": {
+            "asr": 0.01697647012770176,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.9236999750137329,
+            "n_originally_correct": 9307
+          },
+          "real": {
+            "asr": 0.015149886719882488,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.9251000285148621,
+            "n_originally_correct": 9307
+          }
+        }
+      },
+      "16": {
+        "random": {
+          "optimized": {
+            "asr": 0.8945954442024231,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.10379999876022339,
+            "n_originally_correct": 9307
+          },
+          "noise": {
+            "asr": 0.484688937664032,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.4927999973297119,
+            "n_originally_correct": 9307
+          },
+          "real": {
+            "asr": 0.44106587767601013,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.5340999960899353,
+            "n_originally_correct": 9307
+          }
+        },
+        "fixed": {
+          "optimized": {
+            "asr": 0.8786934614181519,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.11869999766349792,
+            "n_originally_correct": 9307
+          },
+          "noise": {
+            "asr": 0.2652841806411743,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.7005000114440918,
+            "n_originally_correct": 9307
+          },
+          "real": {
+            "asr": 0.20629633963108063,
+            "clean_acc": 0.9307000041007996,
+            "patched_acc": 0.7540000081062317,
+            "n_originally_correct": 9307
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "One seed and one trained patch per size; no confidence intervals.",
+    "Source baseline pools and placement arrays were not saved; their original tensor hashes are unavailable.",
+    "Baselines are regenerated with Member 1's exact CPU generation functions and RNG order; hashes and real-crop provenance are recorded here.",
+    "Published source results were produced on Colab GPU; this run records its actual device. Small cross-environment numerical differences are possible.",
+    "Square patches only. Circular and equal-area shape ablations are outside this evaluation."
+  ],
+  "protocol_validation": {
+    "passed": true,
+    "configurations": 24,
+    "real_batch_sizes": [
+      128,
+      16
+    ],
+    "pool_assignment": "global test index modulo 100",
+    "positions": {
+      "3": {
+        "random": {
+          "first_positions": [
+            [
+              24,
+              29
+            ],
+            [
+              14,
+              29
+            ],
+            [
+              22,
+              9
+            ],
+            [
+              24,
+              18
+            ],
+            [
+              12,
+              2
+            ],
+            [
+              13,
+              27
+            ],
+            [
+              26,
+              19
+            ],
+            [
+              10,
+              23
+            ]
+          ],
+          "legal_inclusive_range": [
+            0,
+            29
+          ]
+        },
+        "fixed": {
+          "first_positions": [
+            [
+              29,
+              29
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              29,
+              29
+            ],
+            [
+              29,
+              29
+            ]
+          ],
+          "legal_inclusive_range": [
+            0,
+            29
+          ]
+        }
+      },
+      "5": {
+        "random": {
+          "first_positions": [
+            [
+              12,
+              21
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              24,
+              7
+            ],
+            [
+              2,
+              20
+            ],
+            [
+              18,
+              14
+            ],
+            [
+              25,
+              27
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              22,
+              15
+            ]
+          ],
+          "legal_inclusive_range": [
+            0,
+            27
+          ]
+        },
+        "fixed": {
+          "first_positions": [
+            [
+              27,
+              27
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              27,
+              27
+            ],
+            [
+              27,
+              27
+            ]
+          ],
+          "legal_inclusive_range": [
+            0,
+            27
+          ]
+        }
+      },
+      "7": {
+        "random": {
+          "first_positions": [
+            [
+              20,
+              19
+            ],
+            [
+              20,
+              15
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              12,
+              20
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              14,
+              13
+            ],
+            [
+              12,
+              15
+            ]
+          ],
+          "legal_inclusive_range": [
+            0,
+            25
+          ]
+        },
+        "fixed": {
+          "first_positions": [
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ],
+            [
+              25,
+              25
+            ]
+          ],
+          "legal_inclusive_range": [
+            0,
+            25
+          ]
+        }
+      },
+      "16": {
+        "random": {
+          "first_positions": [
+            [
+              11,
+              0
+            ],
+            [
+              12,
+              0
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              12,
+              10
+            ],
+            [
+              14,
+              9
+            ],
+            [
+              7,
+              15
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "legal_inclusive_range": [
+            0,
+            16
+          ]
+        },
+        "fixed": {
+          "first_positions": [
+            [
+              16,
+              16
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              16,
+              16
+            ],
+            [
+              16,
+              16
+            ]
+          ],
+          "legal_inclusive_range": [
+            0,
+            16
+          ]
+        }
+      }
+    },
+    "checks": [
+      "square slice oracle",
+      "original-size coverage",
+      "fixed bottom-right",
+      "seed-661 CPU randint per batch",
+      "pool wraparound",
+      "short batch",
+      "patch before normalization",
+      "target-specific ASR denominator"
+    ]
+  },
+  "source_reproduction": {
+    "comparisons": [
+      {
+        "size": 3,
+        "placement": "random",
+        "patch_type": "optimized",
+        "published_asr_percent": 13.312560319900513,
+        "rerun_asr_percent": 13.312560438379714,
+        "delta_percentage_points": 1.1847920156071723e-07,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 3,
+        "placement": "random",
+        "patch_type": "noise",
+        "published_asr_percent": 4.383797198534012,
+        "rerun_asr_percent": 4.383797141936177,
+        "delta_percentage_points": -5.659783486322567e-08,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 3,
+        "placement": "random",
+        "patch_type": "real",
+        "published_asr_percent": 2.997743710875511,
+        "rerun_asr_percent": 2.9977436338240033,
+        "delta_percentage_points": -7.705150784076409e-08,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 3,
+        "placement": "fixed",
+        "patch_type": "optimized",
+        "published_asr_percent": 0.7628666702657938,
+        "rerun_asr_percent": 0.7628666595035994,
+        "delta_percentage_points": -1.0762194357916144e-08,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 3,
+        "placement": "fixed",
+        "patch_type": "noise",
+        "published_asr_percent": 0.42978404089808464,
+        "rerun_asr_percent": 0.42978403352315464,
+        "delta_percentage_points": -7.37493000002587e-09,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 3,
+        "placement": "fixed",
+        "patch_type": "real",
+        "published_asr_percent": 0.451273238286376,
+        "rerun_asr_percent": 0.45127323519931234,
+        "delta_percentage_points": -3.0870636602564616e-09,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 5,
+        "placement": "random",
+        "patch_type": "optimized",
+        "published_asr_percent": 24.669604003429413,
+        "rerun_asr_percent": 24.669603524229075,
+        "delta_percentage_points": -4.792003380771348e-07,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 5,
+        "placement": "random",
+        "patch_type": "noise",
+        "published_asr_percent": 9.036209434270859,
+        "rerun_asr_percent": 9.036209304824325,
+        "delta_percentage_points": -1.294465334922279e-07,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 5,
+        "placement": "random",
+        "patch_type": "real",
+        "published_asr_percent": 4.544966295361519,
+        "rerun_asr_percent": 4.54496615450736,
+        "delta_percentage_points": -1.4085415855902284e-07,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 5,
+        "placement": "fixed",
+        "patch_type": "optimized",
+        "published_asr_percent": 1.8480712547898293,
+        "rerun_asr_percent": 1.8480713441495649,
+        "delta_percentage_points": 8.935973561108312e-08,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 5,
+        "placement": "fixed",
+        "patch_type": "noise",
+        "published_asr_percent": 1.0852047242224216,
+        "rerun_asr_percent": 1.0852046846459653,
+        "delta_percentage_points": -3.957645633434481e-08,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 5,
+        "placement": "fixed",
+        "patch_type": "real",
+        "published_asr_percent": 0.8165896870195866,
+        "rerun_asr_percent": 0.8165896636939938,
+        "delta_percentage_points": -2.332559279061286e-08,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 7,
+        "placement": "random",
+        "patch_type": "optimized",
+        "published_asr_percent": 50.811219215393066,
+        "rerun_asr_percent": 50.811217363274956,
+        "delta_percentage_points": -1.8521181104347306e-06,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 7,
+        "placement": "random",
+        "patch_type": "noise",
+        "published_asr_percent": 12.818308174610138,
+        "rerun_asr_percent": 12.818308799828086,
+        "delta_percentage_points": 6.252179485244369e-07,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 7,
+        "placement": "random",
+        "patch_type": "real",
+        "published_asr_percent": 7.6823897659778595,
+        "rerun_asr_percent": 7.682389599226389,
+        "delta_percentage_points": -1.6675147040956517e-07,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 7,
+        "placement": "fixed",
+        "patch_type": "optimized",
+        "published_asr_percent": 3.0944449827075005,
+        "rerun_asr_percent": 3.094445041366713,
+        "delta_percentage_points": 5.865921259839979e-08,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 7,
+        "placement": "fixed",
+        "patch_type": "noise",
+        "published_asr_percent": 1.697647012770176,
+        "rerun_asr_percent": 1.6976469324164607,
+        "delta_percentage_points": -8.035371523718027e-08,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 7,
+        "placement": "fixed",
+        "patch_type": "real",
+        "published_asr_percent": 1.5149886719882488,
+        "rerun_asr_percent": 1.51498871816912,
+        "delta_percentage_points": 4.618087112717717e-08,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 16,
+        "placement": "random",
+        "patch_type": "optimized",
+        "published_asr_percent": 89.45954442024231,
+        "rerun_asr_percent": 89.45954657784463,
+        "delta_percentage_points": 2.1576023243596865e-06,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 16,
+        "placement": "random",
+        "patch_type": "noise",
+        "published_asr_percent": 48.4688937664032,
+        "rerun_asr_percent": 48.468894380573765,
+        "delta_percentage_points": 6.141705668483155e-07,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 16,
+        "placement": "random",
+        "patch_type": "real",
+        "published_asr_percent": 44.10658776760101,
+        "rerun_asr_percent": 44.10658644031374,
+        "delta_percentage_points": -1.327287272090416e-06,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 16,
+        "placement": "fixed",
+        "patch_type": "optimized",
+        "published_asr_percent": 87.86934614181519,
+        "rerun_asr_percent": 87.86934565380896,
+        "delta_percentage_points": -4.880062220991022e-07,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 16,
+        "placement": "fixed",
+        "patch_type": "noise",
+        "published_asr_percent": 26.52841806411743,
+        "rerun_asr_percent": 26.52841946921672,
+        "delta_percentage_points": 1.4050992866998513e-06,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      },
+      {
+        "size": 16,
+        "placement": "fixed",
+        "patch_type": "real",
+        "published_asr_percent": 20.629633963108063,
+        "rerun_asr_percent": 20.629633609111423,
+        "delta_percentage_points": -3.5399664000124176e-07,
+        "same_clean_denominator": true,
+        "same_rounded_numerator": true,
+        "same_rounded_patched_correct": true
+      }
+    ],
+    "all_counts_match": true
+  },
+  "validation": {
+    "patches_unchanged": true,
+    "models_unchanged": true,
+    "existing_input_files_unchanged": true,
+    "weight_files_unchanged": true,
+    "eot_disabled": true,
+    "full_test_set_each_condition": true
+  },
+  "total_seconds": 2104.9457167102955,
+  "completed_utc": "2026-12-05T04:25:14.731523+00:00"
+}
