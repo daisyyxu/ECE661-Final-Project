@@ -1,0 +1,9 @@
+Patch area: 64 configurations measured; baseline/placement-only equality PASSED.
+Placement: 512 read-only dynamic-bound corner probes PASSED; defaults unchanged.
+Consistency: all 8 controls checked; fixed-center semantics and shared RNG effects recorded.
+End-to-end: strict pretrained ResNet18 + real labels + CE; exactly ONE forward and ONE backward PASSED.
+overlay_square: finite/nonzero gradient; L2=0.001804193598; abs_max=0.0004797638394
+overlay_circular: finite/nonzero gradient; L2=0.006681856234; abs_max=0.002626553876
+eot_square: finite/nonzero gradient; L2=0.1609624922; abs_max=0.05168921128
+eot_circular: finite/nonzero gradient; L2=0.05309477448; abs_max=0.01616043411
+Overall: PASSED_WITH_METHODOLOGY_NOTES; no production algorithms/defaults modified.

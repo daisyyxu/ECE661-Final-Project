@@ -1,0 +1,22 @@
+test_all_combinations_exact_overlay (__main__.PatchTests.test_all_combinations_exact_overlay) ... ok
+test_analytical_patch_and_image_gradients (__main__.PatchTests.test_analytical_patch_and_image_gradients) ... ok
+test_batch_sizes_shared_and_independent_patches (__main__.PatchTests.test_batch_sizes_shared_and_independent_patches) ... ok
+test_dtype_and_noncontiguous_inputs (__main__.PatchTests.test_dtype_and_noncontiguous_inputs) ... ok
+test_finite_difference_gradcheck (__main__.PatchTests.test_finite_difference_gradcheck) ... ok
+test_four_corners_and_default_position (__main__.PatchTests.test_four_corners_and_default_position) ... ok
+test_generator_stream (__main__.PatchTests.test_generator_stream) ... ok
+test_invalid_inputs (__main__.PatchTests.test_invalid_inputs) ... ok
+test_masks_all_sizes_and_shapes (__main__.PatchTests.test_masks_all_sizes_and_shapes) ... ok
+test_no_input_mutation_and_pixel_extremes (__main__.PatchTests.test_no_input_mutation_and_pixel_extremes) ... ok
+test_normalization_gradients (__main__.PatchTests.test_normalization_gradients) ... ok
+test_optional_accelerator (__main__.PatchTests.test_optional_accelerator) ... skipped 'CUDA unavailable; CPU dtype/device tests still run'
+test_seed_reproducibility_and_rng_isolation (__main__.PatchTests.test_seed_reproducibility_and_rng_isolation) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.121s
+
+OK (skipped=1)
+
+Real CIFAR-10 integration PASSED: 16 combinations, batch 128.
+
+Overall: PASSED; run_type=unit_and_real_cifar10_batch

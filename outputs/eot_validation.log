@@ -1,0 +1,26 @@
+test_all_disabled_bitwise_base_equivalence (__main__.EOTTests.test_all_disabled_bitwise_base_equivalence) ... ok
+test_all_switches_sizes_shapes_and_bounds (__main__.EOTTests.test_all_switches_sizes_shapes_and_bounds) ... ok
+test_config_extrema_and_no_clipping (__main__.EOTTests.test_config_extrema_and_no_clipping) ... ok
+test_explicit_placement_corners (__main__.EOTTests.test_explicit_placement_corners) ... ok
+test_finite_difference_gradcheck (__main__.EOTTests.test_finite_difference_gradcheck) ... ok
+test_invalid_configs_inputs_and_replay (__main__.EOTTests.test_invalid_configs_inputs_and_replay) ... ok
+test_known_rotation_direction (__main__.EOTTests.test_known_rotation_direction) ... ok
+test_normalization_and_frozen_classifier (__main__.EOTTests.test_normalization_and_frozen_classifier) ... ok
+test_optional_cuda (__main__.EOTTests.test_optional_cuda) ... skipped 'CUDA unavailable; CPU geometry and gradient tests still run'
+test_patch_and_image_gradients (__main__.EOTTests.test_patch_and_image_gradients) ... ok
+test_per_image_sampling_and_disabled_switches (__main__.EOTTests.test_per_image_sampling_and_disabled_switches) ... ok
+test_pixel_extremes (__main__.EOTTests.test_pixel_extremes) ... ok
+test_random_placement_only_bitwise_equivalence (__main__.EOTTests.test_random_placement_only_bitwise_equivalence) ... ok
+test_scaling_and_combined_independent_reference (__main__.EOTTests.test_scaling_and_combined_independent_reference) ... ok
+test_seed_generator_replay_and_rng_isolation (__main__.EOTTests.test_seed_generator_replay_and_rng_isolation) ... ok
+test_shared_independent_batches_and_dtypes (__main__.EOTTests.test_shared_independent_batches_and_dtypes) ... ok
+test_soft_mask_and_premultiplied_edges (__main__.EOTTests.test_soft_mask_and_premultiplied_edges) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 5.276s
+
+OK (skipped=1)
+
+Real CIFAR-10 EOT integration PASSED: 64 combinations, batch 128.
+
+Overall: PASSED; run_type=unit_and_real_cifar10_batch

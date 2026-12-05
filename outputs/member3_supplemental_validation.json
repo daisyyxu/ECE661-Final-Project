@@ -1,0 +1,4122 @@
+{
+  "timestamp_utc": "2026-12-04T22:54:46.385388+00:00",
+  "status": "PASSED_WITH_METHODOLOGY_NOTES",
+  "run_type": "supplemental_with_one_classifier_forward_backward",
+  "environment": {
+    "python": "3.11.17",
+    "torch": "2.15.0+cpu",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.35",
+    "device": "cpu",
+    "threads": 4
+  },
+  "seed": 661,
+  "default_eot_config": {
+    "random_placement": true,
+    "random_rotation": true,
+    "random_scaling": true,
+    "rotation_degrees": [
+      -30.0,
+      30.0
+    ],
+    "scale_range": [
+      0.8,
+      1.2
+    ],
+    "position": null
+  },
+  "normalization": {
+    "mean": [
+      0.4914,
+      0.4822,
+      0.4465
+    ],
+    "std": [
+      0.2471,
+      0.2435,
+      0.2616
+    ]
+  },
+  "source_sha256": {
+    "dataset.py": "d08c3b0b85142e1d5c07e475eff7d56d72ee37c6bfe7cbb99b56f6242a2b61b7",
+    "patch.py": "8c96c17bf9c725582bad43263722ed0131f44ec63fa9b79173c5b1223f46b4e5",
+    "eot.py": "67d301801715ea7609abf55124aca10e052d226c374ef6ceffd01f231f600970",
+    "test_member3_supplemental.py": "8be289ac5e18ea8edf29076b511478f9e2e39c94efd39d9c607d39bf8abea0dc",
+    "compatibility/vendor/PyTorch_CIFAR10/cifar10_models/resnet.py": "0eb3706c924c670bfd61879053f1b32eb2039fccb239e38d44533af3550fdc03"
+  },
+  "end_to_end": {
+    "status": "PASSED",
+    "model": "CIFAR-10 pretrained ResNet18",
+    "strict_loading": true,
+    "checkpoint_sha256": "72d30ca70e7d54e24a26628113604c40bc872eb8dc7a44f50ec58c3a1400f1b0",
+    "model_eval": true,
+    "model_parameters_frozen": true,
+    "model_parameter_gradients_none": true,
+    "model_state_including_batchnorm_unchanged": true,
+    "input_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "output_shape": [
+      128,
+      10
+    ],
+    "patch_size": 7,
+    "loss": "CrossEntropy with real CIFAR-10 labels; one mean over concatenated groups",
+    "cross_entropy": 0.10384217649698257,
+    "counters": {
+      "model_forward": 1,
+      "patch_backward_hook": 1
+    },
+    "optimizer_steps": 0,
+    "patch_values_unchanged": true,
+    "cases": [
+      {
+        "mode": "overlay_square",
+        "images": 32,
+        "gradient_finite": true,
+        "gradient_nonzero": true,
+        "gradient_abs_max": 0.00047976383939385414,
+        "gradient_l1": 0.014350418001413345,
+        "gradient_l2": 0.0018041935982182622,
+        "nonzero_elements": 147,
+        "mean_cross_entropy": 0.016818907111883163
+      },
+      {
+        "mode": "overlay_circular",
+        "images": 32,
+        "gradient_finite": true,
+        "gradient_nonzero": true,
+        "gradient_abs_max": 0.002626553876325488,
+        "gradient_l1": 0.040642064064741135,
+        "gradient_l2": 0.006681856233626604,
+        "nonzero_elements": 87,
+        "mean_cross_entropy": 0.029254045337438583
+      },
+      {
+        "mode": "eot_square",
+        "images": 32,
+        "gradient_finite": true,
+        "gradient_nonzero": true,
+        "gradient_abs_max": 0.051689211279153824,
+        "gradient_l1": 1.4971600770950317,
+        "gradient_l2": 0.16096249222755432,
+        "nonzero_elements": 147,
+        "mean_cross_entropy": 0.17270734906196594
+      },
+      {
+        "mode": "eot_circular",
+        "images": 32,
+        "gradient_finite": true,
+        "gradient_nonzero": true,
+        "gradient_abs_max": 0.01616043411195278,
+        "gradient_l1": 0.38061246275901794,
+        "gradient_l2": 0.0530947744846344,
+        "nonzero_elements": 87,
+        "mean_cross_entropy": 0.196588397026062
+      }
+    ],
+    "interpretation": "Four disjoint image groups share one forward/backward. Group losses/gradient magnitudes are not controlled performance comparisons."
+  },
+  "data": {
+    "loader": "patch_optimization",
+    "download": false,
+    "batch_shape": [
+      128,
+      3,
+      32,
+      32
+    ],
+    "batch_sha256": "2f4bba4f79222e46f6f90e3fcddd019160141d253c99c63929321fdd761ff198",
+    "labels_first_8": [
+      3,
+      7,
+      2,
+      7,
+      4,
+      8,
+      4,
+      4
+    ]
+  },
+  "area": {
+    "status": "PASSED",
+    "configuration_count": 64,
+    "images_per_configuration": 128,
+    "definitions": {
+      "alpha_mass": "sum(alpha): primary pixel-equivalent weighted coverage; percent is /1024*100",
+      "support_gt0": "count(alpha>0): exact numeric support, including tiny interpolation values",
+      "support_gt1e-6": "count(alpha>1e-6): thresholded diagnostic support, not primary area",
+      "coverage_ge_half": "count(alpha>=0.5): half-coverage diagnostic; threshold is a convention",
+      "scale_squared_proxy": "source discrete area * sampled_scale**2; continuous proxy, not a raster equality"
+    },
+    "nominal_areas": {
+      "3": {
+        "square": 9,
+        "circular": 5
+      },
+      "5": {
+        "square": 25,
+        "circular": 13
+      },
+      "7": {
+        "square": 49,
+        "circular": 29
+      },
+      "16": {
+        "square": 256,
+        "circular": 172
+      }
+    },
+    "cases": [
+      {
+        "size": 3,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 9.0,
+            "std_population": 0.0,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "support_gt0": {
+            "mean": 9.0,
+            "std_population": 0.0,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "support_gt1e-6": {
+            "mean": 9.0,
+            "std_population": 0.0,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "coverage_ge_half": {
+            "mean": 9.0,
+            "std_population": 0.0,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          9.0,
+          9.0,
+          9.0,
+          9.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 9.455182026228606,
+            "std_population": 2.006169365614029,
+            "min": 6.343491315841675,
+            "max": 13.335232555866241
+          },
+          "support_gt0": {
+            "mean": 16.625,
+            "std_population": 7.991206104212305,
+            "min": 9.0,
+            "max": 25.0
+          },
+          "support_gt1e-6": {
+            "mean": 16.625,
+            "std_population": 7.991206104212305,
+            "min": 9.0,
+            "max": 25.0
+          },
+          "coverage_ge_half": {
+            "mean": 9.0,
+            "std_population": 0.0,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0405639277317462,
+            "std_population": 0.022535802437208406,
+            "min": 1.0003760695794024,
+            "max": 1.0849492264416147
+          }
+        },
+        "first_4_alpha_mass": [
+          6.499131441116333,
+          11.19075764901936,
+          9.013567967857966,
+          6.559377431869507
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 9.03188304768264,
+            "std_population": 0.01775009211137219,
+            "min": 9.000002899207175,
+            "max": 9.05265998840332
+          },
+          "support_gt0": {
+            "mean": 17.0,
+            "std_population": 0.0,
+            "min": 17.0,
+            "max": 17.0
+          },
+          "support_gt1e-6": {
+            "mean": 17.0,
+            "std_population": 0.0,
+            "min": 17.0,
+            "max": 17.0
+          },
+          "coverage_ge_half": {
+            "mean": 9.0,
+            "std_population": 0.0,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0035425608536268,
+            "std_population": 0.001972232456819123,
+            "min": 1.0000003221341305,
+            "max": 1.005851109822591
+          }
+        },
+        "first_4_alpha_mass": [
+          9.029789865016937,
+          9.047136843204498,
+          9.000002899207175,
+          9.032294183969498
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 9.48207688707953,
+            "std_population": 2.0870825945852984,
+            "min": 5.875948071479797,
+            "max": 13.442694686353207
+          },
+          "support_gt0": {
+            "mean": 16.875,
+            "std_population": 5.170529469986609,
+            "min": 9.0,
+            "max": 25.0
+          },
+          "support_gt1e-6": {
+            "mean": 16.875,
+            "std_population": 5.170529469986609,
+            "min": 9.0,
+            "max": 25.0
+          },
+          "coverage_ge_half": {
+            "mean": 8.78125,
+            "std_population": 1.1520192869479227,
+            "min": 5.0,
+            "max": 13.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0141669519094656,
+            "std_population": 0.022206867834186062,
+            "min": 0.9748631855148814,
+            "max": 1.0831360975809199
+          }
+        },
+        "first_4_alpha_mass": [
+          10.653785675764084,
+          11.278336942195892,
+          10.172095804475248,
+          12.728477789089084
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 9.0,
+            "std_population": 0.0,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "support_gt0": {
+            "mean": 9.0,
+            "std_population": 0.0,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "support_gt1e-6": {
+            "mean": 9.0,
+            "std_population": 0.0,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "coverage_ge_half": {
+            "mean": 9.0,
+            "std_population": 0.0,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          9.0,
+          9.0,
+          9.0,
+          9.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 9.455182026228606,
+            "std_population": 2.006169365614029,
+            "min": 6.343491315841675,
+            "max": 13.335232555866241
+          },
+          "support_gt0": {
+            "mean": 16.625,
+            "std_population": 7.991206104212305,
+            "min": 9.0,
+            "max": 25.0
+          },
+          "support_gt1e-6": {
+            "mean": 16.625,
+            "std_population": 7.991206104212305,
+            "min": 9.0,
+            "max": 25.0
+          },
+          "coverage_ge_half": {
+            "mean": 9.0,
+            "std_population": 0.0,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0405639277317462,
+            "std_population": 0.022535802437208406,
+            "min": 1.0003760695794024,
+            "max": 1.0849492264416147
+          }
+        },
+        "first_4_alpha_mass": [
+          6.499131441116333,
+          11.19075764901936,
+          9.013567967857966,
+          6.559377431869507
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 9.03188304768264,
+            "std_population": 0.01775009211137219,
+            "min": 9.000002899207175,
+            "max": 9.05265998840332
+          },
+          "support_gt0": {
+            "mean": 17.0,
+            "std_population": 0.0,
+            "min": 17.0,
+            "max": 17.0
+          },
+          "support_gt1e-6": {
+            "mean": 17.0,
+            "std_population": 0.0,
+            "min": 17.0,
+            "max": 17.0
+          },
+          "coverage_ge_half": {
+            "mean": 9.0,
+            "std_population": 0.0,
+            "min": 9.0,
+            "max": 9.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0035425608536268,
+            "std_population": 0.001972232456819123,
+            "min": 1.0000003221341305,
+            "max": 1.005851109822591
+          }
+        },
+        "first_4_alpha_mass": [
+          9.029789865016937,
+          9.047136843204498,
+          9.000002899207175,
+          9.032294183969498
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 3,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 9.48207688707953,
+            "std_population": 2.0870825945852984,
+            "min": 5.875948071479797,
+            "max": 13.442694686353207
+          },
+          "support_gt0": {
+            "mean": 16.875,
+            "std_population": 5.170529469986609,
+            "min": 9.0,
+            "max": 25.0
+          },
+          "support_gt1e-6": {
+            "mean": 16.875,
+            "std_population": 5.170529469986609,
+            "min": 9.0,
+            "max": 25.0
+          },
+          "coverage_ge_half": {
+            "mean": 8.78125,
+            "std_population": 1.1520192869479227,
+            "min": 5.0,
+            "max": 13.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0141669519094656,
+            "std_population": 0.022206867834186062,
+            "min": 0.9748631855148814,
+            "max": 1.0831360975809199
+          }
+        },
+        "first_4_alpha_mass": [
+          10.653785675764084,
+          11.278336942195892,
+          10.172095804475248,
+          12.728477789089084
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 5.0,
+            "std_population": 0.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "support_gt0": {
+            "mean": 5.0,
+            "std_population": 0.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "support_gt1e-6": {
+            "mean": 5.0,
+            "std_population": 0.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "coverage_ge_half": {
+            "mean": 5.0,
+            "std_population": 0.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 5.503302730717412,
+            "std_population": 1.1519832626737527,
+            "min": 4.037257194519043,
+            "max": 7.925552144646645
+          },
+          "support_gt0": {
+            "mean": 12.625,
+            "std_population": 7.991206104212305,
+            "min": 5.0,
+            "max": 21.0
+          },
+          "support_gt1e-6": {
+            "mean": 12.5625,
+            "std_population": 7.956669765046178,
+            "min": 5.0,
+            "max": 21.0
+          },
+          "coverage_ge_half": {
+            "mean": 5.0,
+            "std_population": 0.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.093200571248189,
+            "std_population": 0.05990461597642226,
+            "min": 1.0006771218803037,
+            "max": 1.2429108725286522
+          }
+        },
+        "first_4_alpha_mass": [
+          4.098678350448608,
+          6.470437631011009,
+          5.0090447239622335,
+          4.122255802154541
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 5.006744533192389,
+            "std_population": 0.035941820781101,
+            "min": 4.893596035428345,
+            "max": 5.039827190339565
+          },
+          "support_gt0": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "support_gt1e-6": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "coverage_ge_half": {
+            "mean": 5.0,
+            "std_population": 0.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0013489066384778,
+            "std_population": 0.007188364156220201,
+            "min": 0.9787192070856691,
+            "max": 1.007965438067913
+          }
+        },
+        "first_4_alpha_mass": [
+          4.926428936421871,
+          5.039730193093419,
+          5.000003908344297,
+          4.9373645558953285
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 5.282387380886576,
+            "std_population": 1.1763419593721678,
+            "min": 3.2552615106105804,
+            "max": 7.92568589001894
+          },
+          "support_gt0": {
+            "mean": 12.90625,
+            "std_population": 4.256314243274338,
+            "min": 5.0,
+            "max": 21.0
+          },
+          "support_gt1e-6": {
+            "mean": 12.90625,
+            "std_population": 4.256314243274338,
+            "min": 5.0,
+            "max": 21.0
+          },
+          "coverage_ge_half": {
+            "mean": 4.90625,
+            "std_population": 1.0565088440235604,
+            "min": 1.0,
+            "max": 9.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0169306059166754,
+            "std_population": 0.03139142887328677,
+            "min": 0.9529972138716387,
+            "max": 1.1218976010905286
+          }
+        },
+        "first_4_alpha_mass": [
+          5.7243940234184265,
+          6.244974207133055,
+          5.777941823005676,
+          6.994846433401108
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 5.0,
+            "std_population": 0.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "support_gt0": {
+            "mean": 5.0,
+            "std_population": 0.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "support_gt1e-6": {
+            "mean": 5.0,
+            "std_population": 0.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "coverage_ge_half": {
+            "mean": 5.0,
+            "std_population": 0.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 5.503302730717412,
+            "std_population": 1.1519832626737527,
+            "min": 4.037257194519043,
+            "max": 7.925552144646645
+          },
+          "support_gt0": {
+            "mean": 12.625,
+            "std_population": 7.991206104212305,
+            "min": 5.0,
+            "max": 21.0
+          },
+          "support_gt1e-6": {
+            "mean": 12.5625,
+            "std_population": 7.956669765046178,
+            "min": 5.0,
+            "max": 21.0
+          },
+          "coverage_ge_half": {
+            "mean": 5.0,
+            "std_population": 0.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.093200571248189,
+            "std_population": 0.05990461597642226,
+            "min": 1.0006771218803037,
+            "max": 1.2429108725286522
+          }
+        },
+        "first_4_alpha_mass": [
+          4.098678350448608,
+          6.470437631011009,
+          5.0090447239622335,
+          4.122255802154541
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 5.006744533192389,
+            "std_population": 0.035941820781101,
+            "min": 4.893596035428345,
+            "max": 5.039827190339565
+          },
+          "support_gt0": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "support_gt1e-6": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "coverage_ge_half": {
+            "mean": 5.0,
+            "std_population": 0.0,
+            "min": 5.0,
+            "max": 5.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0013489066384778,
+            "std_population": 0.007188364156220201,
+            "min": 0.9787192070856691,
+            "max": 1.007965438067913
+          }
+        },
+        "first_4_alpha_mass": [
+          4.926428936421871,
+          5.039730193093419,
+          5.000003908344297,
+          4.9373645558953285
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 3,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 5.282387380886576,
+            "std_population": 1.1763419593721678,
+            "min": 3.2552615106105804,
+            "max": 7.92568589001894
+          },
+          "support_gt0": {
+            "mean": 12.90625,
+            "std_population": 4.256314243274338,
+            "min": 5.0,
+            "max": 21.0
+          },
+          "support_gt1e-6": {
+            "mean": 12.90625,
+            "std_population": 4.256314243274338,
+            "min": 5.0,
+            "max": 21.0
+          },
+          "coverage_ge_half": {
+            "mean": 4.90625,
+            "std_population": 1.0565088440235604,
+            "min": 1.0,
+            "max": 9.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0169306059166754,
+            "std_population": 0.03139142887328677,
+            "min": 0.9529972138716387,
+            "max": 1.1218976010905286
+          }
+        },
+        "first_4_alpha_mass": [
+          5.7243940234184265,
+          6.244974207133055,
+          5.777941823005676,
+          6.994846433401108
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 25.0,
+            "std_population": 0.0,
+            "min": 25.0,
+            "max": 25.0
+          },
+          "support_gt0": {
+            "mean": 25.0,
+            "std_population": 0.0,
+            "min": 25.0,
+            "max": 25.0
+          },
+          "support_gt1e-6": {
+            "mean": 25.0,
+            "std_population": 0.0,
+            "min": 25.0,
+            "max": 25.0
+          },
+          "coverage_ge_half": {
+            "mean": 25.0,
+            "std_population": 0.0,
+            "min": 25.0,
+            "max": 25.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          25.0,
+          25.0,
+          25.0,
+          25.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 25.629803505833323,
+            "std_population": 5.519275157537197,
+            "min": 16.299450486898422,
+            "max": 35.73188795149326
+          },
+          "support_gt0": {
+            "mean": 36.4375,
+            "std_population": 11.986809156318458,
+            "min": 25.0,
+            "max": 49.0
+          },
+          "support_gt1e-6": {
+            "mean": 36.4375,
+            "std_population": 11.986809156318458,
+            "min": 25.0,
+            "max": 49.0
+          },
+          "coverage_ge_half": {
+            "mean": 24.40625,
+            "std_population": 1.4221325316228441,
+            "min": 21.0,
+            "max": 25.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0138510178575988,
+            "std_population": 0.0070907577891732975,
+            "min": 1.0002254753656394,
+            "max": 1.0251277959855953
+          }
+        },
+        "first_4_alpha_mass": [
+          16.799173951148987,
+          30.44709426909685,
+          25.033919685995215,
+          16.992995858192444
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 24.984040858205844,
+            "std_population": 0.05612876070253614,
+            "min": 24.820396065711975,
+            "max": 25.019603461027145
+          },
+          "support_gt0": {
+            "mean": 36.21875,
+            "std_population": 1.5857643070456593,
+            "min": 33.0,
+            "max": 37.0
+          },
+          "support_gt1e-6": {
+            "mean": 36.21875,
+            "std_population": 1.5857643070456593,
+            "min": 33.0,
+            "max": 37.0
+          },
+          "coverage_ge_half": {
+            "mean": 24.75,
+            "std_population": 0.9682458365518543,
+            "min": 21.0,
+            "max": 25.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 0.9993616343282339,
+            "std_population": 0.0022451504281014445,
+            "min": 0.992815842628479,
+            "max": 1.0007841384410858
+          }
+        },
+        "first_4_alpha_mass": [
+          24.956299602985382,
+          25.017172247171402,
+          24.99999925168231,
+          24.937297761440277
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 26.08110198366967,
+            "std_population": 5.7365828322949,
+            "min": 15.972122013568878,
+            "max": 35.996182054281235
+          },
+          "support_gt0": {
+            "mean": 37.21875,
+            "std_population": 9.073430907738263,
+            "min": 21.0,
+            "max": 53.0
+          },
+          "support_gt1e-6": {
+            "mean": 37.21875,
+            "std_population": 9.073430907738263,
+            "min": 21.0,
+            "max": 53.0
+          },
+          "coverage_ge_half": {
+            "mean": 25.4375,
+            "std_population": 5.595408273754472,
+            "min": 17.0,
+            "max": 37.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.003672220400472,
+            "std_population": 0.007919962575515374,
+            "min": 0.989342677596062,
+            "max": 1.0239254563634241
+          }
+        },
+        "first_4_alpha_mass": [
+          30.141449093818665,
+          31.18377774953842,
+          27.921286249533296,
+          34.96932429075241
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 25.0,
+            "std_population": 0.0,
+            "min": 25.0,
+            "max": 25.0
+          },
+          "support_gt0": {
+            "mean": 25.0,
+            "std_population": 0.0,
+            "min": 25.0,
+            "max": 25.0
+          },
+          "support_gt1e-6": {
+            "mean": 25.0,
+            "std_population": 0.0,
+            "min": 25.0,
+            "max": 25.0
+          },
+          "coverage_ge_half": {
+            "mean": 25.0,
+            "std_population": 0.0,
+            "min": 25.0,
+            "max": 25.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          25.0,
+          25.0,
+          25.0,
+          25.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 25.629803505833323,
+            "std_population": 5.519275157537197,
+            "min": 16.299450486898422,
+            "max": 35.73188795149326
+          },
+          "support_gt0": {
+            "mean": 36.4375,
+            "std_population": 11.986809156318458,
+            "min": 25.0,
+            "max": 49.0
+          },
+          "support_gt1e-6": {
+            "mean": 36.4375,
+            "std_population": 11.986809156318458,
+            "min": 25.0,
+            "max": 49.0
+          },
+          "coverage_ge_half": {
+            "mean": 24.40625,
+            "std_population": 1.4221325316228441,
+            "min": 21.0,
+            "max": 25.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0138510178575988,
+            "std_population": 0.0070907577891732975,
+            "min": 1.0002254753656394,
+            "max": 1.0251277959855953
+          }
+        },
+        "first_4_alpha_mass": [
+          16.799173951148987,
+          30.44709426909685,
+          25.033919685995215,
+          16.992995858192444
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 24.984040858205844,
+            "std_population": 0.05612876070253614,
+            "min": 24.820396065711975,
+            "max": 25.019603461027145
+          },
+          "support_gt0": {
+            "mean": 36.21875,
+            "std_population": 1.5857643070456593,
+            "min": 33.0,
+            "max": 37.0
+          },
+          "support_gt1e-6": {
+            "mean": 36.21875,
+            "std_population": 1.5857643070456593,
+            "min": 33.0,
+            "max": 37.0
+          },
+          "coverage_ge_half": {
+            "mean": 24.75,
+            "std_population": 0.9682458365518543,
+            "min": 21.0,
+            "max": 25.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 0.9993616343282339,
+            "std_population": 0.0022451504281014445,
+            "min": 0.992815842628479,
+            "max": 1.0007841384410858
+          }
+        },
+        "first_4_alpha_mass": [
+          24.956299602985382,
+          25.017172247171402,
+          24.99999925168231,
+          24.937297761440277
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 5,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 26.08110198366967,
+            "std_population": 5.7365828322949,
+            "min": 15.972122013568878,
+            "max": 35.996182054281235
+          },
+          "support_gt0": {
+            "mean": 37.21875,
+            "std_population": 9.073430907738263,
+            "min": 21.0,
+            "max": 53.0
+          },
+          "support_gt1e-6": {
+            "mean": 37.21875,
+            "std_population": 9.073430907738263,
+            "min": 21.0,
+            "max": 53.0
+          },
+          "coverage_ge_half": {
+            "mean": 25.4375,
+            "std_population": 5.595408273754472,
+            "min": 17.0,
+            "max": 37.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.003672220400472,
+            "std_population": 0.007919962575515374,
+            "min": 0.989342677596062,
+            "max": 1.0239254563634241
+          }
+        },
+        "first_4_alpha_mass": [
+          30.141449093818665,
+          31.18377774953842,
+          27.921286249533296,
+          34.96932429075241
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "support_gt0": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "support_gt1e-6": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "coverage_ge_half": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          13.0,
+          13.0,
+          13.0,
+          13.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 13.77416898354218,
+            "std_population": 2.9144099476451277,
+            "min": 9.380749940872192,
+            "max": 19.50284992903471
+          },
+          "support_gt0": {
+            "mean": 24.4375,
+            "std_population": 11.986809156318458,
+            "min": 13.0,
+            "max": 37.0
+          },
+          "support_gt1e-6": {
+            "mean": 24.375,
+            "std_population": 11.941916722201675,
+            "min": 13.0,
+            "max": 37.0
+          },
+          "coverage_ge_half": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0499277713848099,
+            "std_population": 0.028703926963295733,
+            "min": 1.0004343190692655,
+            "max": 1.110753732453209
+          }
+        },
+        "first_4_alpha_mass": [
+          9.597812116146088,
+          16.286141198128462,
+          13.02035627564851,
+          9.681634187698364
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 13.012962045436474,
+            "std_population": 0.06408865451902312,
+            "min": 12.927963331341743,
+            "max": 13.262306841090322
+          },
+          "support_gt0": {
+            "mean": 24.25,
+            "std_population": 1.5612494995995996,
+            "min": 21.0,
+            "max": 25.0
+          },
+          "support_gt1e-6": {
+            "mean": 24.25,
+            "std_population": 1.5612494995995996,
+            "min": 21.0,
+            "max": 25.0
+          },
+          "coverage_ge_half": {
+            "mean": 12.90625,
+            "std_population": 0.6051536478449089,
+            "min": 9.0,
+            "max": 13.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0009970804181902,
+            "std_population": 0.004929896501463321,
+            "min": 0.9944587177955188,
+            "max": 1.02017744931464
+          }
+        },
+        "first_4_alpha_mass": [
+          13.184626281261444,
+          12.994952470064163,
+          13.000001914010682,
+          13.258294314146042
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 13.583680979710437,
+            "std_population": 3.1142754864948254,
+            "min": 7.851381868124008,
+            "max": 19.526227422058582
+          },
+          "support_gt0": {
+            "mean": 25.375,
+            "std_population": 6.565772993334448,
+            "min": 13.0,
+            "max": 37.0
+          },
+          "support_gt1e-6": {
+            "mean": 25.375,
+            "std_population": 6.565772993334448,
+            "min": 13.0,
+            "max": 37.0
+          },
+          "coverage_ge_half": {
+            "mean": 12.9375,
+            "std_population": 2.6450129961873534,
+            "min": 9.0,
+            "max": 17.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0031492837898413,
+            "std_population": 0.020986278346318277,
+            "min": 0.9406454455038132,
+            "max": 1.052832507666748
+          }
+        },
+        "first_4_alpha_mass": [
+          16.06125083565712,
+          16.348029375076294,
+          14.745533919893205,
+          18.679837780073285
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "support_gt0": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "support_gt1e-6": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "coverage_ge_half": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          13.0,
+          13.0,
+          13.0,
+          13.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 13.77416898354218,
+            "std_population": 2.9144099476451277,
+            "min": 9.380749940872192,
+            "max": 19.50284992903471
+          },
+          "support_gt0": {
+            "mean": 24.4375,
+            "std_population": 11.986809156318458,
+            "min": 13.0,
+            "max": 37.0
+          },
+          "support_gt1e-6": {
+            "mean": 24.375,
+            "std_population": 11.941916722201675,
+            "min": 13.0,
+            "max": 37.0
+          },
+          "coverage_ge_half": {
+            "mean": 13.0,
+            "std_population": 0.0,
+            "min": 13.0,
+            "max": 13.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0499277713848099,
+            "std_population": 0.028703926963295733,
+            "min": 1.0004343190692655,
+            "max": 1.110753732453209
+          }
+        },
+        "first_4_alpha_mass": [
+          9.597812116146088,
+          16.286141198128462,
+          13.02035627564851,
+          9.681634187698364
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 13.012962045436474,
+            "std_population": 0.06408865451902312,
+            "min": 12.927963331341743,
+            "max": 13.262306841090322
+          },
+          "support_gt0": {
+            "mean": 24.25,
+            "std_population": 1.5612494995995996,
+            "min": 21.0,
+            "max": 25.0
+          },
+          "support_gt1e-6": {
+            "mean": 24.25,
+            "std_population": 1.5612494995995996,
+            "min": 21.0,
+            "max": 25.0
+          },
+          "coverage_ge_half": {
+            "mean": 12.90625,
+            "std_population": 0.6051536478449089,
+            "min": 9.0,
+            "max": 13.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0009970804181902,
+            "std_population": 0.004929896501463321,
+            "min": 0.9944587177955188,
+            "max": 1.02017744931464
+          }
+        },
+        "first_4_alpha_mass": [
+          13.184626281261444,
+          12.994952470064163,
+          13.000001914010682,
+          13.258294314146042
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 5,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 13.583680979710437,
+            "std_population": 3.1142754864948254,
+            "min": 7.851381868124008,
+            "max": 19.526227422058582
+          },
+          "support_gt0": {
+            "mean": 25.375,
+            "std_population": 6.565772993334448,
+            "min": 13.0,
+            "max": 37.0
+          },
+          "support_gt1e-6": {
+            "mean": 25.375,
+            "std_population": 6.565772993334448,
+            "min": 13.0,
+            "max": 37.0
+          },
+          "coverage_ge_half": {
+            "mean": 12.9375,
+            "std_population": 2.6450129961873534,
+            "min": 9.0,
+            "max": 17.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0031492837898413,
+            "std_population": 0.020986278346318277,
+            "min": 0.9406454455038132,
+            "max": 1.052832507666748
+          }
+        },
+        "first_4_alpha_mass": [
+          16.06125083565712,
+          16.348029375076294,
+          14.745533919893205,
+          18.679837780073285
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 49.0,
+            "std_population": 0.0,
+            "min": 49.0,
+            "max": 49.0
+          },
+          "support_gt0": {
+            "mean": 49.0,
+            "std_population": 0.0,
+            "min": 49.0,
+            "max": 49.0
+          },
+          "support_gt1e-6": {
+            "mean": 49.0,
+            "std_population": 0.0,
+            "min": 49.0,
+            "max": 49.0
+          },
+          "coverage_ge_half": {
+            "mean": 49.0,
+            "std_population": 0.0,
+            "min": 49.0,
+            "max": 49.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          49.0,
+          49.0,
+          49.0,
+          49.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 49.70818338315814,
+            "std_population": 10.78693460662747,
+            "min": 30.867871560156345,
+            "max": 68.94791120290756
+          },
+          "support_gt0": {
+            "mean": 64.25,
+            "std_population": 15.98241220842461,
+            "min": 49.0,
+            "max": 81.0
+          },
+          "support_gt1e-6": {
+            "mean": 64.25,
+            "std_population": 15.98241220842461,
+            "min": 49.0,
+            "max": 81.0
+          },
+          "coverage_ge_half": {
+            "mean": 49.71875,
+            "std_population": 13.232852996897533,
+            "min": 25.0,
+            "max": 77.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0025636583692834,
+            "std_population": 0.009165729003391259,
+            "min": 0.9696928173854593,
+            "max": 1.0119309314117138
+          }
+        },
+        "first_4_alpha_mass": [
+          31.900108985602856,
+          59.144085712730885,
+          49.063317534353246,
+          32.30085280537605
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 48.97800054969866,
+            "std_population": 0.13315999527282468,
+            "min": 48.50379741191864,
+            "max": 49.18840680643916
+          },
+          "support_gt0": {
+            "mean": 64.3125,
+            "std_population": 1.589762167747113,
+            "min": 57.0,
+            "max": 65.0
+          },
+          "support_gt1e-6": {
+            "mean": 64.3125,
+            "std_population": 1.589762167747113,
+            "min": 57.0,
+            "max": 65.0
+          },
+          "coverage_ge_half": {
+            "mean": 48.75,
+            "std_population": 1.713913650100261,
+            "min": 45.0,
+            "max": 53.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 0.9995510316265033,
+            "std_population": 0.002717550923935197,
+            "min": 0.9898734165697681,
+            "max": 1.0038450368661054
+          }
+        },
+        "first_4_alpha_mass": [
+          48.61452069506049,
+          49.00203292071819,
+          49.00000422261655,
+          48.50379741191864
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 50.973957702688494,
+            "std_population": 11.2201516352562,
+            "min": 31.395614802837372,
+            "max": 70.24087109044194
+          },
+          "support_gt0": {
+            "mean": 66.125,
+            "std_population": 14.438988018555872,
+            "min": 41.0,
+            "max": 93.0
+          },
+          "support_gt1e-6": {
+            "mean": 66.125,
+            "std_population": 14.438988018555872,
+            "min": 41.0,
+            "max": 93.0
+          },
+          "coverage_ge_half": {
+            "mean": 51.0,
+            "std_population": 11.800423721205947,
+            "min": 33.0,
+            "max": 77.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0006822477387518,
+            "std_population": 0.0045487495614271066,
+            "min": 0.9842555982917577,
+            "max": 1.0150705700975091
+          }
+        },
+        "first_4_alpha_mass": [
+          58.36565786600113,
+          61.45973736792803,
+          54.44590178132057,
+          69.73081386834383
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 49.0,
+            "std_population": 0.0,
+            "min": 49.0,
+            "max": 49.0
+          },
+          "support_gt0": {
+            "mean": 49.0,
+            "std_population": 0.0,
+            "min": 49.0,
+            "max": 49.0
+          },
+          "support_gt1e-6": {
+            "mean": 49.0,
+            "std_population": 0.0,
+            "min": 49.0,
+            "max": 49.0
+          },
+          "coverage_ge_half": {
+            "mean": 49.0,
+            "std_population": 0.0,
+            "min": 49.0,
+            "max": 49.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          49.0,
+          49.0,
+          49.0,
+          49.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 49.70818338315814,
+            "std_population": 10.78693460662747,
+            "min": 30.867871560156345,
+            "max": 68.94791120290756
+          },
+          "support_gt0": {
+            "mean": 64.25,
+            "std_population": 15.98241220842461,
+            "min": 49.0,
+            "max": 81.0
+          },
+          "support_gt1e-6": {
+            "mean": 64.25,
+            "std_population": 15.98241220842461,
+            "min": 49.0,
+            "max": 81.0
+          },
+          "coverage_ge_half": {
+            "mean": 49.71875,
+            "std_population": 13.232852996897533,
+            "min": 25.0,
+            "max": 77.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0025636583692834,
+            "std_population": 0.009165729003391259,
+            "min": 0.9696928173854593,
+            "max": 1.0119309314117138
+          }
+        },
+        "first_4_alpha_mass": [
+          31.900108985602856,
+          59.144085712730885,
+          49.063317534353246,
+          32.30085280537605
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 48.97800054969866,
+            "std_population": 0.13315999527282468,
+            "min": 48.50379741191864,
+            "max": 49.18840680643916
+          },
+          "support_gt0": {
+            "mean": 64.3125,
+            "std_population": 1.589762167747113,
+            "min": 57.0,
+            "max": 65.0
+          },
+          "support_gt1e-6": {
+            "mean": 64.3125,
+            "std_population": 1.589762167747113,
+            "min": 57.0,
+            "max": 65.0
+          },
+          "coverage_ge_half": {
+            "mean": 48.75,
+            "std_population": 1.713913650100261,
+            "min": 45.0,
+            "max": 53.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 0.9995510316265033,
+            "std_population": 0.002717550923935197,
+            "min": 0.9898734165697681,
+            "max": 1.0038450368661054
+          }
+        },
+        "first_4_alpha_mass": [
+          48.61452069506049,
+          49.00203292071819,
+          49.00000422261655,
+          48.50379741191864
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 7,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 50.973957702688494,
+            "std_population": 11.2201516352562,
+            "min": 31.395614802837372,
+            "max": 70.24087109044194
+          },
+          "support_gt0": {
+            "mean": 66.125,
+            "std_population": 14.438988018555872,
+            "min": 41.0,
+            "max": 93.0
+          },
+          "support_gt1e-6": {
+            "mean": 66.125,
+            "std_population": 14.438988018555872,
+            "min": 41.0,
+            "max": 93.0
+          },
+          "coverage_ge_half": {
+            "mean": 51.0,
+            "std_population": 11.800423721205947,
+            "min": 33.0,
+            "max": 77.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0006822477387518,
+            "std_population": 0.0045487495614271066,
+            "min": 0.9842555982917577,
+            "max": 1.0150705700975091
+          }
+        },
+        "first_4_alpha_mass": [
+          58.36565786600113,
+          61.45973736792803,
+          54.44590178132057,
+          69.73081386834383
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 29.0,
+            "std_population": 0.0,
+            "min": 29.0,
+            "max": 29.0
+          },
+          "support_gt0": {
+            "mean": 29.0,
+            "std_population": 0.0,
+            "min": 29.0,
+            "max": 29.0
+          },
+          "support_gt1e-6": {
+            "mean": 29.0,
+            "std_population": 0.0,
+            "min": 29.0,
+            "max": 29.0
+          },
+          "coverage_ge_half": {
+            "mean": 29.0,
+            "std_population": 0.0,
+            "min": 29.0,
+            "max": 29.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          29.0,
+          29.0,
+          29.0,
+          29.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 29.9487900253119,
+            "std_population": 6.421193907768889,
+            "min": 19.33670735359192,
+            "max": 41.899505868554115
+          },
+          "support_gt0": {
+            "mean": 44.25,
+            "std_population": 15.98241220842461,
+            "min": 29.0,
+            "max": 61.0
+          },
+          "support_gt1e-6": {
+            "mean": 44.25,
+            "std_population": 15.98241220842461,
+            "min": 29.0,
+            "max": 61.0
+          },
+          "coverage_ge_half": {
+            "mean": 29.09375,
+            "std_population": 4.343525174037788,
+            "min": 21.0,
+            "max": 41.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0217331207634355,
+            "std_population": 0.010210920554266388,
+            "min": 1.0002721944192037,
+            "max": 1.0379740726179685
+          }
+        },
+        "first_4_alpha_mass": [
+          19.89784961938858,
+          35.54248007014394,
+          29.040703220723344,
+          20.115249782800674
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 28.98795089283452,
+            "std_population": 0.08742581698680478,
+            "min": 28.757485389709473,
+            "max": 29.195862587541342
+          },
+          "support_gt0": {
+            "mean": 43.875,
+            "std_population": 1.79843682124227,
+            "min": 41.0,
+            "max": 45.0
+          },
+          "support_gt1e-6": {
+            "mean": 43.875,
+            "std_population": 1.79843682124227,
+            "min": 41.0,
+            "max": 45.0
+          },
+          "coverage_ge_half": {
+            "mean": 28.28125,
+            "std_population": 1.5357077969132018,
+            "min": 25.0,
+            "max": 29.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 0.999584513546018,
+            "std_population": 0.0030146833443725775,
+            "min": 0.9916374272313612,
+            "max": 1.0067538823290119
+          }
+        },
+        "first_4_alpha_mass": [
+          29.059665590524673,
+          28.964993285015225,
+          29.000007109045328,
+          29.032230734825134
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 30.209597799546827,
+            "std_population": 6.670151393442101,
+            "min": 18.11326225847006,
+            "max": 42.014867544174194
+          },
+          "support_gt0": {
+            "mean": 45.75,
+            "std_population": 10.615436872781073,
+            "min": 25.0,
+            "max": 65.0
+          },
+          "support_gt1e-6": {
+            "mean": 45.75,
+            "std_population": 10.615436872781073,
+            "min": 25.0,
+            "max": 65.0
+          },
+          "coverage_ge_half": {
+            "mean": 30.125,
+            "std_population": 7.614747205259016,
+            "min": 21.0,
+            "max": 45.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0019388701563925,
+            "std_population": 0.00840119302500598,
+            "min": 0.9696782419546089,
+            "max": 1.0320741459353826
+          }
+        },
+        "first_4_alpha_mass": [
+          34.61445590108633,
+          36.16725296899676,
+          32.48854861874133,
+          40.80102297663689
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 29.0,
+            "std_population": 0.0,
+            "min": 29.0,
+            "max": 29.0
+          },
+          "support_gt0": {
+            "mean": 29.0,
+            "std_population": 0.0,
+            "min": 29.0,
+            "max": 29.0
+          },
+          "support_gt1e-6": {
+            "mean": 29.0,
+            "std_population": 0.0,
+            "min": 29.0,
+            "max": 29.0
+          },
+          "coverage_ge_half": {
+            "mean": 29.0,
+            "std_population": 0.0,
+            "min": 29.0,
+            "max": 29.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          29.0,
+          29.0,
+          29.0,
+          29.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 29.9487900253119,
+            "std_population": 6.421193907768889,
+            "min": 19.33670735359192,
+            "max": 41.899505868554115
+          },
+          "support_gt0": {
+            "mean": 44.25,
+            "std_population": 15.98241220842461,
+            "min": 29.0,
+            "max": 61.0
+          },
+          "support_gt1e-6": {
+            "mean": 44.25,
+            "std_population": 15.98241220842461,
+            "min": 29.0,
+            "max": 61.0
+          },
+          "coverage_ge_half": {
+            "mean": 29.09375,
+            "std_population": 4.343525174037788,
+            "min": 21.0,
+            "max": 41.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0217331207634355,
+            "std_population": 0.010210920554266388,
+            "min": 1.0002721944192037,
+            "max": 1.0379740726179685
+          }
+        },
+        "first_4_alpha_mass": [
+          19.89784961938858,
+          35.54248007014394,
+          29.040703220723344,
+          20.115249782800674
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 28.98795089283452,
+            "std_population": 0.08742581698680478,
+            "min": 28.757485389709473,
+            "max": 29.195862587541342
+          },
+          "support_gt0": {
+            "mean": 43.875,
+            "std_population": 1.79843682124227,
+            "min": 41.0,
+            "max": 45.0
+          },
+          "support_gt1e-6": {
+            "mean": 43.875,
+            "std_population": 1.79843682124227,
+            "min": 41.0,
+            "max": 45.0
+          },
+          "coverage_ge_half": {
+            "mean": 28.28125,
+            "std_population": 1.5357077969132018,
+            "min": 25.0,
+            "max": 29.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 0.999584513546018,
+            "std_population": 0.0030146833443725775,
+            "min": 0.9916374272313612,
+            "max": 1.0067538823290119
+          }
+        },
+        "first_4_alpha_mass": [
+          29.059665590524673,
+          28.964993285015225,
+          29.000007109045328,
+          29.032230734825134
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 7,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 30.209597799546827,
+            "std_population": 6.670151393442101,
+            "min": 18.11326225847006,
+            "max": 42.014867544174194
+          },
+          "support_gt0": {
+            "mean": 45.75,
+            "std_population": 10.615436872781073,
+            "min": 25.0,
+            "max": 65.0
+          },
+          "support_gt1e-6": {
+            "mean": 45.75,
+            "std_population": 10.615436872781073,
+            "min": 25.0,
+            "max": 65.0
+          },
+          "coverage_ge_half": {
+            "mean": 30.125,
+            "std_population": 7.614747205259016,
+            "min": 21.0,
+            "max": 45.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0019388701563925,
+            "std_population": 0.00840119302500598,
+            "min": 0.9696782419546089,
+            "max": 1.0320741459353826
+          }
+        },
+        "first_4_alpha_mass": [
+          34.61445590108633,
+          36.16725296899676,
+          32.48854861874133,
+          40.80102297663689
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 256.0,
+            "std_population": 0.0,
+            "min": 256.0,
+            "max": 256.0
+          },
+          "support_gt0": {
+            "mean": 256.0,
+            "std_population": 0.0,
+            "min": 256.0,
+            "max": 256.0
+          },
+          "support_gt1e-6": {
+            "mean": 256.0,
+            "std_population": 0.0,
+            "min": 256.0,
+            "max": 256.0
+          },
+          "coverage_ge_half": {
+            "mean": 256.0,
+            "std_population": 0.0,
+            "min": 256.0,
+            "max": 256.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          256.0,
+          256.0,
+          256.0,
+          256.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 259.4460226771309,
+            "std_population": 56.67285447448093,
+            "min": 165.66486239433289,
+            "max": 364.6489257514477
+          },
+          "support_gt0": {
+            "mean": 293.0625,
+            "std_population": 68.91749483077574,
+            "min": 196.0,
+            "max": 400.0
+          },
+          "support_gt1e-6": {
+            "mean": 293.0625,
+            "std_population": 68.91749483077574,
+            "min": 196.0,
+            "max": 400.0
+          },
+          "coverage_ge_half": {
+            "mean": 258.75,
+            "std_population": 56.92264487881778,
+            "min": 144.0,
+            "max": 396.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0016634418298738,
+            "std_population": 0.006514336307522366,
+            "min": 0.9877773780946729,
+            "max": 1.0185982667026405
+          }
+        },
+        "first_4_alpha_mass": [
+          170.84333530068398,
+          305.1084219813347,
+          256.307492029644,
+          172.85232159495354
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 256.01438795374634,
+            "std_population": 0.12273831249408637,
+            "min": 255.65994215011597,
+            "max": 256.4318233728409
+          },
+          "support_gt0": {
+            "mean": 288.71875,
+            "std_population": 2.1467180619494495,
+            "min": 280.0,
+            "max": 292.0
+          },
+          "support_gt1e-6": {
+            "mean": 288.71875,
+            "std_population": 2.1467180619494495,
+            "min": 280.0,
+            "max": 292.0
+          },
+          "coverage_ge_half": {
+            "mean": 255.9375,
+            "std_population": 2.178553132241672,
+            "min": 252.0,
+            "max": 260.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0000562029443216,
+            "std_population": 0.0004794465331800249,
+            "min": 0.9986716490238905,
+            "max": 1.0016868100501597
+          }
+        },
+        "first_4_alpha_mass": [
+          256.4318233728409,
+          255.9878921508789,
+          255.99998862855136,
+          256.3753781914711
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 266.2406545243575,
+            "std_population": 58.98996615575832,
+            "min": 164.09503702819347,
+            "max": 367.3229679465294
+          },
+          "support_gt0": {
+            "mean": 300.59375,
+            "std_population": 66.51708397800898,
+            "min": 184.0,
+            "max": 416.0
+          },
+          "support_gt1e-6": {
+            "mean": 300.59375,
+            "std_population": 66.51708397800898,
+            "min": 184.0,
+            "max": 416.0
+          },
+          "coverage_ge_half": {
+            "mean": 265.84375,
+            "std_population": 58.572396108896726,
+            "min": 164.0,
+            "max": 388.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0001176348825074,
+            "std_population": 0.0012509571065760824,
+            "min": 0.9943818484920722,
+            "max": 1.006223270553585
+          }
+        },
+        "first_4_alpha_mass": [
+          305.2683942914009,
+          320.77181673049927,
+          282.4025402665138,
+          360.8808863759041
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 256.0,
+            "std_population": 0.0,
+            "min": 256.0,
+            "max": 256.0
+          },
+          "support_gt0": {
+            "mean": 256.0,
+            "std_population": 0.0,
+            "min": 256.0,
+            "max": 256.0
+          },
+          "support_gt1e-6": {
+            "mean": 256.0,
+            "std_population": 0.0,
+            "min": 256.0,
+            "max": 256.0
+          },
+          "coverage_ge_half": {
+            "mean": 256.0,
+            "std_population": 0.0,
+            "min": 256.0,
+            "max": 256.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          256.0,
+          256.0,
+          256.0,
+          256.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 259.4460226771309,
+            "std_population": 56.67285447448093,
+            "min": 165.66486239433289,
+            "max": 364.6489257514477
+          },
+          "support_gt0": {
+            "mean": 293.0625,
+            "std_population": 68.91749483077574,
+            "min": 196.0,
+            "max": 400.0
+          },
+          "support_gt1e-6": {
+            "mean": 293.0625,
+            "std_population": 68.91749483077574,
+            "min": 196.0,
+            "max": 400.0
+          },
+          "coverage_ge_half": {
+            "mean": 258.75,
+            "std_population": 56.92264487881778,
+            "min": 144.0,
+            "max": 396.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0016634418298738,
+            "std_population": 0.006514336307522366,
+            "min": 0.9877773780946729,
+            "max": 1.0185982667026405
+          }
+        },
+        "first_4_alpha_mass": [
+          170.84333530068398,
+          305.1084219813347,
+          256.307492029644,
+          172.85232159495354
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 256.01438795374634,
+            "std_population": 0.12273831249408637,
+            "min": 255.65994215011597,
+            "max": 256.4318233728409
+          },
+          "support_gt0": {
+            "mean": 288.71875,
+            "std_population": 2.1467180619494495,
+            "min": 280.0,
+            "max": 292.0
+          },
+          "support_gt1e-6": {
+            "mean": 288.71875,
+            "std_population": 2.1467180619494495,
+            "min": 280.0,
+            "max": 292.0
+          },
+          "coverage_ge_half": {
+            "mean": 255.9375,
+            "std_population": 2.178553132241672,
+            "min": 252.0,
+            "max": 260.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0000562029443216,
+            "std_population": 0.0004794465331800249,
+            "min": 0.9986716490238905,
+            "max": 1.0016868100501597
+          }
+        },
+        "first_4_alpha_mass": [
+          256.4318233728409,
+          255.9878921508789,
+          255.99998862855136,
+          256.3753781914711
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 16,
+        "shape": "square",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 266.2406545243575,
+            "std_population": 58.98996615575832,
+            "min": 164.09503702819347,
+            "max": 367.3229679465294
+          },
+          "support_gt0": {
+            "mean": 300.59375,
+            "std_population": 66.51708397800898,
+            "min": 184.0,
+            "max": 416.0
+          },
+          "support_gt1e-6": {
+            "mean": 300.59375,
+            "std_population": 66.51708397800898,
+            "min": 184.0,
+            "max": 416.0
+          },
+          "coverage_ge_half": {
+            "mean": 265.84375,
+            "std_population": 58.572396108896726,
+            "min": 164.0,
+            "max": 388.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0001176348825074,
+            "std_population": 0.0012509571065760824,
+            "min": 0.9943818484920722,
+            "max": 1.006223270553585
+          }
+        },
+        "first_4_alpha_mass": [
+          305.2683942914009,
+          320.77181673049927,
+          282.4025402665138,
+          360.8808863759041
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 172.0,
+            "std_population": 0.0,
+            "min": 172.0,
+            "max": 172.0
+          },
+          "support_gt0": {
+            "mean": 172.0,
+            "std_population": 0.0,
+            "min": 172.0,
+            "max": 172.0
+          },
+          "support_gt1e-6": {
+            "mean": 172.0,
+            "std_population": 0.0,
+            "min": 172.0,
+            "max": 172.0
+          },
+          "coverage_ge_half": {
+            "mean": 172.0,
+            "std_population": 0.0,
+            "min": 172.0,
+            "max": 172.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          172.0,
+          172.0,
+          172.0,
+          172.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 174.04525944054308,
+            "std_population": 38.051996593283604,
+            "min": 112.5221500992775,
+            "max": 246.24662271514535
+          },
+          "support_gt0": {
+            "mean": 203.625,
+            "std_population": 47.88120064284103,
+            "min": 128.0,
+            "max": 292.0
+          },
+          "support_gt1e-6": {
+            "mean": 203.625,
+            "std_population": 47.88120064284103,
+            "min": 128.0,
+            "max": 292.0
+          },
+          "coverage_ge_half": {
+            "mean": 173.96875,
+            "std_population": 38.360122828759295,
+            "min": 120.0,
+            "max": 232.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 0.9999901069831681,
+            "std_population": 0.005695354066930088,
+            "min": 0.9818774024867005,
+            "max": 1.0088476508174462
+          }
+        },
+        "first_4_alpha_mass": [
+          115.45427030324936,
+          205.60662615299225,
+          172.2102912062237,
+          116.60595020465553
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 172.01166697912595,
+            "std_population": 0.16117762649931683,
+            "min": 171.57848450401798,
+            "max": 172.4797481149435
+          },
+          "support_gt0": {
+            "mean": 201.28125,
+            "std_population": 2.4460986156530975,
+            "min": 196.0,
+            "max": 208.0
+          },
+          "support_gt1e-6": {
+            "mean": 201.28125,
+            "std_population": 2.4460986156530975,
+            "min": 196.0,
+            "max": 208.0
+          },
+          "coverage_ge_half": {
+            "mean": 172.71875,
+            "std_population": 2.5706805397598513,
+            "min": 168.0,
+            "max": 180.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0000678312739881,
+            "std_population": 0.0009370792238332347,
+            "min": 0.9975493285117324,
+            "max": 1.0027892332264157
+          }
+        },
+        "first_4_alpha_mass": [
+          172.1645615119487,
+          172.02283771708608,
+          171.9999923724681,
+          172.17992800101638
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "config": {
+          "random_placement": false,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 178.96342614653588,
+            "std_population": 39.697258386936014,
+            "min": 109.48069258034229,
+            "max": 248.37701538577676
+          },
+          "support_gt0": {
+            "mean": 209.53125,
+            "std_population": 47.50295015509563,
+            "min": 124.0,
+            "max": 292.0
+          },
+          "support_gt1e-6": {
+            "mean": 209.53125,
+            "std_population": 47.50295015509563,
+            "min": 124.0,
+            "max": 292.0
+          },
+          "coverage_ge_half": {
+            "mean": 177.75,
+            "std_population": 38.94467229288237,
+            "min": 108.0,
+            "max": 248.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0005491150329784,
+            "std_population": 0.0023395429900551195,
+            "min": 0.9934859346329212,
+            "max": 1.0097792278605113
+          }
+        },
+        "first_4_alpha_mass": [
+          205.3187525853864,
+          215.02088041231036,
+          190.06226157397032,
+          243.29237229563296
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 172.0,
+            "std_population": 0.0,
+            "min": 172.0,
+            "max": 172.0
+          },
+          "support_gt0": {
+            "mean": 172.0,
+            "std_population": 0.0,
+            "min": 172.0,
+            "max": 172.0
+          },
+          "support_gt1e-6": {
+            "mean": 172.0,
+            "std_population": 0.0,
+            "min": 172.0,
+            "max": 172.0
+          },
+          "coverage_ge_half": {
+            "mean": 172.0,
+            "std_population": 0.0,
+            "min": 172.0,
+            "max": 172.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0,
+            "std_population": 0.0,
+            "min": 1.0,
+            "max": 1.0
+          }
+        },
+        "first_4_alpha_mass": [
+          172.0,
+          172.0,
+          172.0,
+          172.0
+        ],
+        "baseline_exact": true
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": false,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 174.04525944054308,
+            "std_population": 38.051996593283604,
+            "min": 112.5221500992775,
+            "max": 246.24662271514535
+          },
+          "support_gt0": {
+            "mean": 203.625,
+            "std_population": 47.88120064284103,
+            "min": 128.0,
+            "max": 292.0
+          },
+          "support_gt1e-6": {
+            "mean": 203.625,
+            "std_population": 47.88120064284103,
+            "min": 128.0,
+            "max": 292.0
+          },
+          "coverage_ge_half": {
+            "mean": 173.96875,
+            "std_population": 38.360122828759295,
+            "min": 120.0,
+            "max": 232.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 0.9999901069831681,
+            "std_population": 0.005695354066930088,
+            "min": 0.9818774024867005,
+            "max": 1.0088476508174462
+          }
+        },
+        "first_4_alpha_mass": [
+          115.45427030324936,
+          205.60662615299225,
+          172.2102912062237,
+          116.60595020465553
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": false,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 172.01166697912595,
+            "std_population": 0.16117762649931683,
+            "min": 171.57848450401798,
+            "max": 172.4797481149435
+          },
+          "support_gt0": {
+            "mean": 201.28125,
+            "std_population": 2.4460986156530975,
+            "min": 196.0,
+            "max": 208.0
+          },
+          "support_gt1e-6": {
+            "mean": 201.28125,
+            "std_population": 2.4460986156530975,
+            "min": 196.0,
+            "max": 208.0
+          },
+          "coverage_ge_half": {
+            "mean": 172.71875,
+            "std_population": 2.5706805397598513,
+            "min": 168.0,
+            "max": 180.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0000678312739881,
+            "std_population": 0.0009370792238332347,
+            "min": 0.9975493285117324,
+            "max": 1.0027892332264157
+          }
+        },
+        "first_4_alpha_mass": [
+          172.1645615119487,
+          172.02283771708608,
+          171.9999923724681,
+          172.17992800101638
+        ],
+        "baseline_exact": null
+      },
+      {
+        "size": 16,
+        "shape": "circular",
+        "config": {
+          "random_placement": true,
+          "random_rotation": true,
+          "random_scaling": true,
+          "rotation_degrees": [
+            -30.0,
+            30.0
+          ],
+          "scale_range": [
+            0.8,
+            1.2
+          ],
+          "position": null
+        },
+        "metrics": {
+          "alpha_mass": {
+            "mean": 178.96342614653588,
+            "std_population": 39.697258386936014,
+            "min": 109.48069258034229,
+            "max": 248.37701538577676
+          },
+          "support_gt0": {
+            "mean": 209.53125,
+            "std_population": 47.50295015509563,
+            "min": 124.0,
+            "max": 292.0
+          },
+          "support_gt1e-6": {
+            "mean": 209.53125,
+            "std_population": 47.50295015509563,
+            "min": 124.0,
+            "max": 292.0
+          },
+          "coverage_ge_half": {
+            "mean": 177.75,
+            "std_population": 38.94467229288237,
+            "min": 108.0,
+            "max": 248.0
+          },
+          "mass_div_source_area_scale_squared": {
+            "mean": 1.0005491150329784,
+            "std_population": 0.0023395429900551195,
+            "min": 0.9934859346329212,
+            "max": 1.0097792278605113
+          }
+        },
+        "first_4_alpha_mass": [
+          205.3187525853864,
+          215.02088041231036,
+          190.06226157397032,
+          243.29237229563296
+        ],
+        "baseline_exact": null
+      }
+    ]
+  },
+  "placement": {
+    "status": "PASSED",
+    "production_policy_changed": false,
+    "summaries": {
+      "square": {
+        "samples": 128,
+        "current_tile": 30,
+        "current_positions_per_image": 9,
+        "candidate_tile": {
+          "mean": 23.703125,
+          "std_population": 2.7736465590220756,
+          "min": 18.0,
+          "max": 30.0
+        },
+        "candidate_positions": {
+          "mean": 94.125,
+          "std_population": 51.775808781708086,
+          "min": 9.0,
+          "max": 225.0
+        },
+        "samples_with_smaller_tile": 125,
+        "raster_support_integer_translations": {
+          "mean": 168.4375,
+          "std_population": 65.94075821333874,
+          "min": 49.0,
+          "max": 289.0
+        }
+      },
+      "circular": {
+        "samples": 128,
+        "current_tile": 30,
+        "current_positions_per_image": 9,
+        "candidate_tile": {
+          "mean": 23.703125,
+          "std_population": 2.7736465590220756,
+          "min": 18.0,
+          "max": 30.0
+        },
+        "candidate_positions": {
+          "mean": 94.125,
+          "std_population": 51.775808781708086,
+          "min": 9.0,
+          "max": 225.0
+        },
+        "samples_with_smaller_tile": 125,
+        "raster_support_integer_translations": {
+          "mean": 274.4375,
+          "std_population": 62.892237945155046,
+          "min": 169.0,
+          "max": 361.0
+        }
+      }
+    },
+    "probe_max_abs_difference": 3.814697265625e-06,
+    "corner_replay_probes": 512,
+    "nonzero_patch_pixels_clipped": false,
+    "interpretation": "Global tile is safe but conservative. Per-realization bounds can expand placement. Replays are read-only probes via existing API, not an activated sampler change. Rerendering may change floating-point rounding; thresholds and RNG/distribution policy must be versioned."
+  },
+  "consistency": {
+    "status": "PASSED",
+    "mode_count": 8,
+    "modes": [
+      {
+        "placement": false,
+        "rotation": false,
+        "scaling": false,
+        "tile_size": 16,
+        "unique_positions": 1,
+        "position_min": [
+          16,
+          16
+        ],
+        "position_max": [
+          16,
+          16
+        ]
+      },
+      {
+        "placement": false,
+        "rotation": false,
+        "scaling": true,
+        "tile_size": 24,
+        "unique_positions": 1,
+        "position_min": [
+          8,
+          8
+        ],
+        "position_max": [
+          8,
+          8
+        ]
+      },
+      {
+        "placement": false,
+        "rotation": true,
+        "scaling": false,
+        "tile_size": 26,
+        "unique_positions": 1,
+        "position_min": [
+          6,
+          6
+        ],
+        "position_max": [
+          6,
+          6
+        ]
+      },
+      {
+        "placement": false,
+        "rotation": true,
+        "scaling": true,
+        "tile_size": 30,
+        "unique_positions": 1,
+        "position_min": [
+          2,
+          2
+        ],
+        "position_max": [
+          2,
+          2
+        ]
+      },
+      {
+        "placement": true,
+        "rotation": false,
+        "scaling": false,
+        "tile_size": 16,
+        "unique_positions": 110,
+        "position_min": [
+          0,
+          0
+        ],
+        "position_max": [
+          16,
+          16
+        ]
+      },
+      {
+        "placement": true,
+        "rotation": false,
+        "scaling": true,
+        "tile_size": 24,
+        "unique_positions": 66,
+        "position_min": [
+          0,
+          0
+        ],
+        "position_max": [
+          8,
+          8
+        ]
+      },
+      {
+        "placement": true,
+        "rotation": true,
+        "scaling": false,
+        "tile_size": 26,
+        "unique_positions": 48,
+        "position_min": [
+          0,
+          0
+        ],
+        "position_max": [
+          6,
+          6
+        ]
+      },
+      {
+        "placement": true,
+        "rotation": true,
+        "scaling": true,
+        "tile_size": 30,
+        "unique_positions": 9,
+        "position_min": [
+          0,
+          0
+        ],
+        "position_max": [
+          2,
+          2
+        ]
+      }
+    ],
+    "baseline_and_placement_only_bitwise_equivalence_checked_in_area_matrix": true,
+    "placement_toggle_preserves_sampled_angles_scales": true,
+    "shape_toggle_preserves_sampled_geometry": true,
+    "rotation_toggle_same_seed_scale_mismatch_count": 128,
+    "scaling_toggle_same_seed_angle_mismatch_count": 0,
+    "fixed_center_comparison": [
+      {
+        "size": 3,
+        "baseline_tile": 3,
+        "eot_tile": 9,
+        "default_baseline_center_yx": [
+          30.0,
+          30.0
+        ],
+        "default_eot_center_yx": [
+          27.0,
+          27.0
+        ],
+        "matched_center_yx_example": [
+          16.0,
+          16.0
+        ],
+        "matched_baseline_position": [
+          15,
+          15
+        ],
+        "matched_eot_tile_position": [
+          12,
+          12
+        ]
+      },
+      {
+        "size": 5,
+        "baseline_tile": 5,
+        "eot_tile": 13,
+        "default_baseline_center_yx": [
+          29.0,
+          29.0
+        ],
+        "default_eot_center_yx": [
+          25.0,
+          25.0
+        ],
+        "matched_center_yx_example": [
+          16.0,
+          16.0
+        ],
+        "matched_baseline_position": [
+          14,
+          14
+        ],
+        "matched_eot_tile_position": [
+          10,
+          10
+        ]
+      },
+      {
+        "size": 7,
+        "baseline_tile": 7,
+        "eot_tile": 17,
+        "default_baseline_center_yx": [
+          28.0,
+          28.0
+        ],
+        "default_eot_center_yx": [
+          23.0,
+          23.0
+        ],
+        "matched_center_yx_example": [
+          16.0,
+          16.0
+        ],
+        "matched_baseline_position": [
+          13,
+          13
+        ],
+        "matched_eot_tile_position": [
+          8,
+          8
+        ]
+      },
+      {
+        "size": 16,
+        "baseline_tile": 16,
+        "eot_tile": 30,
+        "default_baseline_center_yx": [
+          23.5,
+          23.5
+        ],
+        "default_eot_center_yx": [
+          16.5,
+          16.5
+        ],
+        "matched_center_yx_example": [
+          15.5,
+          15.5
+        ],
+        "matched_baseline_position": [
+          8,
+          8
+        ],
+        "matched_eot_tile_position": [
+          1,
+          1
+        ]
+      }
+    ],
+    "matched_random_identity_center_replay_verified": true,
+    "notes": [
+      "Switches are independent API controls, not independent RNG streams.",
+      "Equal seed does not guarantee matching retained transforms after a switch changes draw count.",
+      "Fixed position denotes a safe tile origin with geometry, but the SxS patch origin without geometry.",
+      "The matched-center demonstration is validation-only, not a changed default experiment."
+    ]
+  },
+  "existing_sources_unchanged": true
+}
