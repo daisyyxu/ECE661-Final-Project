@@ -1,0 +1,2275 @@
+{
+  "status": "PASSED",
+  "started_utc": "2026-12-05T05:02:16.014221+00:00",
+  "base_preprocessing_commit": "28d071ab4e7e1129b47d46d0e1bd07c33527490c",
+  "environment": {
+    "python": "3.11.17",
+    "torch": "2.5.1+cu124",
+    "torchvision": "0.20.1+cu124",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.35",
+    "device": "cuda:0",
+    "cuda_build": "12.4",
+    "device_name": "NVIDIA GeForce RTX 3090",
+    "threads": 4,
+    "deterministic_algorithms": true,
+    "tf32": false,
+    "mixed_precision": false
+  },
+  "cpu_reference": {
+    "environment": {
+      "python": "3.11.17",
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.35",
+      "device": "cpu",
+      "cuda_build": null,
+      "device_name": "CPU",
+      "threads": 4,
+      "deterministic_algorithms": true,
+      "tf32": false,
+      "mixed_precision": false
+    },
+    "clean_correct": 9307,
+    "clean_accuracy_percent": 93.07,
+    "weights_sha256": "72d30ca70e7d54e24a26628113604c40bc872eb8dc7a44f50ec58c3a1400f1b0",
+    "model_state_sha256": "e8c99369227b725d49fff5be689b048bf719bf6f847142428c2238e350cf167b",
+    "clean_predictions_sha256": "54e6d1610ea17b54f1be2217551b7fb67d6996eaa919d4dae02ef9d4823ed02f",
+    "replay_sha256": "ba5c25011b34954ca135fc0662edacdd03a0f53d5753046559db0e5fba4eead3",
+    "replay_tensors": {
+      "train_indices": {
+        "shape": [
+          3000,
+          128
+        ],
+        "dtype": "torch.int32",
+        "sha256": "a7bd391cd5c518b5a8abaa64b2ec01b4278acd3cbd07b7dfb6c22283630c9031"
+      },
+      "train_uniforms": {
+        "shape": [
+          3000,
+          128,
+          2
+        ],
+        "dtype": "torch.float64",
+        "sha256": "2add90c16606b4964b8e930a9b19cd046000c45bd38504af120e04bc181b4f3c"
+      },
+      "test_uniforms": {
+        "shape": [
+          10000,
+          2
+        ],
+        "dtype": "torch.float64",
+        "sha256": "123a31c9b8cb31e882c9ceaf849c77d0d9161f804eb600b530a96c1d5cb65000"
+      },
+      "initial_canvas": {
+        "shape": [
+          3,
+          32,
+          32
+        ],
+        "dtype": "torch.float32",
+        "sha256": "34c13264c4c1c5ee359fb4e6e4bdc36d920c6efd0d828db4af261d448763a87f"
+      }
+    },
+    "training_image_sha256": "8dc01d01f507b9c7d81622298177e70a10caabb5df6a0eade9b829d43e6fdf8a",
+    "test_image_sha256": "0dbde31af6fd762db400dd84aa7ca8310dce77a9adf8cebc0da1440e54222a16",
+    "script_sha256": "63fb42ed0262cd00f032d7fcbb7827bd966136476bac5f38d6d87872a377ab33"
+  },
+  "environment_consistency": {
+    "all_10000_clean_predictions_identical": true,
+    "max_logit_abs_difference": 7.62939453125e-06,
+    "cross_entropy_abs_difference": 2.9802322387695312e-08,
+    "patch_gradient_relative_L2_error": 4.994129088008761e-06,
+    "short_training_replay_identical": true
+  },
+  "settings": {
+    "model": "ResNet18",
+    "seed": 661,
+    "steps": 3000,
+    "batch_size": 128,
+    "optimizer": "Adam",
+    "learning_rate": 0.05,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0,
+    "amsgrad": false,
+    "foreach": false,
+    "loss": "minimize negative true-label cross entropy",
+    "rotation": false,
+    "scaling": false,
+    "mean": [
+      0.4914,
+      0.4822,
+      0.4465
+    ],
+    "std": [
+      0.2471,
+      0.2435,
+      0.2616
+    ],
+    "initialization": "center crop of stored uniform [3,32,32] canvas, seed 661",
+    "training_order": "stored seeded DataLoader indices; shuffle=True, drop_last=True",
+    "placement": "stored float64 uniform pairs, floor(u*(33-S)); fixed=(32-S,32-S)",
+    "evaluation": "10000 ordered test images, batch128, same replay stream, two complete passes each"
+  },
+  "source_files_sha256": {
+    "dataset.py": "d08c3b0b85142e1d5c07e475eff7d56d72ee37c6bfe7cbb99b56f6242a2b61b7",
+    "patch.py": "8c96c17bf9c725582bad43263722ed0131f44ec63fa9b79173c5b1223f46b4e5",
+    "eot.py": "67d301801715ea7609abf55124aca10e052d226c374ef6ceffd01f231f600970",
+    "untargeted.py": "f2ce6cbb7be17ecf3bda4e30f3f5ed87da37aa69ad50c5ff4a090324d8dab7a0",
+    "ablation.py": "63fb42ed0262cd00f032d7fcbb7827bd966136476bac5f38d6d87872a377ab33",
+    "test_ablation.py": "9ad593e9a9960cf2fa192d110e1a5b26ec49ba8cf340dc9551758d578800e49e"
+  },
+  "weights_sha256": "72d30ca70e7d54e24a26628113604c40bc872eb8dc7a44f50ec58c3a1400f1b0",
+  "model_state_sha256_before": "e8c99369227b725d49fff5be689b048bf719bf6f847142428c2238e350cf167b",
+  "replay_file_sha256": "ba5c25011b34954ca135fc0662edacdd03a0f53d5753046559db0e5fba4eead3",
+  "training": {
+    "square_7_random": {
+      "seconds": 144.3646834869869,
+      "curve": [
+        {
+          "step": 1,
+          "cross_entropy": 0.42650696635246277,
+          "seconds": 0.05620806012302637
+        },
+        {
+          "step": 100,
+          "cross_entropy": 2.300795078277588,
+          "seconds": 4.904665739741176
+        },
+        {
+          "step": 200,
+          "cross_entropy": 2.477590799331665,
+          "seconds": 9.479076305869967
+        },
+        {
+          "step": 300,
+          "cross_entropy": 2.089625597000122,
+          "seconds": 14.384581422898918
+        },
+        {
+          "step": 400,
+          "cross_entropy": 2.2163548469543457,
+          "seconds": 18.306156491860747
+        },
+        {
+          "step": 500,
+          "cross_entropy": 2.2256839275360107,
+          "seconds": 22.479536758735776
+        },
+        {
+          "step": 600,
+          "cross_entropy": 2.2060341835021973,
+          "seconds": 27.59601693879813
+        },
+        {
+          "step": 700,
+          "cross_entropy": 2.206422805786133,
+          "seconds": 32.71503407973796
+        },
+        {
+          "step": 800,
+          "cross_entropy": 2.0169434547424316,
+          "seconds": 37.83177463198081
+        },
+        {
+          "step": 900,
+          "cross_entropy": 2.317547082901001,
+          "seconds": 42.26680085202679
+        },
+        {
+          "step": 1000,
+          "cross_entropy": 2.543907880783081,
+          "seconds": 47.38040896411985
+        },
+        {
+          "step": 1100,
+          "cross_entropy": 2.0846498012542725,
+          "seconds": 52.50323447212577
+        },
+        {
+          "step": 1200,
+          "cross_entropy": 2.3566033840179443,
+          "seconds": 57.62605109298602
+        },
+        {
+          "step": 1300,
+          "cross_entropy": 2.1466758251190186,
+          "seconds": 62.175792498048395
+        },
+        {
+          "step": 1400,
+          "cross_entropy": 2.2350525856018066,
+          "seconds": 67.00717970402911
+        },
+        {
+          "step": 1500,
+          "cross_entropy": 2.256195306777954,
+          "seconds": 71.55610724072903
+        },
+        {
+          "step": 1600,
+          "cross_entropy": 2.6117396354675293,
+          "seconds": 76.68465926172212
+        },
+        {
+          "step": 1700,
+          "cross_entropy": 2.1905651092529297,
+          "seconds": 81.81313134497032
+        },
+        {
+          "step": 1800,
+          "cross_entropy": 2.1166059970855713,
+          "seconds": 86.91289783874527
+        },
+        {
+          "step": 1900,
+          "cross_entropy": 2.210054636001587,
+          "seconds": 90.98666260577738
+        },
+        {
+          "step": 2000,
+          "cross_entropy": 2.4581544399261475,
+          "seconds": 95.02979437913746
+        },
+        {
+          "step": 2100,
+          "cross_entropy": 2.296536445617676,
+          "seconds": 99.55963363172486
+        },
+        {
+          "step": 2200,
+          "cross_entropy": 2.4740889072418213,
+          "seconds": 104.69116461090744
+        },
+        {
+          "step": 2300,
+          "cross_entropy": 2.401435613632202,
+          "seconds": 109.8234022227116
+        },
+        {
+          "step": 2400,
+          "cross_entropy": 2.4884047508239746,
+          "seconds": 114.97619485203177
+        },
+        {
+          "step": 2500,
+          "cross_entropy": 2.106464385986328,
+          "seconds": 119.41033812984824
+        },
+        {
+          "step": 2600,
+          "cross_entropy": 2.307929515838623,
+          "seconds": 124.34560322482139
+        },
+        {
+          "step": 2700,
+          "cross_entropy": 2.371476888656616,
+          "seconds": 128.95351176476106
+        },
+        {
+          "step": 2800,
+          "cross_entropy": 1.8741331100463867,
+          "seconds": 134.0718130688183
+        },
+        {
+          "step": 2900,
+          "cross_entropy": 1.9326108694076538,
+          "seconds": 139.21215328900144
+        },
+        {
+          "step": 3000,
+          "cross_entropy": 2.551670789718628,
+          "seconds": 144.35317677771673
+        }
+      ],
+      "initial_tensor_sha256": "f525badf19c41d4db45ed64408cc73a99b62b0127330db6603e7705bbca2e4e6",
+      "train_positions_sha256": "b8d3ffa912679e97fe815e3047a738247f464181e0f8a659eb603eff59dd098a",
+      "train_indices_sha256": "c1a42cfb1bdf36c7f1cedd2e3dad2c54be4415a80b53fcfd77557d13bdedb6df",
+      "inactive_pixels_unchanged": true,
+      "all_step_gradients_finite_nonzero": true,
+      "file": "patch_square_7_random.pt",
+      "file_sha256": "e448e0c340514b2cd3f4fbaf1d87ee4e6655b8663a8514b0bd02f907effd87e8",
+      "tensor_sha256": "e2b30cbac0617a10e460fe20988a7a92fd6e97eb9583fa3e84fa11519c26645b",
+      "shape": [
+        3,
+        7,
+        7
+      ],
+      "dtype": "torch.float32",
+      "min": 0.0,
+      "max": 1.0,
+      "effective_area": 49,
+      "model_unchanged": true
+    },
+    "square_7_fixed": {
+      "seconds": 192.9592451886274,
+      "curve": [
+        {
+          "step": 1,
+          "cross_entropy": 0.038132987916469574,
+          "seconds": 0.0689740339294076
+        },
+        {
+          "step": 100,
+          "cross_entropy": 0.22066077589988708,
+          "seconds": 6.717511149588972
+        },
+        {
+          "step": 200,
+          "cross_entropy": 0.24556609988212585,
+          "seconds": 13.441984050907195
+        },
+        {
+          "step": 300,
+          "cross_entropy": 0.2843934893608093,
+          "seconds": 19.607187169604003
+        },
+        {
+          "step": 400,
+          "cross_entropy": 0.28079941868782043,
+          "seconds": 26.3181758178398
+        },
+        {
+          "step": 500,
+          "cross_entropy": 0.28266188502311707,
+          "seconds": 33.0248653315939
+        },
+        {
+          "step": 600,
+          "cross_entropy": 0.2770557701587677,
+          "seconds": 39.57470425777137
+        },
+        {
+          "step": 700,
+          "cross_entropy": 0.24970221519470215,
+          "seconds": 45.04320485657081
+        },
+        {
+          "step": 800,
+          "cross_entropy": 0.2456926852464676,
+          "seconds": 51.745810655876994
+        },
+        {
+          "step": 900,
+          "cross_entropy": 0.39609619975090027,
+          "seconds": 58.47828205861151
+        },
+        {
+          "step": 1000,
+          "cross_entropy": 0.4989716410636902,
+          "seconds": 64.60632995888591
+        },
+        {
+          "step": 1100,
+          "cross_entropy": 0.20837613940238953,
+          "seconds": 71.31948595587164
+        },
+        {
+          "step": 1200,
+          "cross_entropy": 0.13402830064296722,
+          "seconds": 78.03671158989891
+        },
+        {
+          "step": 1300,
+          "cross_entropy": 0.2538159489631653,
+          "seconds": 84.5419391146861
+        },
+        {
+          "step": 1400,
+          "cross_entropy": 0.21571487188339233,
+          "seconds": 90.46040731761605
+        },
+        {
+          "step": 1500,
+          "cross_entropy": 0.16327740252017975,
+          "seconds": 97.17870848858729
+        },
+        {
+          "step": 1600,
+          "cross_entropy": 0.2662350833415985,
+          "seconds": 103.89956421172246
+        },
+        {
+          "step": 1700,
+          "cross_entropy": 0.18279089033603668,
+          "seconds": 110.51123987790197
+        },
+        {
+          "step": 1800,
+          "cross_entropy": 0.3648104965686798,
+          "seconds": 115.82237810501829
+        },
+        {
+          "step": 1900,
+          "cross_entropy": 0.40303143858909607,
+          "seconds": 121.94464920368046
+        },
+        {
+          "step": 2000,
+          "cross_entropy": 0.27496761083602905,
+          "seconds": 128.69096205662936
+        },
+        {
+          "step": 2100,
+          "cross_entropy": 0.20339636504650116,
+          "seconds": 135.43670374481007
+        },
+        {
+          "step": 2200,
+          "cross_entropy": 0.26295968890190125,
+          "seconds": 141.94900702685118
+        },
+        {
+          "step": 2300,
+          "cross_entropy": 0.3323386013507843,
+          "seconds": 148.05391459492967
+        },
+        {
+          "step": 2400,
+          "cross_entropy": 0.30583733320236206,
+          "seconds": 154.8024126170203
+        },
+        {
+          "step": 2500,
+          "cross_entropy": 0.2995372414588928,
+          "seconds": 161.55609048670158
+        },
+        {
+          "step": 2600,
+          "cross_entropy": 0.2560504674911499,
+          "seconds": 167.06949242390692
+        },
+        {
+          "step": 2700,
+          "cross_entropy": 0.20636200904846191,
+          "seconds": 173.14083640975878
+        },
+        {
+          "step": 2800,
+          "cross_entropy": 0.18080779910087585,
+          "seconds": 179.86212636483833
+        },
+        {
+          "step": 2900,
+          "cross_entropy": 0.27762505412101746,
+          "seconds": 186.58650580700487
+        },
+        {
+          "step": 3000,
+          "cross_entropy": 0.2565954923629761,
+          "seconds": 192.95852184295654
+        }
+      ],
+      "initial_tensor_sha256": "f525badf19c41d4db45ed64408cc73a99b62b0127330db6603e7705bbca2e4e6",
+      "train_positions_sha256": "038cd07375811929e181d024d8bae66476f51d3b15a8686f8c7acdd1846cc544",
+      "train_indices_sha256": "c1a42cfb1bdf36c7f1cedd2e3dad2c54be4415a80b53fcfd77557d13bdedb6df",
+      "inactive_pixels_unchanged": true,
+      "all_step_gradients_finite_nonzero": true,
+      "file": "patch_square_7_fixed.pt",
+      "file_sha256": "5f281f1904a57feb53acf3ec861155e5fa8c2e054f68a4dcb4854b40a9d87e14",
+      "tensor_sha256": "354361a6abac5061ee1d3dce4c0781f46bbdfb3b9cd89e63df972c5d96f74fd6",
+      "shape": [
+        3,
+        7,
+        7
+      ],
+      "dtype": "torch.float32",
+      "min": 0.0,
+      "max": 1.0,
+      "effective_area": 49,
+      "model_unchanged": true
+    },
+    "square_16_random": {
+      "seconds": 135.27521266276017,
+      "curve": [
+        {
+          "step": 1,
+          "cross_entropy": 1.708763837814331,
+          "seconds": 0.04876810684800148
+        },
+        {
+          "step": 100,
+          "cross_entropy": 6.073974132537842,
+          "seconds": 4.74765335675329
+        },
+        {
+          "step": 200,
+          "cross_entropy": 5.858583927154541,
+          "seconds": 9.502068718895316
+        },
+        {
+          "step": 300,
+          "cross_entropy": 5.871963977813721,
+          "seconds": 14.258754384703934
+        },
+        {
+          "step": 400,
+          "cross_entropy": 5.755367755889893,
+          "seconds": 18.949185675941408
+        },
+        {
+          "step": 500,
+          "cross_entropy": 5.819334506988525,
+          "seconds": 22.73933924874291
+        },
+        {
+          "step": 600,
+          "cross_entropy": 5.915297031402588,
+          "seconds": 26.69757381780073
+        },
+        {
+          "step": 700,
+          "cross_entropy": 5.924811840057373,
+          "seconds": 31.452149438671768
+        },
+        {
+          "step": 800,
+          "cross_entropy": 6.1743597984313965,
+          "seconds": 36.20840558409691
+        },
+        {
+          "step": 900,
+          "cross_entropy": 6.204731464385986,
+          "seconds": 40.96629331307486
+        },
+        {
+          "step": 1000,
+          "cross_entropy": 5.917818069458008,
+          "seconds": 45.2962712328881
+        },
+        {
+          "step": 1100,
+          "cross_entropy": 5.780121803283691,
+          "seconds": 49.41217264300212
+        },
+        {
+          "step": 1200,
+          "cross_entropy": 5.987502574920654,
+          "seconds": 54.16829690290615
+        },
+        {
+          "step": 1300,
+          "cross_entropy": 5.997927188873291,
+          "seconds": 58.922408785670996
+        },
+        {
+          "step": 1400,
+          "cross_entropy": 5.854705810546875,
+          "seconds": 63.68324611289427
+        },
+        {
+          "step": 1500,
+          "cross_entropy": 6.293191909790039,
+          "seconds": 67.44607614772394
+        },
+        {
+          "step": 1600,
+          "cross_entropy": 6.09798526763916,
+          "seconds": 72.19939206400886
+        },
+        {
+          "step": 1700,
+          "cross_entropy": 5.569450855255127,
+          "seconds": 76.95097604067996
+        },
+        {
+          "step": 1800,
+          "cross_entropy": 6.089649200439453,
+          "seconds": 81.7081465870142
+        },
+        {
+          "step": 1900,
+          "cross_entropy": 6.025799751281738,
+          "seconds": 86.53831029869616
+        },
+        {
+          "step": 2000,
+          "cross_entropy": 5.987423419952393,
+          "seconds": 90.6253251270391
+        },
+        {
+          "step": 2100,
+          "cross_entropy": 6.027709484100342,
+          "seconds": 94.6483777789399
+        },
+        {
+          "step": 2200,
+          "cross_entropy": 6.226248264312744,
+          "seconds": 99.28744264272973
+        },
+        {
+          "step": 2300,
+          "cross_entropy": 6.02601957321167,
+          "seconds": 104.04064912209287
+        },
+        {
+          "step": 2400,
+          "cross_entropy": 5.992213249206543,
+          "seconds": 108.80012085381895
+        },
+        {
+          "step": 2500,
+          "cross_entropy": 6.27992582321167,
+          "seconds": 113.6253148256801
+        },
+        {
+          "step": 2600,
+          "cross_entropy": 5.850528240203857,
+          "seconds": 117.61487811477855
+        },
+        {
+          "step": 2700,
+          "cross_entropy": 5.865350723266602,
+          "seconds": 121.98475650697947
+        },
+        {
+          "step": 2800,
+          "cross_entropy": 5.606140613555908,
+          "seconds": 125.75333933811635
+        },
+        {
+          "step": 2900,
+          "cross_entropy": 5.559296607971191,
+          "seconds": 130.5054282611236
+        },
+        {
+          "step": 3000,
+          "cross_entropy": 6.223498821258545,
+          "seconds": 135.26371644809842
+        }
+      ],
+      "initial_tensor_sha256": "cc138d3e8e1acee8fda58fdbd2b45218f18fcfb63ebedbec0d24f9c649bdba15",
+      "train_positions_sha256": "d9cbf8066055fe763c9b0917887aa8201da9a6bc58d32e5cd1fcf10eb6de2e42",
+      "train_indices_sha256": "c1a42cfb1bdf36c7f1cedd2e3dad2c54be4415a80b53fcfd77557d13bdedb6df",
+      "inactive_pixels_unchanged": true,
+      "all_step_gradients_finite_nonzero": true,
+      "file": "patch_square_16_random.pt",
+      "file_sha256": "1191e644b6701d1d1e9dc60118ffda189bcf2f41055093a1558a0dd94917d914",
+      "tensor_sha256": "1f001ab83e71966c62eb2b08f3c47e45c4e8de73e741f8b29636f80d95586325",
+      "shape": [
+        3,
+        16,
+        16
+      ],
+      "dtype": "torch.float32",
+      "min": 0.0,
+      "max": 1.0,
+      "effective_area": 256,
+      "model_unchanged": true
+    },
+    "square_16_fixed": {
+      "seconds": 151.9965841746889,
+      "curve": [
+        {
+          "step": 1,
+          "cross_entropy": 0.9970938563346863,
+          "seconds": 0.0562502546235919
+        },
+        {
+          "step": 100,
+          "cross_entropy": 5.630098819732666,
+          "seconds": 4.901154654566199
+        },
+        {
+          "step": 200,
+          "cross_entropy": 5.794713020324707,
+          "seconds": 10.381221967749298
+        },
+        {
+          "step": 300,
+          "cross_entropy": 5.963119983673096,
+          "seconds": 15.860319839790463
+        },
+        {
+          "step": 400,
+          "cross_entropy": 5.916055202484131,
+          "seconds": 21.385914228856564
+        },
+        {
+          "step": 500,
+          "cross_entropy": 6.129427433013916,
+          "seconds": 26.59762611798942
+        },
+        {
+          "step": 600,
+          "cross_entropy": 6.123944282531738,
+          "seconds": 31.24099321756512
+        },
+        {
+          "step": 700,
+          "cross_entropy": 6.379009246826172,
+          "seconds": 35.97667129896581
+        },
+        {
+          "step": 800,
+          "cross_entropy": 6.3648529052734375,
+          "seconds": 41.21347769582644
+        },
+        {
+          "step": 900,
+          "cross_entropy": 6.542306900024414,
+          "seconds": 46.39902720693499
+        },
+        {
+          "step": 1000,
+          "cross_entropy": 6.445684432983398,
+          "seconds": 51.518641801550984
+        },
+        {
+          "step": 1100,
+          "cross_entropy": 6.141213417053223,
+          "seconds": 55.81363025587052
+        },
+        {
+          "step": 1200,
+          "cross_entropy": 6.332210540771484,
+          "seconds": 59.96602596854791
+        },
+        {
+          "step": 1300,
+          "cross_entropy": 6.329507350921631,
+          "seconds": 64.96529319277033
+        },
+        {
+          "step": 1400,
+          "cross_entropy": 6.301681995391846,
+          "seconds": 70.14062872296199
+        },
+        {
+          "step": 1500,
+          "cross_entropy": 6.131124496459961,
+          "seconds": 75.0032555339858
+        },
+        {
+          "step": 1600,
+          "cross_entropy": 6.14905309677124,
+          "seconds": 80.4809480025433
+        },
+        {
+          "step": 1700,
+          "cross_entropy": 6.560160160064697,
+          "seconds": 85.95601608697325
+        },
+        {
+          "step": 1800,
+          "cross_entropy": 6.6725616455078125,
+          "seconds": 91.1318539455533
+        },
+        {
+          "step": 1900,
+          "cross_entropy": 6.616395950317383,
+          "seconds": 95.27608356485143
+        },
+        {
+          "step": 2000,
+          "cross_entropy": 6.281414031982422,
+          "seconds": 100.3735717618838
+        },
+        {
+          "step": 2100,
+          "cross_entropy": 6.114560604095459,
+          "seconds": 105.62905886862427
+        },
+        {
+          "step": 2200,
+          "cross_entropy": 6.3766655921936035,
+          "seconds": 110.08466776181012
+        },
+        {
+          "step": 2300,
+          "cross_entropy": 5.92833137512207,
+          "seconds": 115.56236867280677
+        },
+        {
+          "step": 2400,
+          "cross_entropy": 6.412623882293701,
+          "seconds": 121.04307990474626
+        },
+        {
+          "step": 2500,
+          "cross_entropy": 6.090360164642334,
+          "seconds": 126.55696767568588
+        },
+        {
+          "step": 2600,
+          "cross_entropy": 6.060052394866943,
+          "seconds": 130.74022842291743
+        },
+        {
+          "step": 2700,
+          "cross_entropy": 6.440389156341553,
+          "seconds": 136.21378647256643
+        },
+        {
+          "step": 2800,
+          "cross_entropy": 6.522590160369873,
+          "seconds": 141.69033387489617
+        },
+        {
+          "step": 2900,
+          "cross_entropy": 5.929360389709473,
+          "seconds": 147.16257174592465
+        },
+        {
+          "step": 3000,
+          "cross_entropy": 6.766462802886963,
+          "seconds": 151.98498791782185
+        }
+      ],
+      "initial_tensor_sha256": "cc138d3e8e1acee8fda58fdbd2b45218f18fcfb63ebedbec0d24f9c649bdba15",
+      "train_positions_sha256": "28016d0d84f2cd5e53cc3b73eebc3344b3681e07050306bfc31af754f253864d",
+      "train_indices_sha256": "c1a42cfb1bdf36c7f1cedd2e3dad2c54be4415a80b53fcfd77557d13bdedb6df",
+      "inactive_pixels_unchanged": true,
+      "all_step_gradients_finite_nonzero": true,
+      "file": "patch_square_16_fixed.pt",
+      "file_sha256": "a533c79878f6ade782b7d91eb7a7a6c43dab78f61302b3af98fa31c23867679c",
+      "tensor_sha256": "0b3b53fc33df57a73a8e0bb0770fa68b0e59a011b86dc7e02b7a419d9978898c",
+      "shape": [
+        3,
+        16,
+        16
+      ],
+      "dtype": "torch.float32",
+      "min": 0.0,
+      "max": 1.0,
+      "effective_area": 256,
+      "model_unchanged": true
+    },
+    "circular_7_random": {
+      "seconds": 146.25073668314144,
+      "curve": [
+        {
+          "step": 1,
+          "cross_entropy": 0.3156190812587738,
+          "seconds": 0.05760188680142164
+        },
+        {
+          "step": 100,
+          "cross_entropy": 1.3937119245529175,
+          "seconds": 5.134432099759579
+        },
+        {
+          "step": 200,
+          "cross_entropy": 1.5100938081741333,
+          "seconds": 10.255161117762327
+        },
+        {
+          "step": 300,
+          "cross_entropy": 1.026110053062439,
+          "seconds": 15.270646838005632
+        },
+        {
+          "step": 400,
+          "cross_entropy": 1.3715739250183105,
+          "seconds": 19.30247841682285
+        },
+        {
+          "step": 500,
+          "cross_entropy": 1.2630435228347778,
+          "seconds": 24.344213583972305
+        },
+        {
+          "step": 600,
+          "cross_entropy": 1.7755759954452515,
+          "seconds": 28.844524249900132
+        },
+        {
+          "step": 700,
+          "cross_entropy": 1.1672616004943848,
+          "seconds": 33.9696789868176
+        },
+        {
+          "step": 800,
+          "cross_entropy": 1.3927277326583862,
+          "seconds": 39.09940760117024
+        },
+        {
+          "step": 900,
+          "cross_entropy": 1.4716540575027466,
+          "seconds": 44.16971118701622
+        },
+        {
+          "step": 1000,
+          "cross_entropy": 1.390699028968811,
+          "seconds": 48.81252902792767
+        },
+        {
+          "step": 1100,
+          "cross_entropy": 1.1548255681991577,
+          "seconds": 53.947249496821314
+        },
+        {
+          "step": 1200,
+          "cross_entropy": 1.3891175985336304,
+          "seconds": 59.078660763800144
+        },
+        {
+          "step": 1300,
+          "cross_entropy": 1.3226042985916138,
+          "seconds": 64.1240121750161
+        },
+        {
+          "step": 1400,
+          "cross_entropy": 1.368044376373291,
+          "seconds": 69.02831546403468
+        },
+        {
+          "step": 1500,
+          "cross_entropy": 1.1801584959030151,
+          "seconds": 73.07782452274114
+        },
+        {
+          "step": 1600,
+          "cross_entropy": 1.7294654846191406,
+          "seconds": 77.74002553615719
+        },
+        {
+          "step": 1700,
+          "cross_entropy": 1.3829143047332764,
+          "seconds": 82.72470852406695
+        },
+        {
+          "step": 1800,
+          "cross_entropy": 1.4213781356811523,
+          "seconds": 87.85951528698206
+        },
+        {
+          "step": 1900,
+          "cross_entropy": 1.411793828010559,
+          "seconds": 92.99240968981758
+        },
+        {
+          "step": 2000,
+          "cross_entropy": 1.4814261198043823,
+          "seconds": 97.96203851513565
+        },
+        {
+          "step": 2100,
+          "cross_entropy": 1.2001540660858154,
+          "seconds": 102.2673378540203
+        },
+        {
+          "step": 2200,
+          "cross_entropy": 1.4678313732147217,
+          "seconds": 107.39692652691156
+        },
+        {
+          "step": 2300,
+          "cross_entropy": 1.6341639757156372,
+          "seconds": 112.51781123690307
+        },
+        {
+          "step": 2400,
+          "cross_entropy": 1.1709412336349487,
+          "seconds": 117.6391491019167
+        },
+        {
+          "step": 2500,
+          "cross_entropy": 1.3614991903305054,
+          "seconds": 122.07084000576288
+        },
+        {
+          "step": 2600,
+          "cross_entropy": 1.3202641010284424,
+          "seconds": 126.94257327681407
+        },
+        {
+          "step": 2700,
+          "cross_entropy": 1.5850141048431396,
+          "seconds": 130.86203825986013
+        },
+        {
+          "step": 2800,
+          "cross_entropy": 0.9457292556762695,
+          "seconds": 135.9813224808313
+        },
+        {
+          "step": 2900,
+          "cross_entropy": 1.090206265449524,
+          "seconds": 141.10492651816458
+        },
+        {
+          "step": 3000,
+          "cross_entropy": 1.9907325506210327,
+          "seconds": 146.23695837706327
+        }
+      ],
+      "initial_tensor_sha256": "f525badf19c41d4db45ed64408cc73a99b62b0127330db6603e7705bbca2e4e6",
+      "train_positions_sha256": "b8d3ffa912679e97fe815e3047a738247f464181e0f8a659eb603eff59dd098a",
+      "train_indices_sha256": "c1a42cfb1bdf36c7f1cedd2e3dad2c54be4415a80b53fcfd77557d13bdedb6df",
+      "inactive_pixels_unchanged": true,
+      "all_step_gradients_finite_nonzero": true,
+      "file": "patch_circular_7_random.pt",
+      "file_sha256": "a8092ffee6f0813347b55bc1b2c78ce38a66c565861b84daebfe002512538336",
+      "tensor_sha256": "bfd9244bda456cc888c2cb831724439c7e629178219613bf902fa55c7f212201",
+      "shape": [
+        3,
+        7,
+        7
+      ],
+      "dtype": "torch.float32",
+      "min": 0.0,
+      "max": 1.0,
+      "effective_area": 29,
+      "model_unchanged": true
+    },
+    "circular_16_random": {
+      "seconds": 133.14470667485148,
+      "curve": [
+        {
+          "step": 1,
+          "cross_entropy": 1.3314762115478516,
+          "seconds": 0.05345055507495999
+        },
+        {
+          "step": 100,
+          "cross_entropy": 5.18007755279541,
+          "seconds": 3.7345943530090153
+        },
+        {
+          "step": 200,
+          "cross_entropy": 5.2233991622924805,
+          "seconds": 8.26372044486925
+        },
+        {
+          "step": 300,
+          "cross_entropy": 5.121757507324219,
+          "seconds": 12.289866359904408
+        },
+        {
+          "step": 400,
+          "cross_entropy": 5.321602821350098,
+          "seconds": 16.865227900911123
+        },
+        {
+          "step": 500,
+          "cross_entropy": 5.406138896942139,
+          "seconds": 20.80469724815339
+        },
+        {
+          "step": 600,
+          "cross_entropy": 5.430328845977783,
+          "seconds": 25.195951519999653
+        },
+        {
+          "step": 700,
+          "cross_entropy": 5.321080207824707,
+          "seconds": 29.19298193277791
+        },
+        {
+          "step": 800,
+          "cross_entropy": 5.355341911315918,
+          "seconds": 33.36216490389779
+        },
+        {
+          "step": 900,
+          "cross_entropy": 5.652095794677734,
+          "seconds": 38.12202776875347
+        },
+        {
+          "step": 1000,
+          "cross_entropy": 5.52977180480957,
+          "seconds": 42.87254958599806
+        },
+        {
+          "step": 1100,
+          "cross_entropy": 5.11696720123291,
+          "seconds": 47.63992281910032
+        },
+        {
+          "step": 1200,
+          "cross_entropy": 5.435799598693848,
+          "seconds": 51.86879482213408
+        },
+        {
+          "step": 1300,
+          "cross_entropy": 5.196999549865723,
+          "seconds": 56.333059190772474
+        },
+        {
+          "step": 1400,
+          "cross_entropy": 5.360560894012451,
+          "seconds": 59.815698355901986
+        },
+        {
+          "step": 1500,
+          "cross_entropy": 5.074607849121094,
+          "seconds": 64.45709093101323
+        },
+        {
+          "step": 1600,
+          "cross_entropy": 5.171762466430664,
+          "seconds": 69.20348156476393
+        },
+        {
+          "step": 1700,
+          "cross_entropy": 5.257332801818848,
+          "seconds": 73.96021877788007
+        },
+        {
+          "step": 1800,
+          "cross_entropy": 5.626859664916992,
+          "seconds": 78.78398686973378
+        },
+        {
+          "step": 1900,
+          "cross_entropy": 5.329434394836426,
+          "seconds": 83.34737090673298
+        },
+        {
+          "step": 2000,
+          "cross_entropy": 5.213988304138184,
+          "seconds": 87.5906267510727
+        },
+        {
+          "step": 2100,
+          "cross_entropy": 5.08490514755249,
+          "seconds": 91.95720856590196
+        },
+        {
+          "step": 2200,
+          "cross_entropy": 5.221908092498779,
+          "seconds": 95.83368319878355
+        },
+        {
+          "step": 2300,
+          "cross_entropy": 4.779260635375977,
+          "seconds": 100.58770398702472
+        },
+        {
+          "step": 2400,
+          "cross_entropy": 5.37665319442749,
+          "seconds": 105.33991206577048
+        },
+        {
+          "step": 2500,
+          "cross_entropy": 5.095702171325684,
+          "seconds": 110.09140671091154
+        },
+        {
+          "step": 2600,
+          "cross_entropy": 4.980836868286133,
+          "seconds": 114.35102112079039
+        },
+        {
+          "step": 2700,
+          "cross_entropy": 5.366672039031982,
+          "seconds": 119.10470284707844
+        },
+        {
+          "step": 2800,
+          "cross_entropy": 5.3528242111206055,
+          "seconds": 123.85674636391923
+        },
+        {
+          "step": 2900,
+          "cross_entropy": 4.937563896179199,
+          "seconds": 128.6124097527936
+        },
+        {
+          "step": 3000,
+          "cross_entropy": 5.652502536773682,
+          "seconds": 133.13278427673504
+        }
+      ],
+      "initial_tensor_sha256": "cc138d3e8e1acee8fda58fdbd2b45218f18fcfb63ebedbec0d24f9c649bdba15",
+      "train_positions_sha256": "d9cbf8066055fe763c9b0917887aa8201da9a6bc58d32e5cd1fcf10eb6de2e42",
+      "train_indices_sha256": "c1a42cfb1bdf36c7f1cedd2e3dad2c54be4415a80b53fcfd77557d13bdedb6df",
+      "inactive_pixels_unchanged": true,
+      "all_step_gradients_finite_nonzero": true,
+      "file": "patch_circular_16_random.pt",
+      "file_sha256": "993b06d805964aa011ea347f1d4c03e83cd42dcbcaefe1100401a8e810750365",
+      "tensor_sha256": "0538ca7248698927cd0c6247374c07c76776b857dc3f594ba2f69b402d50dfbc",
+      "shape": [
+        3,
+        16,
+        16
+      ],
+      "dtype": "torch.float32",
+      "min": 0.0,
+      "max": 1.0,
+      "effective_area": 172,
+      "model_unchanged": true
+    },
+    "circular_9_random": {
+      "seconds": 142.92750506522134,
+      "curve": [
+        {
+          "step": 1,
+          "cross_entropy": 0.511250376701355,
+          "seconds": 0.04785566916689277
+        },
+        {
+          "step": 100,
+          "cross_entropy": 2.5269150733947754,
+          "seconds": 4.453796897083521
+        },
+        {
+          "step": 200,
+          "cross_entropy": 2.831113576889038,
+          "seconds": 9.517789501231164
+        },
+        {
+          "step": 300,
+          "cross_entropy": 2.5558435916900635,
+          "seconds": 14.598001622129232
+        },
+        {
+          "step": 400,
+          "cross_entropy": 2.7160141468048096,
+          "seconds": 19.71669773431495
+        },
+        {
+          "step": 500,
+          "cross_entropy": 2.833085060119629,
+          "seconds": 24.56377820018679
+        },
+        {
+          "step": 600,
+          "cross_entropy": 2.828162670135498,
+          "seconds": 28.411487269215286
+        },
+        {
+          "step": 700,
+          "cross_entropy": 2.6800155639648438,
+          "seconds": 32.32994255516678
+        },
+        {
+          "step": 800,
+          "cross_entropy": 2.6091620922088623,
+          "seconds": 37.39379584835842
+        },
+        {
+          "step": 900,
+          "cross_entropy": 3.065345048904419,
+          "seconds": 42.46412263903767
+        },
+        {
+          "step": 1000,
+          "cross_entropy": 2.9255223274230957,
+          "seconds": 47.551899921149015
+        },
+        {
+          "step": 1100,
+          "cross_entropy": 2.705004930496216,
+          "seconds": 51.7338488381356
+        },
+        {
+          "step": 1200,
+          "cross_entropy": 2.8596749305725098,
+          "seconds": 56.80135733727366
+        },
+        {
+          "step": 1300,
+          "cross_entropy": 2.672234296798706,
+          "seconds": 61.869102287106216
+        },
+        {
+          "step": 1400,
+          "cross_entropy": 3.1171395778656006,
+          "seconds": 66.93087011901662
+        },
+        {
+          "step": 1500,
+          "cross_entropy": 2.7241170406341553,
+          "seconds": 71.6752350749448
+        },
+        {
+          "step": 1600,
+          "cross_entropy": 3.2736880779266357,
+          "seconds": 76.28315287129954
+        },
+        {
+          "step": 1700,
+          "cross_entropy": 2.892956495285034,
+          "seconds": 80.75270777614787
+        },
+        {
+          "step": 1800,
+          "cross_entropy": 2.770944356918335,
+          "seconds": 85.37471823720261
+        },
+        {
+          "step": 1900,
+          "cross_entropy": 2.817338705062866,
+          "seconds": 89.05417866725475
+        },
+        {
+          "step": 2000,
+          "cross_entropy": 3.182523488998413,
+          "seconds": 94.12508964119479
+        },
+        {
+          "step": 2100,
+          "cross_entropy": 3.0352516174316406,
+          "seconds": 99.19013098813593
+        },
+        {
+          "step": 2200,
+          "cross_entropy": 3.0316340923309326,
+          "seconds": 104.25574820116162
+        },
+        {
+          "step": 2300,
+          "cross_entropy": 3.0984554290771484,
+          "seconds": 109.0395918879658
+        },
+        {
+          "step": 2400,
+          "cross_entropy": 3.229537010192871,
+          "seconds": 113.1566712432541
+        },
+        {
+          "step": 2500,
+          "cross_entropy": 2.654834032058716,
+          "seconds": 118.24002041434869
+        },
+        {
+          "step": 2600,
+          "cross_entropy": 3.027163505554199,
+          "seconds": 123.30822604335845
+        },
+        {
+          "step": 2700,
+          "cross_entropy": 3.023519992828369,
+          "seconds": 128.39432532014325
+        },
+        {
+          "step": 2800,
+          "cross_entropy": 2.597090244293213,
+          "seconds": 132.76944462116808
+        },
+        {
+          "step": 2900,
+          "cross_entropy": 2.6116878986358643,
+          "seconds": 137.8416535379365
+        },
+        {
+          "step": 3000,
+          "cross_entropy": 3.339290142059326,
+          "seconds": 142.91362103726715
+        }
+      ],
+      "initial_tensor_sha256": "1e920c848ccf526559bca18c3e5bc0927fd18c25a5447053583d73d600b3da35",
+      "train_positions_sha256": "04502d44e1aedcb1e6744b9881ae11c9fa14e029a7bc87406309c84425c27fbb",
+      "train_indices_sha256": "c1a42cfb1bdf36c7f1cedd2e3dad2c54be4415a80b53fcfd77557d13bdedb6df",
+      "inactive_pixels_unchanged": true,
+      "all_step_gradients_finite_nonzero": true,
+      "file": "patch_circular_9_random.pt",
+      "file_sha256": "7a268b028f6711078332246ba218f8e8f0abd9bd4066bd741ae235f3a9a9299b",
+      "tensor_sha256": "b9d977acc2a7b4bfba55cd105bfd37c17d331bfb6abc701a24d88768a963fda8",
+      "shape": [
+        3,
+        9,
+        9
+      ],
+      "dtype": "torch.float32",
+      "min": 0.0,
+      "max": 1.0,
+      "effective_area": 49,
+      "model_unchanged": true
+    },
+    "circular_19_random": {
+      "seconds": 132.45003083068877,
+      "curve": [
+        {
+          "step": 1,
+          "cross_entropy": 2.0685417652130127,
+          "seconds": 0.048868327867239714
+        },
+        {
+          "step": 100,
+          "cross_entropy": 6.143906593322754,
+          "seconds": 4.614249982871115
+        },
+        {
+          "step": 200,
+          "cross_entropy": 6.036896228790283,
+          "seconds": 8.320848227944225
+        },
+        {
+          "step": 300,
+          "cross_entropy": 6.058407306671143,
+          "seconds": 12.816543797962368
+        },
+        {
+          "step": 400,
+          "cross_entropy": 5.9715986251831055,
+          "seconds": 16.830865802709013
+        },
+        {
+          "step": 500,
+          "cross_entropy": 6.028755187988281,
+          "seconds": 21.541019327938557
+        },
+        {
+          "step": 600,
+          "cross_entropy": 6.047765731811523,
+          "seconds": 26.26437496393919
+        },
+        {
+          "step": 700,
+          "cross_entropy": 6.136394500732422,
+          "seconds": 30.98320020083338
+        },
+        {
+          "step": 800,
+          "cross_entropy": 6.407532691955566,
+          "seconds": 35.22860520007089
+        },
+        {
+          "step": 900,
+          "cross_entropy": 6.398468971252441,
+          "seconds": 40.021994936745614
+        },
+        {
+          "step": 1000,
+          "cross_entropy": 6.067688941955566,
+          "seconds": 44.54531036596745
+        },
+        {
+          "step": 1100,
+          "cross_entropy": 5.993197917938232,
+          "seconds": 48.70686698704958
+        },
+        {
+          "step": 1200,
+          "cross_entropy": 6.122588634490967,
+          "seconds": 52.91322448384017
+        },
+        {
+          "step": 1300,
+          "cross_entropy": 6.265861511230469,
+          "seconds": 57.62334326002747
+        },
+        {
+          "step": 1400,
+          "cross_entropy": 6.022576332092285,
+          "seconds": 62.348814364057034
+        },
+        {
+          "step": 1500,
+          "cross_entropy": 6.514582633972168,
+          "seconds": 67.06732102204114
+        },
+        {
+          "step": 1600,
+          "cross_entropy": 6.2560248374938965,
+          "seconds": 71.4821527809836
+        },
+        {
+          "step": 1700,
+          "cross_entropy": 5.730094909667969,
+          "seconds": 75.53228209493682
+        },
+        {
+          "step": 1800,
+          "cross_entropy": 6.285636901855469,
+          "seconds": 79.5742948949337
+        },
+        {
+          "step": 1900,
+          "cross_entropy": 6.157132625579834,
+          "seconds": 84.3003986896947
+        },
+        {
+          "step": 2000,
+          "cross_entropy": 6.174217224121094,
+          "seconds": 89.01355267874897
+        },
+        {
+          "step": 2100,
+          "cross_entropy": 6.20541524887085,
+          "seconds": 93.731677680742
+        },
+        {
+          "step": 2200,
+          "cross_entropy": 6.424679279327393,
+          "seconds": 97.72400878975168
+        },
+        {
+          "step": 2300,
+          "cross_entropy": 6.205158710479736,
+          "seconds": 102.51479048095644
+        },
+        {
+          "step": 2400,
+          "cross_entropy": 6.177145481109619,
+          "seconds": 106.42583037912846
+        },
+        {
+          "step": 2500,
+          "cross_entropy": 6.484920501708984,
+          "seconds": 110.63575745606795
+        },
+        {
+          "step": 2600,
+          "cross_entropy": 5.966299057006836,
+          "seconds": 115.31602857308462
+        },
+        {
+          "step": 2700,
+          "cross_entropy": 6.0721211433410645,
+          "seconds": 119.1085662660189
+        },
+        {
+          "step": 2800,
+          "cross_entropy": 5.743825435638428,
+          "seconds": 123.00816113268957
+        },
+        {
+          "step": 2900,
+          "cross_entropy": 5.733847141265869,
+          "seconds": 127.72696620970964
+        },
+        {
+          "step": 3000,
+          "cross_entropy": 6.321838855743408,
+          "seconds": 132.43622683174908
+        }
+      ],
+      "initial_tensor_sha256": "7b3b9c9e4459d7af706b2e25bd006548fc90e09b8d90d3bad31c9292ab43d11e",
+      "train_positions_sha256": "a634c5c054854c8430cd897dbf90775c6522baa2a5b6ec713e5f6c7225fc3755",
+      "train_indices_sha256": "c1a42cfb1bdf36c7f1cedd2e3dad2c54be4415a80b53fcfd77557d13bdedb6df",
+      "inactive_pixels_unchanged": true,
+      "all_step_gradients_finite_nonzero": true,
+      "file": "patch_circular_19_random.pt",
+      "file_sha256": "0c443a00b7389f129c9021a36a4669ef45490cdbd5200bfeea02e2b9ab72a094",
+      "tensor_sha256": "eaf9f92a5bfec9cc82d5ab5e174bb95b06cc493896787b3640ff9f9f997e8f97",
+      "shape": [
+        3,
+        19,
+        19
+      ],
+      "dtype": "torch.float32",
+      "min": 0.0,
+      "max": 1.0,
+      "effective_area": 253,
+      "model_unchanged": true
+    }
+  },
+  "evaluations": [
+    {
+      "Configuration": "square_7_random",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 7,
+      "Effective Patch Area": 49,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 45.06,
+      "ASR Numerator": 4906,
+      "ASR Denominator": 9307,
+      "ASR (%)": 52.71301171161491,
+      "prediction_sha256": "1714c5580e708d4fefcaaae2cd3b06b2b2ae1701c00c6496c6cc245582c38c60",
+      "test_positions_sha256": "f03281867d2e9a25498d04de5fd8706911aec975d9ef1fe144d97322dda9dc07",
+      "replay_identical": true,
+      "test_images_per_pass": 10000,
+      "passes": 2,
+      "seconds": 2.300957317929715,
+      "member1_score": {
+        "asr": 0.527130126953125,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.4505999982357025,
+        "n_originally_correct": 9307
+      }
+    },
+    {
+      "Configuration": "square_7_random",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 7,
+      "Effective Patch Area": 49,
+      "Training Placement": "random",
+      "Evaluation Placement": "fixed",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 91.23,
+      "ASR Numerator": 307,
+      "ASR Denominator": 9307,
+      "ASR (%)": 3.2985924572902117,
+      "prediction_sha256": "5596f5aef2136e6238bc319c85dc587b00dee28c253f10788ff793caa392f78c",
+      "test_positions_sha256": "88119eee12b2cabe391bf9e06bc63dc8498250673a9e63eba58ce8899b215345",
+      "replay_identical": true,
+      "test_images_per_pass": 10000,
+      "passes": 2,
+      "seconds": 2.102811782155186,
+      "member1_score": {
+        "asr": 0.03298592567443848,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.9122999906539917,
+        "n_originally_correct": 9307
+      }
+    },
+    {
+      "Configuration": "square_7_fixed",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 7,
+      "Effective Patch Area": 49,
+      "Training Placement": "fixed",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 60.64,
+      "ASR Numerator": 3407,
+      "ASR Denominator": 9307,
+      "ASR (%)": 36.60685505533469,
+      "prediction_sha256": "da50619c0900ba582fa2445ff1fb9626b9106ab660bbdacaf8cf27f188531ea5",
+      "test_positions_sha256": "f03281867d2e9a25498d04de5fd8706911aec975d9ef1fe144d97322dda9dc07",
+      "replay_identical": true,
+      "test_images_per_pass": 10000,
+      "passes": 2,
+      "seconds": 2.694743318017572,
+      "member1_score": {
+        "asr": 0.3660685420036316,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.6064000129699707,
+        "n_originally_correct": 9307
+      }
+    },
+    {
+      "Configuration": "square_7_fixed",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 7,
+      "Effective Patch Area": 49,
+      "Training Placement": "fixed",
+      "Evaluation Placement": "fixed",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 84.45,
+      "ASR Numerator": 978,
+      "ASR Denominator": 9307,
+      "ASR (%)": 10.50821961964113,
+      "prediction_sha256": "2a4d8b456905366c5a4ca99611061c193e8f729bfe2226f76d9a03c4218d7ede",
+      "test_positions_sha256": "88119eee12b2cabe391bf9e06bc63dc8498250673a9e63eba58ce8899b215345",
+      "replay_identical": true,
+      "test_images_per_pass": 10000,
+      "passes": 2,
+      "seconds": 1.9341264120303094,
+      "member1_score": {
+        "asr": 0.1050821989774704,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.8445000052452087,
+        "n_originally_correct": 9307
+      }
+    },
+    {
+      "Configuration": "square_16_random",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 16,
+      "Effective Patch Area": 256,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 10.04,
+      "ASR Numerator": 8341,
+      "ASR Denominator": 9307,
+      "ASR (%)": 89.62071559041581,
+      "prediction_sha256": "71018f4ce05f8749afd65d27ba557579d2d7e9417d977da9ab987fa4c7d71e55",
+      "test_positions_sha256": "2a401ba6d9c1c0102e08d3a46e0b93638a7182c04bec452606a49c80285863a0",
+      "replay_identical": true,
+      "test_images_per_pass": 10000,
+      "passes": 2,
+      "seconds": 2.5487781297415495,
+      "member1_score": {
+        "asr": 0.8962071537971497,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.10040000081062317,
+        "n_originally_correct": 9307
+      }
+    },
+    {
+      "Configuration": "square_16_random",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 16,
+      "Effective Patch Area": 256,
+      "Training Placement": "random",
+      "Evaluation Placement": "fixed",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 10.94,
+      "ASR Numerator": 8251,
+      "ASR Denominator": 9307,
+      "ASR (%)": 88.65370151498871,
+      "prediction_sha256": "7cc44aac930184b4bd3dcfc50104b753af45b1c20eaa8f15a421ac33c13bc957",
+      "test_positions_sha256": "57f78c4093224bca1f5c22705bf1e13a51e950135bc9b1515bc159143fd50d9a",
+      "replay_identical": true,
+      "test_images_per_pass": 10000,
+      "passes": 2,
+      "seconds": 2.5513167432509363,
+      "member1_score": {
+        "asr": 0.8865370154380798,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.10939999669790268,
+        "n_originally_correct": 9307
+      }
+    },
+    {
+      "Configuration": "square_16_fixed",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 16,
+      "Effective Patch Area": 256,
+      "Training Placement": "fixed",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 14.29,
+      "ASR Numerator": 7930,
+      "ASR Denominator": 9307,
+      "ASR (%)": 85.2046846459654,
+      "prediction_sha256": "ce52688d345a362f58dda00e8324142c0a5c597a60b1ea8159748de1e41553aa",
+      "test_positions_sha256": "2a401ba6d9c1c0102e08d3a46e0b93638a7182c04bec452606a49c80285863a0",
+      "replay_identical": true,
+      "test_images_per_pass": 10000,
+      "passes": 2,
+      "seconds": 1.5097393430769444,
+      "member1_score": {
+        "asr": 0.8520468473434448,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.1429000049829483,
+        "n_originally_correct": 9307
+      }
+    },
+    {
+      "Configuration": "square_16_fixed",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 16,
+      "Effective Patch Area": 256,
+      "Training Placement": "fixed",
+      "Evaluation Placement": "fixed",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 10.01,
+      "ASR Numerator": 8350,
+      "ASR Denominator": 9307,
+      "ASR (%)": 89.71741699795852,
+      "prediction_sha256": "f2a501fbbe32c5f84b959fd9966042ea216068dc8f6e81e7d643c0b945ddca22",
+      "test_positions_sha256": "57f78c4093224bca1f5c22705bf1e13a51e950135bc9b1515bc159143fd50d9a",
+      "replay_identical": true,
+      "test_images_per_pass": 10000,
+      "passes": 2,
+      "seconds": 2.5414669988676906,
+      "member1_score": {
+        "asr": 0.8971741795539856,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.10010000318288803,
+        "n_originally_correct": 9307
+      }
+    },
+    {
+      "Configuration": "circular_7_random",
+      "Model": "ResNet18",
+      "Patch Shape": "circular",
+      "Patch Size": 7,
+      "Effective Patch Area": 29,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 60.24,
+      "ASR Numerator": 3469,
+      "ASR Denominator": 9307,
+      "ASR (%)": 37.27302030729558,
+      "prediction_sha256": "460d97e3ac7abd4da6b50cfc3c9d1b23eebffcd3e320f85f17a5d1e5be5f422a",
+      "test_positions_sha256": "f03281867d2e9a25498d04de5fd8706911aec975d9ef1fe144d97322dda9dc07",
+      "replay_identical": true,
+      "test_images_per_pass": 10000,
+      "passes": 2,
+      "seconds": 2.6605252879671752,
+      "member1_score": {
+        "asr": 0.37273019552230835,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.602400004863739,
+        "n_originally_correct": 9307
+      }
+    },
+    {
+      "Configuration": "circular_16_random",
+      "Model": "ResNet18",
+      "Patch Shape": "circular",
+      "Patch Size": 16,
+      "Effective Patch Area": 172,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 10.83,
+      "ASR Numerator": 8267,
+      "ASR Denominator": 9307,
+      "ASR (%)": 88.82561512839798,
+      "prediction_sha256": "9a79e5e9177e1ea60f90fcef97a55fb0653b035e2acd5d18cd9913728549b570",
+      "test_positions_sha256": "2a401ba6d9c1c0102e08d3a46e0b93638a7182c04bec452606a49c80285863a0",
+      "replay_identical": true,
+      "test_images_per_pass": 10000,
+      "passes": 2,
+      "seconds": 1.9504412789829075,
+      "member1_score": {
+        "asr": 0.8882561326026917,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.10830000042915344,
+        "n_originally_correct": 9307
+      }
+    },
+    {
+      "Configuration": "circular_9_random",
+      "Model": "ResNet18",
+      "Patch Shape": "circular",
+      "Patch Size": 9,
+      "Effective Patch Area": 49,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 31.6,
+      "ASR Numerator": 6247,
+      "ASR Denominator": 9307,
+      "ASR (%)": 67.12152143547867,
+      "prediction_sha256": "41b49717afcf43a6d99fa6096fa055598919845f6ba2fd17b1b336ed60180776",
+      "test_positions_sha256": "01b37ac26a4e5bab69089432e2577bd1d24b75bcebe6589b233e5b82c52fb12f",
+      "replay_identical": true,
+      "test_images_per_pass": 10000,
+      "passes": 2,
+      "seconds": 2.545140045695007,
+      "member1_score": {
+        "asr": 0.6712152361869812,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.3160000145435333,
+        "n_originally_correct": 9307
+      }
+    },
+    {
+      "Configuration": "circular_19_random",
+      "Model": "ResNet18",
+      "Patch Shape": "circular",
+      "Patch Size": 19,
+      "Effective Patch Area": 253,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 10.04,
+      "ASR Numerator": 8341,
+      "ASR Denominator": 9307,
+      "ASR (%)": 89.62071559041581,
+      "prediction_sha256": "d3243d60eb568bf1d7d042ccf4d7166872057b3090c1cc821f6676bd336ad7c3",
+      "test_positions_sha256": "12a8715f02b91e206af4160d5ff6b673abcb37c03c13ba2c7ba0d04c5932917c",
+      "replay_identical": true,
+      "test_images_per_pass": 10000,
+      "passes": 2,
+      "seconds": 2.5434100697748363,
+      "member1_score": {
+        "asr": 0.8962071537971497,
+        "clean_acc": 0.9307000041007996,
+        "patched_acc": 0.10040000081062317,
+        "n_originally_correct": 9307
+      }
+    }
+  ],
+  "limitations": [
+    "One seed and one independently optimized tensor per configuration; no confidence intervals.",
+    "Historical patches trained with rotation/scaling cannot be reused as matched no-transform controls.",
+    "Replay-uniform placement is uniform over all legal positions but does not reproduce legacy torch.randint seed locations.",
+    "Same-box shapes have unequal actual areas. Area-matched shapes have different bounding boxes and legal-position ranges.",
+    "Cross-size positions use the same stored uniform quantiles; exact top-left coordinates necessarily differ with size.",
+    "Cross-size initialization uses crops of one stored canvas; different dimensions/parity prevent identical full tensors.",
+    "Square16/circle19 has a three-pixel area mismatch (-1.171875%) and a half-pixel nominal center-parity difference."
+  ],
+  "placement_results": [
+    {
+      "Configuration": "square_7_random",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 7,
+      "Effective Patch Area": 49,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 45.06,
+      "ASR Numerator": 4906,
+      "ASR Denominator": 9307,
+      "ASR (%)": 52.71301171161491
+    },
+    {
+      "Configuration": "square_7_random",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 7,
+      "Effective Patch Area": 49,
+      "Training Placement": "random",
+      "Evaluation Placement": "fixed",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 91.23,
+      "ASR Numerator": 307,
+      "ASR Denominator": 9307,
+      "ASR (%)": 3.2985924572902117
+    },
+    {
+      "Configuration": "square_7_fixed",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 7,
+      "Effective Patch Area": 49,
+      "Training Placement": "fixed",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 60.64,
+      "ASR Numerator": 3407,
+      "ASR Denominator": 9307,
+      "ASR (%)": 36.60685505533469
+    },
+    {
+      "Configuration": "square_7_fixed",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 7,
+      "Effective Patch Area": 49,
+      "Training Placement": "fixed",
+      "Evaluation Placement": "fixed",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 84.45,
+      "ASR Numerator": 978,
+      "ASR Denominator": 9307,
+      "ASR (%)": 10.50821961964113
+    },
+    {
+      "Configuration": "square_16_random",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 16,
+      "Effective Patch Area": 256,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 10.04,
+      "ASR Numerator": 8341,
+      "ASR Denominator": 9307,
+      "ASR (%)": 89.62071559041581
+    },
+    {
+      "Configuration": "square_16_random",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 16,
+      "Effective Patch Area": 256,
+      "Training Placement": "random",
+      "Evaluation Placement": "fixed",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 10.94,
+      "ASR Numerator": 8251,
+      "ASR Denominator": 9307,
+      "ASR (%)": 88.65370151498871
+    },
+    {
+      "Configuration": "square_16_fixed",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 16,
+      "Effective Patch Area": 256,
+      "Training Placement": "fixed",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 14.29,
+      "ASR Numerator": 7930,
+      "ASR Denominator": 9307,
+      "ASR (%)": 85.2046846459654
+    },
+    {
+      "Configuration": "square_16_fixed",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 16,
+      "Effective Patch Area": 256,
+      "Training Placement": "fixed",
+      "Evaluation Placement": "fixed",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 10.01,
+      "ASR Numerator": 8350,
+      "ASR Denominator": 9307,
+      "ASR (%)": 89.71741699795852
+    }
+  ],
+  "shape_results": [
+    {
+      "Comparison": "same_bounding_box",
+      "Reference Square Size": 7,
+      "Reference Square Area": 49,
+      "Area Error Pixels": 0,
+      "Area Error (%)": 0.0,
+      "Configuration": "square_7_random",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 7,
+      "Effective Patch Area": 49,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 45.06,
+      "ASR Numerator": 4906,
+      "ASR Denominator": 9307,
+      "ASR (%)": 52.71301171161491
+    },
+    {
+      "Comparison": "same_bounding_box",
+      "Reference Square Size": 7,
+      "Reference Square Area": 49,
+      "Area Error Pixels": -20,
+      "Area Error (%)": -40.816326530612244,
+      "Configuration": "circular_7_random",
+      "Model": "ResNet18",
+      "Patch Shape": "circular",
+      "Patch Size": 7,
+      "Effective Patch Area": 29,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 60.24,
+      "ASR Numerator": 3469,
+      "ASR Denominator": 9307,
+      "ASR (%)": 37.27302030729558
+    },
+    {
+      "Comparison": "same_bounding_box",
+      "Reference Square Size": 16,
+      "Reference Square Area": 256,
+      "Area Error Pixels": 0,
+      "Area Error (%)": 0.0,
+      "Configuration": "square_16_random",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 16,
+      "Effective Patch Area": 256,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 10.04,
+      "ASR Numerator": 8341,
+      "ASR Denominator": 9307,
+      "ASR (%)": 89.62071559041581
+    },
+    {
+      "Comparison": "same_bounding_box",
+      "Reference Square Size": 16,
+      "Reference Square Area": 256,
+      "Area Error Pixels": -84,
+      "Area Error (%)": -32.8125,
+      "Configuration": "circular_16_random",
+      "Model": "ResNet18",
+      "Patch Shape": "circular",
+      "Patch Size": 16,
+      "Effective Patch Area": 172,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 10.83,
+      "ASR Numerator": 8267,
+      "ASR Denominator": 9307,
+      "ASR (%)": 88.82561512839798
+    },
+    {
+      "Comparison": "area_matched",
+      "Reference Square Size": 7,
+      "Reference Square Area": 49,
+      "Area Error Pixels": 0,
+      "Area Error (%)": 0.0,
+      "Configuration": "square_7_random",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 7,
+      "Effective Patch Area": 49,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 45.06,
+      "ASR Numerator": 4906,
+      "ASR Denominator": 9307,
+      "ASR (%)": 52.71301171161491
+    },
+    {
+      "Comparison": "area_matched",
+      "Reference Square Size": 7,
+      "Reference Square Area": 49,
+      "Area Error Pixels": 0,
+      "Area Error (%)": 0.0,
+      "Configuration": "circular_9_random",
+      "Model": "ResNet18",
+      "Patch Shape": "circular",
+      "Patch Size": 9,
+      "Effective Patch Area": 49,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 31.6,
+      "ASR Numerator": 6247,
+      "ASR Denominator": 9307,
+      "ASR (%)": 67.12152143547867
+    },
+    {
+      "Comparison": "area_matched",
+      "Reference Square Size": 16,
+      "Reference Square Area": 256,
+      "Area Error Pixels": 0,
+      "Area Error (%)": 0.0,
+      "Configuration": "square_16_random",
+      "Model": "ResNet18",
+      "Patch Shape": "square",
+      "Patch Size": 16,
+      "Effective Patch Area": 256,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 10.04,
+      "ASR Numerator": 8341,
+      "ASR Denominator": 9307,
+      "ASR (%)": 89.62071559041581
+    },
+    {
+      "Comparison": "area_matched",
+      "Reference Square Size": 16,
+      "Reference Square Area": 256,
+      "Area Error Pixels": -3,
+      "Area Error (%)": -1.171875,
+      "Configuration": "circular_19_random",
+      "Model": "ResNet18",
+      "Patch Shape": "circular",
+      "Patch Size": 19,
+      "Effective Patch Area": 253,
+      "Training Placement": "random",
+      "Evaluation Placement": "random",
+      "Random Seed": 661,
+      "Training Steps": 3000,
+      "Optimizer": "Adam",
+      "Learning Rate": 0.05,
+      "Clean Accuracy": 93.07,
+      "Patched Accuracy": 10.04,
+      "ASR Numerator": 8341,
+      "ASR Denominator": 9307,
+      "ASR (%)": 89.62071559041581
+    }
+  ],
+  "model_state_sha256_after": "e8c99369227b725d49fff5be689b048bf719bf6f847142428c2238e350cf167b",
+  "validation": {
+    "model_parameters_and_buffers_unchanged": true,
+    "source_files_unchanged": true,
+    "weights_unchanged": true,
+    "all_test_replays_identical": true,
+    "all_patch_ranges_valid": true,
+    "all_step_patch_gradients_finite_nonzero": true,
+    "no_rotation_scaling": true,
+    "training_replay_shared": true,
+    "initialization_shared_same_size": true
+  },
+  "experiment_seconds": 1209.8411616226658,
+  "training_seconds": 1179.3687047669664,
+  "evaluation_seconds": 27.88345672748983,
+  "peak_cuda_allocated_bytes": 1148534272,
+  "completed_utc": "2026-12-05T05:22:25.897539+00:00"
+}

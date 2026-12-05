@@ -1,0 +1,11 @@
+test_exact_and_approximate_areas (__main__.AblationTests.test_exact_and_approximate_areas) ... ok
+test_extended_overlay_range_boundaries_and_gradient (__main__.AblationTests.test_extended_overlay_range_boundaries_and_gradient) ... ok
+test_initialization_shared (__main__.AblationTests.test_initialization_shared) ... ok
+test_one_step_matches_member1_training_recipe (__main__.AblationTests.test_one_step_matches_member1_training_recipe) ... ok
+test_overlay_matches_existing_module (__main__.AblationTests.test_overlay_matches_existing_module) ... ok
+test_replay_order_and_branch_independence (__main__.AblationTests.test_replay_order_and_branch_independence) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.104s
+
+OK
