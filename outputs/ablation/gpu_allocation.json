@@ -1,0 +1,7 @@
+{
+  "physical_gpu": 5,
+  "name": "NVIDIA GeForce RTX 3090",
+  "free_MiB_at_start": 12221,
+  "utilization_percent_at_start": 92,
+  "environment_name": "ece661"
+}

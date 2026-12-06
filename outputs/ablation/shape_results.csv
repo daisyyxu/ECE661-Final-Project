@@ -1,0 +1,9 @@
+Comparison,Reference Square Size,Reference Square Area,Area Error Pixels,Area Error (%),Configuration,Model,Patch Shape,Patch Size,Effective Patch Area,Training Placement,Evaluation Placement,Random Seed,Training Steps,Optimizer,Learning Rate,Clean Accuracy,Patched Accuracy,ASR Numerator,ASR Denominator,ASR (%)
+same_bounding_box,7,49,0,0.0,square_7_random,ResNet18,square,7,49,random,random,661,3000,Adam,0.05,93.07,45.06,4906,9307,52.71301171161491
+same_bounding_box,7,49,-20,-40.816326530612244,circular_7_random,ResNet18,circular,7,29,random,random,661,3000,Adam,0.05,93.07,60.24,3469,9307,37.27302030729558
+same_bounding_box,16,256,0,0.0,square_16_random,ResNet18,square,16,256,random,random,661,3000,Adam,0.05,93.07,10.04,8341,9307,89.62071559041581
+same_bounding_box,16,256,-84,-32.8125,circular_16_random,ResNet18,circular,16,172,random,random,661,3000,Adam,0.05,93.07,10.83,8267,9307,88.82561512839798
+area_matched,7,49,0,0.0,square_7_random,ResNet18,square,7,49,random,random,661,3000,Adam,0.05,93.07,45.06,4906,9307,52.71301171161491
+area_matched,7,49,0,0.0,circular_9_random,ResNet18,circular,9,49,random,random,661,3000,Adam,0.05,93.07,31.6,6247,9307,67.12152143547867
+area_matched,16,256,0,0.0,square_16_random,ResNet18,square,16,256,random,random,661,3000,Adam,0.05,93.07,10.04,8341,9307,89.62071559041581
+area_matched,16,256,-3,-1.171875,circular_19_random,ResNet18,circular,19,253,random,random,661,3000,Adam,0.05,93.07,10.04,8341,9307,89.62071559041581

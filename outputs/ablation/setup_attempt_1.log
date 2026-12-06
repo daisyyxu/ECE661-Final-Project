@@ -1,0 +1,15 @@
+Command: python ablation.py --device cuda --threads 4 --steps 3000 --lr 0.05
+Traceback (most recent call last):
+  File "/data1/yihao/ECE661-Adversarial-Patch/ablation.py", line 574, in main
+    configure(args.device,args.threads)
+  File "/data1/yihao/ECE661-Adversarial-Patch/ablation.py", line 82, in configure
+    torch.cuda.set_per_process_memory_fraction(0.20, device)
+  File "/data1/yihao/.conda/envs/ece661/lib/python3.11/site-packages/torch/cuda/memory.py", line 171, in set_per_process_memory_fraction
+    device = _get_device_index(device)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/yihao/.conda/envs/ece661/lib/python3.11/site-packages/torch/cuda/_utils.py", line 38, in _get_device_index
+    return _torch_get_device_index(device, optional, allow_cpu)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data1/yihao/.conda/envs/ece661/lib/python3.11/site-packages/torch/_utils.py", line 814, in _get_device_index
+    raise ValueError(
+ValueError: Expected a torch.device with a specified index or an integer, but got:cuda
