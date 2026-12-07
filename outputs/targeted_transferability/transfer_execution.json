@@ -1,0 +1,46 @@
+{
+  "python_environment": "ece661",
+  "argv": [
+    "python",
+    "targeted_transfer.py",
+    "--phase",
+    "transfer",
+    "--device",
+    "cuda",
+    "--threads",
+    "4",
+    "--allow-source-difference"
+  ],
+  "physical_gpu": 7,
+  "source_difference_review": {
+    "targeted_counts_matching_configurations": 240,
+    "all_counts_matching_configurations": 239,
+    "accepted_difference": {
+      "key": [
+        3,
+        6,
+        "random",
+        "optimized"
+      ],
+      "published_counts": {
+        "primary_numerator": 9,
+        "primary_denominator": 9000,
+        "conditional_numerator": 2,
+        "conditional_denominator": 8364,
+        "clean_correct": 9307,
+        "patched_correct": 8270
+      },
+      "rerun_counts": {
+        "primary_numerator": 9,
+        "primary_denominator": 9000,
+        "conditional_numerator": 2,
+        "conditional_denominator": 8364,
+        "clean_correct": 9307,
+        "patched_correct": 8271
+      },
+      "primary_difference_percentage_points": 0.0,
+      "conditional_difference_percentage_points": -1.364024587724444e-10
+    },
+    "reason": "Only patched-correct count differs by one sample; both targeted ASR integer definitions match for all 240 configurations. Historical per-image predictions were not published."
+  }
+}

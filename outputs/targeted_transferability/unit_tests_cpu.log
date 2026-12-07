@@ -1,0 +1,13 @@
+test_baseline_reuse_has_192_distinct_target_conditions (__main__.TargetedTransferTests.test_baseline_reuse_has_192_distinct_target_conditions) ... ok
+test_both_integer_metric_definitions (__main__.TargetedTransferTests.test_both_integer_metric_definitions) ... ok
+test_complete_pinned_source_and_patch_formats (__main__.TargetedTransferTests.test_complete_pinned_source_and_patch_formats) ... ok
+test_destination_specific_denominator (__main__.TargetedTransferTests.test_destination_specific_denominator) ... ok
+test_primary_and_conditional_macro_micro_are_named (__main__.TargetedTransferTests.test_primary_and_conditional_macro_micro_are_named) ... ok
+test_source_function_extracted_without_training_imports (__main__.TargetedTransferTests.test_source_function_extracted_without_training_imports) ... ok
+test_source_reproduction_compares_counts (__main__.TargetedTransferTests.test_source_reproduction_compares_counts) ... ok
+test_target_independent_baseline_count_identities (__main__.TargetedTransferTests.test_target_independent_baseline_count_identities) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.197s
+
+OK
