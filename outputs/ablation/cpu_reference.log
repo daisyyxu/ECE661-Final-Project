@@ -1,0 +1,2 @@
+CPU reference: caching existing raw ToTensor data; no downloads
+CPU_REFERENCE_PASSED clean=9307/10000=93.07%; finite nonzero patch gradient

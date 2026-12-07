@@ -1,0 +1,60 @@
+{
+  "environment": {
+    "python": "3.11.17",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.35",
+    "device": "cpu",
+    "cuda_build": null,
+    "device_name": "CPU",
+    "threads": 4,
+    "deterministic_algorithms": true,
+    "tf32": false,
+    "mixed_precision": false
+  },
+  "clean_correct": 9307,
+  "clean_accuracy_percent": 93.07,
+  "weights_sha256": "72d30ca70e7d54e24a26628113604c40bc872eb8dc7a44f50ec58c3a1400f1b0",
+  "model_state_sha256": "e8c99369227b725d49fff5be689b048bf719bf6f847142428c2238e350cf167b",
+  "clean_predictions_sha256": "54e6d1610ea17b54f1be2217551b7fb67d6996eaa919d4dae02ef9d4823ed02f",
+  "replay_sha256": "ba5c25011b34954ca135fc0662edacdd03a0f53d5753046559db0e5fba4eead3",
+  "replay_tensors": {
+    "train_indices": {
+      "shape": [
+        3000,
+        128
+      ],
+      "dtype": "torch.int32",
+      "sha256": "a7bd391cd5c518b5a8abaa64b2ec01b4278acd3cbd07b7dfb6c22283630c9031"
+    },
+    "train_uniforms": {
+      "shape": [
+        3000,
+        128,
+        2
+      ],
+      "dtype": "torch.float64",
+      "sha256": "2add90c16606b4964b8e930a9b19cd046000c45bd38504af120e04bc181b4f3c"
+    },
+    "test_uniforms": {
+      "shape": [
+        10000,
+        2
+      ],
+      "dtype": "torch.float64",
+      "sha256": "123a31c9b8cb31e882c9ceaf849c77d0d9161f804eb600b530a96c1d5cb65000"
+    },
+    "initial_canvas": {
+      "shape": [
+        3,
+        32,
+        32
+      ],
+      "dtype": "torch.float32",
+      "sha256": "34c13264c4c1c5ee359fb4e6e4bdc36d920c6efd0d828db4af261d448763a87f"
+    }
+  },
+  "training_image_sha256": "8dc01d01f507b9c7d81622298177e70a10caabb5df6a0eade9b829d43e6fdf8a",
+  "test_image_sha256": "0dbde31af6fd762db400dd84aa7ca8310dce77a9adf8cebc0da1440e54222a16",
+  "script_sha256": "63fb42ed0262cd00f032d7fcbb7827bd966136476bac5f38d6d87872a377ab33"
+}
